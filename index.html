@@ -5,7 +5,15 @@
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="color-scheme" content="dark" />
     <meta name="theme-color" content="#000000" />
-    <meta name="description" content="PlazaChat: salas públicas de chat en español, estilo mIRC moderno. Entra con solo un nombre, crea tu comunidad y modérala tú." />
+    <meta name="description" content="PlazaChat es una red social abierta en español, estilo mIRC moderno: 10 salas públicas de chat con mensajes que se borran en 40 minutos, un feed permanente de fotos y videos cortos, un estudio de grabación y donaciones para creadores. Todo público, sin perfiles ocultos, solo para mayores de 18 años." />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="PlazaChat" />
+    <meta property="og:locale" content="es_MX" />
+    <meta property="og:title" content="PlazaChat — Red social abierta: salas de chat, feed y creadores" />
+    <meta property="og:description" content="Salas públicas de chat en español estilo mIRC moderno, feed permanente de fotos y videos cortos, estudio de grabación y apoyo a creadores con donaciones. Todo público y solo 18+." />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content="PlazaChat — Red social abierta en español" />
+    <meta name="twitter:description" content="Salas de chat públicas, feed de fotos y videos cortos y donaciones para creadores. Estilo mIRC moderno, todo público, solo 18+." />
     <link rel="icon" href="data:," />
     <title>PlazaChat — Salas públicas de chat</title>
     <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8887980314186674" crossorigin="anonymous"></script>
@@ -448,17 +456,34 @@
       .open-row{display:flex;gap:8px;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;align-items:center}
       .open-row::-webkit-scrollbar{display:none}
       .open-row-label{flex:none;font-family:"IBM Plex Mono",monospace;font-size:.62rem;letter-spacing:.1em;color:var(--muted2);text-transform:uppercase;min-width:44px}
-      /* Anuncio fino en salas y chats 1 a 1 */
-      .chat-ad-strip{flex:none;background:#0a0a0a;border-bottom:1px solid var(--line);padding:6px 12px;display:flex;align-items:center;gap:10px;min-height:38px}
-      .chat-ad-strip .ad-tag{margin:0;flex:none}
-      .chat-ad-strip .chat-ad-body{flex:1;min-width:0;font-size:.82rem;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-      .chat-ad-strip .chat-ad-body strong{color:var(--text)}
-      .chat-ad-strip ins.adsbygoogle{min-height:28px;flex:1}
+      /* ---------- Página pública «¿Qué es PlazaChat?» ----------
+         Contenido abierto sin iniciar sesión (visitantes y revisión):
+         se abre desde la pantalla de acceso y desde el menú de la app. */
+      .about-link{display:inline-flex;align-items:center;gap:6px;margin:2px 0 20px;background:rgba(0,229,255,.08);border:1px solid rgba(0,229,255,.4);color:var(--cyan);border-radius:999px;padding:9px 16px;font-weight:700;font-size:.92rem;min-height:42px;cursor:pointer}
+      .about-link:active{transform:translateY(1px)}
+      #about-page{position:fixed;inset:0;z-index:125;background:var(--bg);overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+      .about-wrap{max-width:680px;margin:0 auto;padding:18px 18px calc(30px + var(--bottom-pad))}
+      .about-top{display:flex;align-items:center;gap:10px;margin-bottom:8px}
+      .about-top .logo-sm{font-family:"IBM Plex Mono",monospace;font-weight:700;font-size:1.15rem}
+      .about-top .logo-sm .chat{color:var(--green)}
+      .about-close{margin-left:auto}
+      .about-wrap h1{font-size:1.65rem;line-height:1.2;margin:14px 0 10px;letter-spacing:-.01em}
+      .about-wrap h2{font-size:1.18rem;margin:30px 0 8px;line-height:1.3}
+      .about-wrap p,.about-wrap li{color:var(--muted);line-height:1.65;font-size:.98rem}
+      .about-wrap p strong,.about-wrap li strong{color:var(--text)}
+      .about-wrap ul{margin:6px 0 6px;padding-left:20px}
+      .about-wrap li{margin-bottom:7px}
+      .about-room{border-bottom:1px solid var(--line);padding:11px 0}
+      .about-room .ar-name{font-weight:700;color:var(--text);font-size:1rem}
+      .about-room .ar-name .badge{margin-left:6px}
+      .about-room p{margin:3px 0 0}
+      .about-back{display:flex;margin:30px 0 4px}
+      .about-foot{border-top:1px solid var(--line);margin-top:26px;padding-top:16px;color:var(--muted2);font-size:.86rem;line-height:1.6}
+      .about-foot a{color:var(--muted);text-decoration:underline;text-underline-offset:2px}
       /* Video-anuncio del feed */
       .ad-video-thumb{position:relative;width:100%;aspect-ratio:16/9;background:linear-gradient(135deg,#0d1b22,#1a0d1e);border-radius:12px;display:flex;align-items:center;justify-content:center;margin-bottom:10px;overflow:hidden}
       .ad-video-thumb .play{width:58px;height:58px;border-radius:50%;background:var(--cyan);color:#00222a;display:flex;align-items:center;justify-content:center;font-size:1.5rem;border:none}
       .ad-video-thumb .dur{position:absolute;right:8px;bottom:8px;background:rgba(0,0,0,.75);color:#fff;font-size:.7rem;border-radius:6px;padding:2px 7px}
-      .ad-count{font-family:"IBM Plex Mono",monospace;font-size:1.6rem;color:var(--cyan);text-align:center;padding:10px 0}
       .donate-amounts{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:12px 0}
       .donate-amounts button{background:#111;border:1px solid var(--line2);color:var(--text);border-radius:12px;padding:12px 4px;font-weight:800;font-size:1rem;min-height:48px}
       .donate-amounts button.sel{border-color:var(--cyan);color:var(--cyan);background:rgba(0,229,255,.08)}
@@ -572,11 +597,38 @@
   </head>
   <body>
 
+    <noscript>
+      <div style="max-width:680px;margin:0 auto;padding:24px 18px;font-family:system-ui,sans-serif;line-height:1.6">
+        <h1>PlazaChat — red social abierta en español</h1>
+        <p>PlazaChat es una red social abierta estilo mIRC moderno: salas públicas de chat, un feed permanente de fotos y videos cortos, un estudio de grabación, amigos y chats 1 a 1. Todo el contenido es público: no hay perfiles ocultos ni semiocultos. Solo para mayores de 18 años.</p>
+        <h2>Salas oficiales</h2>
+        <ul>
+          <li><strong>Conocer gente</strong> — el punto de encuentro general para presentarte y conocer gente nueva.</li>
+          <li><strong>Gaming</strong> — videojuegos, partidas y clips; encuentra con quién jugar.</li>
+          <li><strong>Encuentra el amor</strong> (18+) — romance y citas entre adultos, con respeto.</li>
+          <li><strong>Deportes</strong> — fútbol, box y la conversación deportiva del día.</li>
+          <li><strong>Música</strong> — comparte lo que escuchas y descubre artistas.</li>
+          <li><strong>Cine y series</strong> — estrenos, clásicos y recomendaciones.</li>
+          <li><strong>Tecnología</strong> — celulares, PC, apps e inteligencia artificial en simple.</li>
+          <li><strong>Cocina</strong> — recetas y tips de cocina casera.</li>
+          <li><strong>Memes</strong> — humor rápido y los memes del momento.</li>
+          <li><strong>Anime</strong> — anime y manga: temporadas y recomendaciones.</li>
+        </ul>
+        <h2>Cómo funciona</h2>
+        <p>En las salas los mensajes se borran solos a los 40 minutos; el feed de fotos y videos cortos es permanente. Los creadores ganan con donaciones repartidas 70/30 a su favor vía Stripe y con el Fondo de Creadores, que reparte el 50% de los ingresos por anuncios.</p>
+        <h2>Reglas y seguridad</h2>
+        <p>Solo mayores de 18 años. Respeto ante todo: nada de acoso, spam, estafas ni piratería. Hay reportes, registro de faltas (strikes) y moderación por los creadores de cada sala y por la administración.</p>
+        <p>Contacto: <a href="mailto:blksheeptam@gmail.com">blksheeptam@gmail.com</a> · <a href="privacidad.html">Privacidad</a> · <a href="terminos.html">Términos</a></p>
+        <p>Activa JavaScript para entrar a PlazaChat.</p>
+      </div>
+    </noscript>
+
     <!-- ================= ENTRADA ================= -->
     <section id="entry">
       <div class="entry-card">
         <div class="logo">plaza<span class="chat">chat</span><span class="beta">BETA</span></div>
         <p class="tagline">Salas públicas · Feed sin límites.</p>
+        <button class="about-link" id="link-about" type="button">¿Qué es PlazaChat? →</button>
 
         <div id="entry-error" class="err hidden"></div>
 
@@ -650,6 +702,72 @@
       </div>
     </section>
 
+    <!-- ================= PÁGINA PÚBLICA: ¿QUÉ ES PLAZACHAT? =================
+         Contenido abierto, sin iniciar sesión: qué es la red, las salas
+         oficiales, cómo funciona, cómo ganan los creadores, reglas y
+         contacto. Se abre desde el acceso y desde el menú de la app. -->
+    <section id="about-page" class="hidden" aria-label="Qué es PlazaChat">
+      <div class="about-wrap">
+        <div class="about-top">
+          <span class="logo-sm">plaza<span class="chat">chat</span></span>
+          <button class="btn btn-small about-close" id="about-close-top" type="button">← Volver</button>
+        </div>
+
+        <h1>¿Qué es PlazaChat?</h1>
+        <p>PlazaChat es una <strong>red social abierta en español con el espíritu del mIRC clásico</strong>, traído a la web de hoy: salas públicas de chat donde entras y conversas al momento, un feed permanente de fotos y videos cortos, y perfiles totalmente públicos. Aquí <strong>no hay perfiles ocultos ni semiocultos</strong>: lo que se publica en PlazaChat se publica para toda la plaza.</p>
+        <p>Entrar es simple: puedes mirar y chatear en las salas con solo un nombre, y crear tu cuenta gratuita (con correo o con Google) cuando quieras publicar en el feed, subir historias, crear tus propias salas o fijar tu foto de perfil. PlazaChat es <strong>solo para mayores de 18 años</strong> y no tiene planes de pago ni versión Premium: es gratis para la comunidad y se sostiene con anuncios en el feed y con las donaciones a creadores.</p>
+
+        <h2>Las 10 salas oficiales</h2>
+        <p>Las salas oficiales son el corazón de la plaza. Están abiertas las 24 horas, cada una con su tema, y cualquier persona registrada puede crear además sus propias salas y moderarlas.</p>
+        <div class="about-room"><span class="ar-name">Conocer gente</span><p>El punto de encuentro general de la plaza: entra, preséntate y conoce gente nueva de toda la comunidad hispanohablante.</p></div>
+        <div class="about-room"><span class="ar-name">Gaming</span><p>Videojuegos sin pausa: comenta lo que estás jugando, comparte tus mejores momentos y encuentra equipo para la siguiente partida.</p></div>
+        <div class="about-room"><span class="ar-name">Encuentra el amor</span><span class="badge badge-adult">18+</span><p>La sala de romance de PlazaChat: para ligar, coquetear con respeto y, con suerte, conocer a alguien especial. Solo adultos.</p></div>
+        <div class="about-room"><span class="ar-name">Deportes</span><p>Fútbol, box, luchas, NFL y lo que haya en juego: resultados, polémica sana y la conversación deportiva del día.</p></div>
+        <div class="about-room"><span class="ar-name">Música</span><p>Comparte lo que estás escuchando, descubre artistas nuevos y ayuda a armar la playlist colectiva de la plaza.</p></div>
+        <div class="about-room"><span class="ar-name">Cine y series</span><p>Estrenos, clásicos y teorías: habla de lo último que viste y llévate recomendaciones para el fin de semana.</p></div>
+        <div class="about-room"><span class="ar-name">Tecnología</span><p>Celulares, PC, apps, gadgets e inteligencia artificial explicados en simple, con ayuda entre la comunidad.</p></div>
+        <div class="about-room"><span class="ar-name">Cocina</span><p>Recetas, antojos y trucos de cocina casera: pregunta cómo se hace ese platillo o presume el tuyo.</p></div>
+        <div class="about-room"><span class="ar-name">Memes</span><p>Humor rápido y sin complicaciones: los memes del momento y las risas de cada día.</p></div>
+        <div class="about-room"><span class="ar-name">Anime</span><p>Anime y manga: temporadas en curso, personajes favoritos, clásicos y recomendaciones para maratonear.</p></div>
+
+        <h2>Cómo funciona</h2>
+        <ul>
+          <li><strong>Salas de chat en vivo.</strong> Conversación estilo mIRC: nicks con color, presencia en tiempo real y mensajes que <strong>se borran solos a los 40 minutos</strong>. Lo de la sala, se queda en la sala… y luego desaparece.</li>
+          <li><strong>Feed permanente.</strong> Fotos y videos cortos que <strong>no se borran</strong>: se quedan en tu perfil y en el feed de la comunidad, con likes, comentarios, guardados y reenvíos.</li>
+          <li><strong>Estudio de grabación.</strong> Graba video por segmentos de <strong>15, 30 o 60 segundos</strong>, con pausa y reanudación, cambio de cámara, texto sobre el video y audios reutilizables de otros videos, como en las grandes apps de video corto.</li>
+          <li><strong>Amigos y chats 1 a 1.</strong> Sigue perfiles, mira quién está en línea y conversa en privado; los chats personales se borran a las 48 horas.</li>
+          <li><strong>Historias.</strong> Publica momentos del día que la comunidad ve en la fila de historias del feed.</li>
+          <li><strong>Crea tu sala.</strong> Con cuenta registrada puedes abrir tu propia sala con su tema y sus reglas, y moderarla tú mismo.</li>
+        </ul>
+
+        <h2>Cómo ganan los creadores</h2>
+        <p>PlazaChat está pensada para que quien crea contenido también gane, sin necesidad de tener millones de seguidores:</p>
+        <ul>
+          <li><strong>Donaciones directas 70/30.</strong> Cada creador puede activar las donaciones en su perfil y en sus publicaciones. El pago lo procesa <strong>Stripe</strong> y el reparto es claro: <strong>70% para el creador y 30% para PlazaChat</strong>. El creador conecta su cuenta con Stripe Connect y recibe su dinero directamente de Stripe.</li>
+          <li><strong>Fondo de Creadores.</strong> El <strong>50% de los ingresos por anuncios</strong> de PlazaChat forma un fondo mensual que se reparte entre los creadores según su actividad real: vistas, likes, comentarios recibidos y seguidores nuevos. Sin mínimo de seguidores para participar.</li>
+          <li><strong>Sin cobros a la comunidad.</strong> No hay suscripciones ni planes Premium para usar PlazaChat: mirar, chatear y publicar es gratis.</li>
+        </ul>
+
+        <h2>Reglas de la comunidad y seguridad</h2>
+        <ul>
+          <li><strong>Solo mayores de 18 años.</strong> Al registrarte confirmas tu mayoría de edad; las cuentas de menores se retiran.</li>
+          <li><strong>Respeto ante todo.</strong> Nada de insultos, acoso ni discriminación. La sala de romance es solo para adultos y siempre con respeto.</li>
+          <li><strong>Nada de spam, estafas ni piratería.</strong> Están prohibidos el spam, las estafas y los enlaces de descargas o piratería; por seguridad, los enlaces están desactivados en el chat.</li>
+          <li><strong>Reportes y strikes.</strong> Cualquier mensaje o publicación se puede reportar. Las faltas quedan registradas como strikes en la cuenta y, al acumularse, la administración puede suspender el acceso.</li>
+          <li><strong>Moderación por sala.</strong> Quien crea una sala define sus reglas y modera a sus participantes (silenciar y expulsar); la administración de PlazaChat atiende los reportes generales.</li>
+          <li><strong>Contenido público.</strong> Todo lo que publicas es visible para la comunidad; no publiques datos personales tuyos ni de otras personas.</li>
+        </ul>
+
+        <h2>Contacto</h2>
+        <p>¿Dudas, reportes o propuestas? Escríbenos a <a href="mailto:blksheeptam@gmail.com" style="color:var(--cyan)">blksheeptam@gmail.com</a> y te respondemos desde la administración de PlazaChat.</p>
+
+        <div class="about-back">
+          <button class="btn btn-green" id="about-close-bottom" type="button" style="flex:1">← Volver a PlazaChat</button>
+        </div>
+        <p class="about-foot">PlazaChat · Red social abierta en español · Solo 18+<br/><a href="privacidad.html">Política de Privacidad</a> · <a href="terminos.html">Términos del servicio</a> · Contacto: <a href="mailto:blksheeptam@gmail.com">blksheeptam@gmail.com</a></p>
+      </div>
+    </section>
+
     <!-- ================= APP ================= -->
     <section id="app" class="hidden">
       <header class="topbar">
@@ -714,7 +832,6 @@
               <button class="icon-btn" id="btn-room-share" type="button" title="Compartir esta sala" aria-label="Compartir esta sala">↗</button>
             </div>
             <div class="ticker" id="room-ticker"><span class="ticker-txt" id="ticker-txt">⏱️ Los mensajes se borran en 40 minutos</span><span class="ticker-dots" id="ticker-dots"></span></div>
-            <div class="chat-ad-strip" id="room-ad-strip"></div>
             <div class="msgs" id="room-msgs"></div>
             <div id="room-muted" class="muted-note hidden"></div>
             <div class="emoji-panel hidden" id="emoji-panel">
@@ -782,7 +899,6 @@
               </div>
               <span class="ttl-chip">se borra en 48 h</span>
             </div>
-            <div class="chat-ad-strip" id="dm-ad-strip"></div>
             <div class="msgs" id="dm-msgs"></div>
             <div class="composer">
               <div class="composer-row">
@@ -988,6 +1104,15 @@
       $("ovl").addEventListener("click", function(e){ if(e.target.id==="ovl") closeModal(); });
     }
     function closeModal(){ $("modal-root").innerHTML=""; }
+    /* Página pública «¿Qué es PlazaChat?»: capa de contenido abierto que se
+       abre sin iniciar sesión desde el acceso y desde el menú de la app.
+       Al cerrarla se vuelve a la pantalla anterior (acceso o app). */
+    function openAboutPage(){ var a=$("about-page"); if(a){ a.classList.remove("hidden"); a.scrollTop=0; } }
+    function closeAboutPage(){ var a=$("about-page"); if(a) a.classList.add("hidden"); }
+    window.openAboutPage = openAboutPage;
+    var abLink = $("link-about"); if(abLink) abLink.addEventListener("click", openAboutPage);
+    var abTop = $("about-close-top"); if(abTop) abTop.addEventListener("click", closeAboutPage);
+    var abBtm = $("about-close-bottom"); if(abBtm) abBtm.addEventListener("click", closeAboutPage);
     var PUBLIC_BASE = "https://richybenco.github.io/plazachat/";
     function shareLink(roomId){
       return roomId ? PUBLIC_BASE + "?sala=" + encodeURIComponent(roomId) : PUBLIC_BASE;
@@ -2046,9 +2171,11 @@
       b.classList.toggle("hidden", !FEED.hasMore);
       b.textContent = FEED.loading ? "Cargando…" : "Cargar más";
     }
-    /* Anuncios reales: AdSense (window.PLZ_ADSENSE_CLIENT). En el feed van
-       como VIDEO-ANUNCIO; el respaldo propio promueve el Fondo de Creadores.
-       Pensado también para marcas: formato 16:9 con ▶, como en otras redes. */
+    /* Anuncios de Google (AdSense): SOLO en el Feed, entre publicaciones
+       (pantalla de contenido). Salas, chats 1 a 1 y el visor de fotos NO
+       llevan anuncios: política de AdSense contra anuncios en pantallas
+       sin contenido del publicador. El respaldo propio (promos de la casa)
+       también vive únicamente en el Feed. */
     function adsenseInsHtml(format){
       var client = window.PLZ_ADSENSE_CLIENT || "";
       if(!client) return "";
@@ -2069,28 +2196,6 @@
       if(!slot) return '<div class="ad-card"><span class="ad-tag">PUBLICIDAD · VIDEO</span>' + ins + '</div>' + houseAdHtml(n);
       return '<div class="ad-card"><span class="ad-tag">PUBLICIDAD · VIDEO</span>' + ins + '</div>';
     }
-    /* Franja fina de anuncio para salas y chats 1 a 1 (no tapa la escritura). */
-    function renderChatAdStrip(elId){
-      var el = $(elId); if(!el) return;
-      var client = window.PLZ_ADSENSE_CLIENT || "";
-      if(client && window.PLZ_AD_SLOT){
-        el.innerHTML = '<span class="ad-tag">AD</span>' + adsenseInsHtml("fluid");
-        pushAdsense();
-        return;
-      }
-      el.innerHTML = '<span class="ad-tag">AD</span><span class="chat-ad-body"><strong>Fondo de Creadores</strong> · gana por vistas y seguidores</span><button class="btn btn-small" type="button" data-ad-fund style="flex:none;min-height:32px;padding:5px 12px">Ver</button>' + (client ? adsenseInsHtml("fluid") : "");
-      if(client) pushAdsense();
-    }
-    window.renderChatAdStrip = renderChatAdStrip;
-    /* Bloque de anuncio reutilizable para el visor de fotos (intersticial). */
-    function interstitialAdHtml(){
-      var client = window.PLZ_ADSENSE_CLIENT || "";
-      var inner = client ? adsenseInsHtml("fluid") : "";
-      return '<div class="ad-card" style="margin:0"><span class="ad-tag">PUBLICIDAD</span>' + inner +
-        '<div class="ad-video-thumb" style="margin-top:8px"><span style="font-size:2rem">📈</span><span class="dur">AD</span></div>' +
-        '<h3>Fondo de Creadores</h3><p>Los anuncios mantienen PlazaChat gratis y llenan el fondo que se reparte por vistas y seguidores.</p></div>';
-    }
-    window.interstitialAdHtml = interstitialAdHtml;
     function pushAdsense(){
       if(!window.PLZ_ADSENSE_CLIENT) return;
       try{
@@ -2564,7 +2669,6 @@
       S.roomTtlMsg = null;
       renderRoomHead();
       startTicker();
-      if(typeof renderChatAdStrip==="function") renderChatAdStrip("room-ad-strip");
       $("room-msgs").innerHTML = '<div class="msg system">Entraste a #'+esc(room.name)+'. Los mensajes se borran solos a los 40 minutos.</div>';
       joinPresence(room.id);
       // listeners de la sala
@@ -2711,29 +2815,11 @@
     });
     function openImageViewer(m){
       if(!isValidImg(m.img)) return;
-      /* Primero anuncio corto con cuenta regresiva; luego la foto en grande.
-         Solo en salas y chats 1 a 1: en el feed las fotos se ven directo. */
+      /* La foto se abre DIRECTA al tocarla: sin anuncio previo ni cuenta
+         regresiva (los anuncios de Google viven solo en el Feed). */
       openModal('<h2 style="font-size:1.05rem">Foto de '+esc(m.name)+' <span class="mono" style="color:var(--muted);font-size:.85rem">#'+esc(m.num)+'</span></h2>' +
-        '<div id="ad-gate">' + (typeof interstitialAdHtml==="function" ? interstitialAdHtml() : "") +
-        '<div class="ad-count" id="ad-count">Tu foto en 3…</div>' +
-        '<div class="actions"><button class="btn btn-green" id="ad-see-photo" type="button" disabled>Ver foto</button><button class="btn" onclick="closeModal()" type="button">Cancelar</button></div></div>' +
-        '<div id="ad-photo" class="hidden"><img class="viewer-img" src="'+esc(m.img)+'" alt="Foto en grande de '+esc(m.name)+'" /><div class="actions"><button class="btn btn-green" onclick="closeModal()" type="button">Cerrar</button></div></div>');
-      if(typeof pushAdsense==="function") pushAdsense();
-      var left = 3;
-      var cnt = $("ad-count"), btn = $("ad-see-photo");
-      var iv = setInterval(function(){
-        if(!document.body.contains(cnt)){ clearInterval(iv); return; }
-        left--;
-        if(left > 0){ cnt.textContent = "Tu foto en " + left + "…"; return; }
-        clearInterval(iv);
-        cnt.textContent = "Listo ✓";
-        if(btn){ btn.disabled = false; btn.textContent = "Ver foto →"; }
-      }, 1000);
-      if(btn) btn.addEventListener("click", function(){
-        var g = $("ad-gate"), p = $("ad-photo");
-        if(g) g.classList.add("hidden");
-        if(p) p.classList.remove("hidden");
-      });
+        '<img class="viewer-img" src="'+esc(m.img)+'" alt="Foto en grande de '+esc(m.name)+'" />' +
+        '<div class="actions"><button class="btn btn-green" onclick="closeModal()" type="button">Cerrar</button></div>');
     }
     function checkFilter(text){
       var low = " " + text.toLowerCase() + " ";
@@ -3138,7 +3224,6 @@
       addTab("dm", id, otherName);
       setActiveTab("dm:" + id);
       $("dm-title").textContent = otherName;
-      if(typeof renderChatAdStrip==="function") renderChatAdStrip("dm-ad-strip");
       $("dm-msgs").innerHTML = '<div class="msg system">Chat con ' + esc(otherName) + ' · se borra en 48 h</div>';
       if(S.dmMsgUnsub) S.dmMsgUnsub();
       S.dmMsgUnsub = db.collection("chats").doc(id).collection("messages")
@@ -3222,7 +3307,7 @@
         html += '<p class="sub">Sin salas todavía.</p>';
       }
       html += '<div class="sec-title">Personas bloqueadas</div><div id="blocked-box"><p class="sub">Cargando…</p></div>';
-      html += '<div class="actions"><button class="btn" id="p-logout" type="button">Salir de PlazaChat</button><button class="btn" onclick="closeModal()" type="button">Cerrar</button></div>';
+      html += '<div class="actions"><button class="btn" id="p-about" type="button">Conoce PlazaChat</button><button class="btn" id="p-logout" type="button">Salir de PlazaChat</button><button class="btn" onclick="closeModal()" type="button">Cerrar</button></div>';
       openModal(html);
       // lista de amigos dentro de Mi perfil
       (function(){
@@ -3232,6 +3317,8 @@
         fb.innerHTML=h;
         fb.querySelectorAll("[data-friend]").forEach(function(b){ b.addEventListener("click", function(){ var uid=b.getAttribute("data-friend"); var f=S.friends.get(uid); closeModal(); if(f) openUserProfile(uid,f.name,f.num,f.photo); }); });
       })();
+      var pAbout=$("p-about");
+      if(pAbout) pAbout.addEventListener("click", function(){ closeModal(); openAboutPage(); });
       var pPhotoBtn=$("p-photo-btn");
       if(pPhotoBtn) pPhotoBtn.addEventListener("click", function(){ var f=$("file-profile"); if(f) f.click(); });
       var fileProf=$("file-profile");
