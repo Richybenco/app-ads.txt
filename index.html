@@ -201,7 +201,7 @@
       .friend-card{display:flex;align-items:center;gap:10px;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:10px 12px;width:100%;text-align:left;color:var(--text);margin-bottom:8px}
 
       /* ---------- Modales ---------- */
-      .overlay{position:fixed; inset:0; background:rgba(3,6,12,.72); z-index:60; display:flex; align-items:flex-end; justify-content:center}
+      .overlay{position:fixed; inset:0; background:rgba(3,6,12,.72); z-index:130; display:flex; align-items:flex-end; justify-content:center}
       .sheet{
         background:var(--bg2); border:1px solid var(--line2); border-bottom:none; border-radius:18px 18px 0 0;
         width:100%; max-width:560px; max-height:88dvh; overflow-y:auto; padding:20px 18px calc(20px + var(--bottom-pad));
@@ -483,28 +483,57 @@
       ins.adsbygoogle{display:block;min-height:60px}
       /* ============ ESTUDIO TikTok + FAB + PERFIL TikTok ============ */
       .fab-room{position:fixed;right:16px;bottom:calc(96px + var(--bottom-pad));width:56px;height:56px;min-height:56px;border-radius:50%;border:3px solid #000;background:linear-gradient(135deg,var(--cyan),var(--pink));color:#fff;font-size:1.7rem;font-weight:800;z-index:40;display:flex;align-items:center;justify-content:center;box-shadow:0 8px 22px rgba(0,0,0,.5);padding:0;line-height:1}
-      .studio{position:fixed;inset:0;background:#000;z-index:120;display:flex;flex-direction:column}
-      .studio-head{display:flex;align-items:center;gap:10px;padding:12px 14px;border-bottom:1px solid var(--line);flex:none}
-      .studio-head .st-title{flex:1;font-weight:800;font-size:1.05rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-      #studio-sound-chip{color:var(--muted);font-size:.78rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:38vw}
-      .studio-body{flex:1;overflow-y:auto;padding:16px 14px calc(16px + var(--bottom-pad));-webkit-overflow-scrolling:touch}
-      .studio-tabs{display:flex;border-top:1px solid var(--line);padding-bottom:var(--bottom-pad);flex:none;background:#000}
-      .studio-tabs button{flex:1;background:none;border:none;color:var(--muted);font-weight:800;letter-spacing:.16em;padding:14px 6px;font-size:.85rem;min-height:48px}
-      .studio-tabs button.active{color:var(--cyan)}
-      .rec-stage{position:relative;border-radius:16px;overflow:hidden;background:#0a0a0a;border:1px solid var(--line)}
-      #rec-preview{width:100%;aspect-ratio:3/4;max-height:52dvh;object-fit:cover;display:block;background:#000}
-      .rec-top{position:absolute;top:10px;left:10px;right:10px;display:flex;justify-content:space-between;align-items:flex-start;gap:8px}
-      .rec-durs{display:flex;gap:6px}
-      .rec-durs button{background:rgba(0,0,0,.55);color:#fff;border:1px solid rgba(255,255,255,.3);border-radius:999px;padding:6px 13px;font-weight:700;min-height:34px;font-size:.85rem}
-      .rec-durs button.sel{background:var(--cyan);color:#00222a;border-color:var(--cyan)}
-      .rec-progress{height:8px;background:#222;border-radius:99px;position:relative;margin-top:12px}
-      #rec-fill{height:100%;background:var(--cyan);width:0;border-radius:99px;transition:width .12s linear}
-      .rec-mark{position:absolute;top:-2px;width:2px;height:12px;background:#fff;border-radius:2px}
-      .rec-time{font-family:"IBM Plex Mono",monospace;font-size:.8rem;color:var(--muted);margin-top:6px;text-align:center}
-      .rec-controls{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:14px;min-height:70px}
-      .rec-controls .btn{min-width:96px}
-      #rec-btn{width:70px;height:70px;min-height:70px;border-radius:50%;border:4px solid #fff;background:var(--red);cursor:pointer;flex:none;padding:0}
-      #rec-btn.recording{background:#fff;border-color:var(--red)}
+      /* Estudio a pantalla completa estilo TikTok: la cámara cubre todo
+         (object-fit: cover) y los controles FLOTAN encima. */
+      .studio{position:fixed;inset:0;background:#000;z-index:120;overflow:hidden}
+      .st-stage{position:absolute;inset:0;background:#000}
+      #rec-preview{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;background:#000}
+      #st-photo-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+      .st-shade{position:absolute;left:0;right:0;pointer-events:none;z-index:1}
+      .st-shade-top{top:0;height:110px;background:linear-gradient(rgba(0,0,0,.55),transparent)}
+      .st-shade-btm{bottom:0;height:210px;background:linear-gradient(transparent,rgba(0,0,0,.62))}
+      .st-nocam{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;color:var(--muted);font-size:2.6rem;text-align:center;padding:24px;z-index:1}
+      .st-nocam span{font-size:.95rem;line-height:1.45;max-width:260px}
+      .st-progress{position:absolute;top:0;left:0;right:0;height:5px;background:rgba(255,255,255,.22);z-index:6}
+      #rec-fill{height:100%;background:var(--cyan);width:0;transition:width .12s linear}
+      .rec-mark{position:absolute;top:-1px;width:2px;height:7px;background:#fff;border-radius:2px}
+      .st-top{position:absolute;top:calc(12px + env(safe-area-inset-top, 0px));left:12px;right:12px;display:flex;align-items:flex-start;gap:10px;z-index:5}
+      .st-round{width:42px;height:42px;min-height:42px;border-radius:50%;border:none;background:rgba(0,0,0,.45);color:#fff;font-size:1.15rem;font-weight:700;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;padding:0;flex:none;text-shadow:0 1px 4px rgba(0,0,0,.6)}
+      .st-sound-pill{flex:1;max-width:300px;margin:0 auto;background:rgba(0,0,0,.45);color:#fff;border:none;border-radius:999px;padding:10px 16px;font-weight:700;font-size:.92rem;min-height:42px;cursor:pointer;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-shadow:0 1px 4px rgba(0,0,0,.6)}
+      .st-top-spacer{width:42px;flex:none}
+      .st-side{position:absolute;right:10px;top:calc(84px + env(safe-area-inset-top, 0px));display:flex;flex-direction:column;gap:16px;z-index:5}
+      .st-side-btn{background:none;border:none;color:#fff;font-size:1.45rem;display:flex;flex-direction:column;align-items:center;gap:2px;cursor:pointer;padding:4px;min-height:0;text-shadow:0 1px 5px rgba(0,0,0,.75);line-height:1.1}
+      .st-side-btn span{font-size:.66rem;font-weight:700;letter-spacing:.02em}
+      .st-side-btn.aa{font-weight:800;font-size:1.3rem;font-family:Georgia,serif}
+      .st-bottom{position:absolute;left:0;right:0;bottom:0;padding:0 18px calc(14px + var(--bottom-pad));z-index:5;display:flex;flex-direction:column;align-items:center}
+      .st-bottom #rec-sound-line .pub-sound{justify-content:center;color:#fff;text-shadow:0 1px 5px rgba(0,0,0,.8);margin:0 0 6px}
+      .rec-time{font-family:"IBM Plex Mono",monospace;font-size:.78rem;color:rgba(255,255,255,.85);text-align:center;text-shadow:0 1px 4px rgba(0,0,0,.8);margin-bottom:6px}
+      .st-durs{display:flex;gap:4px;justify-content:center;align-items:center;flex-wrap:wrap}
+      .st-durs button{background:none;border:none;color:rgba(255,255,255,.75);font-weight:800;font-size:.95rem;padding:8px 12px;min-height:40px;cursor:pointer;text-shadow:0 1px 5px rgba(0,0,0,.8);border-radius:999px}
+      .st-durs button.sel{background:#fff;color:#000;text-shadow:none}
+      .st-durs button.active{color:#fff;background:rgba(255,255,255,.18);text-shadow:none}
+      .st-actions{display:flex;align-items:center;justify-content:space-between;width:100%;max-width:430px;margin-top:8px;min-height:84px}
+      .st-gallery{width:52px;background:none;border:none;color:#fff;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:3px;padding:0;min-height:0}
+      .st-gallery-thumb{width:46px;height:46px;border-radius:10px;border:2px solid rgba(255,255,255,.85);background:rgba(0,0,0,.4);display:flex;align-items:center;justify-content:center;font-size:1.3rem;overflow:hidden}
+      .st-gallery-thumb img{width:100%;height:100%;object-fit:cover;display:block}
+      .st-gallery-lbl{font-size:.66rem;font-weight:700;text-shadow:0 1px 4px rgba(0,0,0,.8)}
+      #rec-btn{width:76px;height:76px;min-height:76px;border-radius:50%;border:5px solid #fff;background:var(--red);cursor:pointer;flex:none;padding:0;color:#fff;font-size:1.5rem;display:flex;align-items:center;justify-content:center}
+      #rec-btn.recording{background:rgba(255,59,48,.25)}
+      #st-shutter{width:76px;height:76px;min-height:76px;border-radius:50%;border:5px solid #fff;background:rgba(255,255,255,.92);cursor:pointer;flex:none;padding:0}
+      #st-shutter:active{background:#fff;transform:scale(.94)}
+      .st-next-slot{width:52px;display:flex;justify-content:center}
+      .st-next{background:var(--green-d,#16a34a);border:none;color:#fff;border-radius:14px;min-width:52px;min-height:52px;font-size:1.25rem;font-weight:800;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;padding:6px 4px;line-height:1.1}
+      .st-next span{font-size:.58rem;font-weight:700}
+      .st-hasvideo{position:absolute;left:14px;right:14px;bottom:calc(120px + var(--bottom-pad));z-index:6;background:rgba(10,14,20,.92);border:1px solid var(--line2);border-radius:14px;padding:12px 14px;color:var(--text);font-size:.92rem;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+      .st-unsupported{position:absolute;left:14px;right:14px;top:calc(70px + env(safe-area-inset-top, 0px));z-index:6}
+      /* Hoja de vista previa / descripción sobre el estudio */
+      .publish-sheet{position:absolute;inset:0;background:#000;z-index:10;overflow-y:auto;padding:14px 14px calc(16px + var(--bottom-pad));-webkit-overflow-scrolling:touch;display:none}
+      .publish-sheet.pub-open{display:block}
+      .sheet-top{display:flex;align-items:center;gap:10px;margin-bottom:12px}
+      .sheet-top strong{font-size:1.05rem}
+      /* Visibilidad por modo del estudio */
+      .studio.mode-foto #rec-ui,.studio.mode-foto #rec-side,.studio.mode-foto .st-progress,.studio.mode-foto #rec-btn,.studio.mode-foto #rec-done{display:none}
+      .studio.mode-video #st-foto-ui,.studio.mode-video #st-shutter,.studio.mode-video #st-foto-done{display:none}
       .switch-row{display:flex;align-items:center;gap:10px;background:#111;border:1px solid var(--line2);border-radius:12px;padding:12px 14px;margin:10px 0;cursor:pointer;font-size:.93rem;line-height:1.4}
       .switch-row input{width:22px;height:22px;accent-color:var(--green-d);flex:none}
       .pub-sound{display:flex;align-items:center;gap:8px;color:var(--muted);font-size:.9rem;margin:8px 0;flex-wrap:wrap}
@@ -535,7 +564,7 @@
       .tk-tab{flex:1;background:none;border:none;color:var(--muted);font-size:1.15rem;padding:9px 0;min-height:44px;border-bottom:2px solid transparent;cursor:pointer}
       .tk-tab.active{color:var(--text);border-bottom-color:var(--text)}
       /* toast */
-      #toasts{position:fixed; left:50%; transform:translateX(-50%); bottom:calc(86px + var(--bottom-pad)); z-index:90; display:flex; flex-direction:column; gap:8px; width:min(92vw,430px)}
+      #toasts{position:fixed; left:50%; transform:translateX(-50%); bottom:calc(86px + var(--bottom-pad)); z-index:135; display:flex; flex-direction:column; gap:8px; width:min(92vw,430px)}
       .toast{background:var(--panel3); border:1px solid var(--line2); color:var(--text); border-radius:12px; padding:12px 15px; font-size:.92rem; line-height:1.5; box-shadow:0 10px 30px rgba(0,0,0,.45)}
       .toast.err-t{border-color:rgba(251,113,133,.55)}
       .toast.ok-t{border-color:rgba(163,230,53,.55)}
@@ -779,55 +808,67 @@
       </nav>
     </section>
 
-    <!-- ================= ESTUDIO DE PUBLICACIÓN (tipo TikTok) ================= -->
-    <div id="studio" class="studio hidden">
-      <div class="studio-head">
-        <button class="icon-btn" id="studio-close" type="button" aria-label="Cerrar el estudio">✕</button>
-        <div class="st-title">Crear publicación</div>
-        <span id="studio-sound-chip"></span>
+    <!-- ================= ESTUDIO DE PUBLICACIÓN (tipo TikTok) =================
+         La cámara cubre TODA la pantalla y los controles flotan encima:
+         progreso segmentado arriba, ✕ + pastilla de sonido, columna de
+         iconos a la derecha y abajo duración + galería/grabar/Siguiente. -->
+    <div id="studio" class="studio mode-foto hidden">
+      <div class="st-stage">
+        <video id="rec-preview" autoplay muted playsinline></video>
+        <img id="st-photo-img" class="hidden" alt="Última foto de la publicación" />
+        <div class="st-shade st-shade-top"></div>
+        <div class="st-shade st-shade-btm"></div>
+        <div id="st-overlay-text" class="vid-overlay hidden"></div>
+        <div id="st-nocam" class="st-nocam hidden">📷<span>Sin cámara en este dispositivo: elige tus fotos o video desde la galería.</span></div>
       </div>
-      <div class="studio-body">
-        <div id="studio-foto">
-          <div style="display:flex;gap:8px">
-            <button class="btn" id="st-gallery" type="button" style="flex:1">📷 Galería</button>
-            <label class="btn" for="file-photo-cam" style="flex:1;justify-content:center">📸 Cámara</label>
-          </div>
-          <p style="color:var(--muted2);font-size:.82rem;margin:10px 0 0">Hasta 10 fotos por publicación.</p>
-        </div>
-        <div id="studio-video" class="hidden">
-          <div id="rec-unsupported" class="empty-note hidden">Tu navegador no permite grabar aquí. Sube un video de tu galería (máx. 60 s).</div>
-          <div id="rec-ui">
-            <div class="rec-stage">
-              <video id="rec-preview" autoplay muted playsinline></video>
-              <div class="rec-top">
-                <div class="rec-durs" id="rec-durs">
-                  <button type="button" data-dur="15" class="sel">15 s</button>
-                  <button type="button" data-dur="30">30 s</button>
-                  <button type="button" data-dur="60">60 s</button>
-                </div>
-                <button class="icon-btn" id="rec-flip" type="button" aria-label="Girar cámara" title="Girar cámara" style="background:rgba(0,0,0,.55)">🔄</button>
-              </div>
-            </div>
-            <div class="rec-progress"><div id="rec-fill"></div><div id="rec-marks"></div></div>
-            <div class="rec-time" id="rec-time">0:00 / 0:15</div>
-            <div id="rec-sound-line"></div>
-            <div class="rec-controls">
-              <button class="btn btn-small hidden" id="rec-retake" type="button">↩ Rehacer</button>
-              <button id="rec-btn" type="button" aria-label="Grabar o pausar la grabación"></button>
-              <button class="btn btn-small btn-green hidden" id="rec-done" type="button">Siguiente →</button>
-            </div>
-          </div>
-          <button class="btn" id="rec-upload" type="button" style="width:100%;margin-top:12px">🎬 Subir de galería (máx. 60 s)</button>
-          <div id="rec-has-video" class="hidden" style="margin-top:12px">
-            <div class="empty-note">Video listo abajo 👇 Revisa la vista previa, agrega texto y publica. <button class="btn btn-small" id="rec-discard" type="button" style="margin-left:8px">Descartar</button></div>
+      <div class="rec-progress st-progress"><div id="rec-fill"></div><div id="rec-marks"></div></div>
+      <div class="st-top">
+        <button class="st-round" id="studio-close" type="button" aria-label="Cerrar el estudio">✕</button>
+        <button class="st-sound-pill" id="studio-sound-pill" type="button">🎵 Sonido original</button>
+        <span class="st-top-spacer"></span>
+      </div>
+      <div class="st-side" id="rec-side">
+        <button class="st-side-btn" id="rec-flip" type="button" aria-label="Girar cámara">🔄<span>Girar</span></button>
+        <button class="st-side-btn aa" id="st-text-btn" type="button" aria-label="Texto sobre el video">Aa<span>Texto</span></button>
+        <button class="st-side-btn hidden" id="rec-retake" type="button" aria-label="Rehacer la grabación">↩<span>Rehacer</span></button>
+      </div>
+      <div id="rec-unsupported" class="empty-note hidden st-unsupported">Tu navegador no permite grabar aquí. Sube un video de tu galería (máx. 60 s).</div>
+      <div class="st-bottom">
+        <div id="rec-sound-line"></div>
+        <div id="rec-ui">
+          <div class="rec-time" id="rec-time">0:00 / 0:15</div>
+          <div class="st-durs" id="rec-durs">
+            <button type="button" data-dur="15" class="sel">15 s</button>
+            <button type="button" data-dur="30">30 s</button>
+            <button type="button" data-dur="60">60 s</button>
+            <button type="button" data-studio-tab="foto">FOTO</button>
           </div>
         </div>
-        <div id="publish-box" style="margin-top:14px"></div>
+        <div id="st-foto-ui">
+          <div class="st-durs">
+            <button type="button" data-studio-tab="video">VIDEO</button>
+            <button type="button" data-studio-tab="foto" class="active">FOTO</button>
+          </div>
+        </div>
+        <div class="st-actions">
+          <button class="st-gallery" id="st-gallery-btn" type="button" aria-label="Abrir la galería">
+            <span class="st-gallery-thumb" id="st-gallery-thumb">🖼</span>
+            <span class="st-gallery-lbl">Galería</span>
+          </button>
+          <button id="rec-btn" type="button" aria-label="Grabar o pausar la grabación"><span id="rec-btn-ic"></span></button>
+          <button id="st-shutter" type="button" aria-label="Tomar foto"></button>
+          <span class="st-next-slot">
+            <button class="st-next hidden" id="rec-done" type="button" aria-label="Siguiente: vista previa">✓<span>Siguiente</span></button>
+            <button class="st-next hidden" id="st-foto-done" type="button" aria-label="Siguiente: vista previa">✓<span>Siguiente</span></button>
+          </span>
+        </div>
       </div>
-      <div class="studio-tabs">
-        <button type="button" data-studio-tab="foto" class="active">FOTO</button>
-        <button type="button" data-studio-tab="video">VIDEO</button>
+      <div id="rec-has-video" class="hidden st-hasvideo">
+        <span style="flex:1">🎬 Video listo. Revísalo y publícalo.</span>
+        <button class="btn btn-small btn-green" id="rec-continue" type="button">Continuar</button>
+        <button class="btn btn-small" id="rec-discard" type="button">Descartar</button>
       </div>
+      <div id="publish-box" class="publish-sheet"></div>
     </div>
     <input type="file" id="file-photo-cam" accept="image/*" capture="environment" class="hidden" />
 
@@ -1797,6 +1838,9 @@
     /* ---------- Vista Perfil tipo Instagram ---------- */
     function showProfileView(){
       if(S.currentRoomId) leaveRoom();
+      // Recordamos de qué vista venía el usuario para que la flecha ← del
+      // perfil regrese ahí (normalmente el Feed).
+      if(S.mainNav && S.mainNav !== "perfil") S.profileFrom = S.mainNav;
       // No cerramos un DM en curso al ver un perfil desde Amigos/Chats: solo cambiamos de vista
       setActiveTab("profile");
       renderProfileView();
@@ -1822,7 +1866,7 @@
            Siguiendo · Seguidores · Me gusta, foto grande a la derecha con
            punto de en línea, bio y pastillas simples. Reportar/Bloquear y
            amigos viven en el menú ⋯; Ingresos en su propia hoja. */
-        html+='<div class="tk-topbar">' + (!isOwn ? '<button class="btn btn-small btn-ghost" id="prof-back" type="button">← Volver</button>' : '<span></span>') + '<button class="icon-btn" id="prof-menu-btn" type="button" aria-label="Más opciones" title="Más opciones">⋯</button></div>';
+        html+='<div class="tk-topbar"><button class="btn btn-small btn-ghost" id="prof-back" type="button" aria-label="Regresar a la vista anterior">← Volver</button><button class="icon-btn" id="prof-menu-btn" type="button" aria-label="Más opciones" title="Más opciones">⋯</button></div>';
         html+='<div class="tk-head"><div class="tk-main"><div class="tk-name">'+esc(name)+'</div>' +
           '<div class="tk-handle">@'+esc(slugify(name))+' <span class="mono">#'+esc(num)+'</span>'+(prof&&prof.isGuest?' <span class="badge badge-invitado">INVITADO</span>':"")+'</div>' +
           '<div class="tk-stats"><button class="tk-stat" type="button" id="ig-following-btn"><b id="ig-following-count">…</b><span>Siguiendo</span></button><button class="tk-stat" type="button" id="ig-followers-btn"><b id="ig-followers-count">…</b><span>Seguidores</span></button><div class="tk-stat"><b id="ig-likes-count">…</b><span>Me gusta</span></div></div>' +
@@ -1862,7 +1906,12 @@
         if(tp) tp.addEventListener("click", function(){ tp.classList.add("active"); if(tsd) tsd.classList.remove("active"); var g=$("prof-posts-grid"); if(g) g.classList.remove("hidden"); var s=$("prof-saved-grid"); if(s) s.classList.add("hidden"); });
         if(tsd) tsd.addEventListener("click", function(){ tsd.classList.add("active"); if(tp) tp.classList.remove("active"); var g=$("prof-posts-grid"); if(g) g.classList.add("hidden"); var s=$("prof-saved-grid"); if(s) s.classList.remove("hidden"); if(typeof loadSavedGrid==="function") loadSavedGrid(); });
         var mb=$("prof-menu-btn"); if(mb) mb.addEventListener("click", function(){ if(typeof openProfileMenu==="function") openProfileMenu(uid, isOwn, name, num); });
-        var back=$("prof-back"); if(back) back.addEventListener("click", function(){ showFriendsView(); });
+        var back=$("prof-back"); if(back) back.addEventListener("click", function(){
+          var from = S.profileFrom || "feed";
+          if(from === "salas") showLobby();
+          else if(from === "chats" || from === "amigos") showFriendsView();
+          else showFeedView();
+        });
         if(isOwn){
           var eb=$("prof-edit-btn"); if(eb) eb.addEventListener("click", function(){ renderProfileEdit(prof||S.profile); });
           var gb=$("prof-earnings-btn"); if(gb) gb.addEventListener("click", function(){ if(typeof openEarningsSheet==="function") openEarningsSheet(); });
@@ -2274,10 +2323,12 @@
     function renderPublishBox(){
       var box = $("publish-box"); if(!box) return;
       if(typeof syncStudioToPending === "function") syncStudioToPending();
-      if(!FEED.pendingImgs.length && !FEED.pendingVideo){ box.innerHTML = ""; return; }
+      if(typeof syncGalleryThumb === "function") syncGalleryThumb();
+      if(!FEED.pendingImgs.length && !FEED.pendingVideo){ box.innerHTML = ""; if(typeof closePublishSheet === "function") closePublishSheet(); return; }
       if(FEED.pendingVideo && !FEED.pendingImgs.length){
         var pv = FEED.pendingVideo;
-        var vhtml = '<div style="background:var(--panel);border:1px solid var(--line2);border-radius:16px;padding:14px;margin-bottom:14px"><strong>Nuevo video</strong> <span style="color:var(--muted);font-size:.85rem">(' + Math.round(pv.duration) + ' s · ' + (pv.file.size/1048576).toFixed(1) + ' MB)</span>';
+        var vhtml = '<div class="sheet-top"><button class="st-round" id="pub-sheet-back" type="button" aria-label="Volver a la cámara">←</button><strong>Vista previa</strong></div>';
+        vhtml += '<div style="background:var(--panel);border:1px solid var(--line2);border-radius:16px;padding:14px;margin-bottom:14px"><strong>Nuevo video</strong> <span style="color:var(--muted);font-size:.85rem">(' + Math.round(pv.duration) + ' s · ' + (pv.file.size/1048576).toFixed(1) + ' MB)</span>';
         vhtml += '<video class="publish-video-preview" src="' + esc(pv.previewUrl || "") + '" controls playsinline></video>';
         vhtml += '<div class="field" style="margin-bottom:10px"><label for="pub-caption">Descripción</label><textarea id="pub-caption" rows="2" maxlength="300" placeholder="Descripción… #etiquetas"></textarea></div>';
         vhtml += '<div class="field" style="margin-bottom:6px"><label for="pub-overlay">Texto sobre el video (subtítulo)</label><input id="pub-overlay" type="text" maxlength="80" placeholder="Ej. ¡Miren esto! 🔥" value="' + esc(FEED.textOverlay || "") + '" /></div>';
@@ -2288,18 +2339,21 @@
         vhtml += '<div style="display:flex;gap:8px"><button class="btn btn-green" id="pub-send-video" type="button" style="flex:1">Publicar video</button><button class="btn" id="pub-cancel-video" type="button">Cancelar</button></div>';
         vhtml += '<p style="color:var(--muted2);font-size:.8rem;margin:10px 0 0">Video máx. 60 s</p></div>';
         box.innerHTML = vhtml;
+        var bk1 = $("pub-sheet-back"); if(bk1) bk1.addEventListener("click", function(){ if(typeof closePublishSheet === "function") closePublishSheet(); });
         $("pub-cancel-video").addEventListener("click", function(){ FEED.pendingVideo = null; renderPublishBox(); });
         $("pub-send-video").addEventListener("click", function(){ if(typeof publishVideoPost==="function") publishVideoPost(); });
         if(typeof attachPublishExtras === "function") attachPublishExtras();
         return;
       }
-      var html = '<div style="background:var(--panel);border:1px solid var(--line2);border-radius:16px;padding:14px;margin-bottom:14px"><strong>Nueva publicación</strong> <span style="color:var(--muted);font-size:.85rem">('+FEED.pendingImgs.length+' de 10 fotos)</span>';
+      var html = '<div class="sheet-top"><button class="st-round" id="pub-sheet-back" type="button" aria-label="Volver a la cámara">←</button><strong>Vista previa</strong></div>';
+      html += '<div style="background:var(--panel);border:1px solid var(--line2);border-radius:16px;padding:14px;margin-bottom:14px"><strong>Nueva publicación</strong> <span style="color:var(--muted);font-size:.85rem">('+FEED.pendingImgs.length+' de 10 fotos)</span>';
       html += '<div class="publish-previews">' + FEED.pendingImgs.map(function(src,i){ return '<span class="pv"><img src="'+esc(src)+'" alt="Foto '+(i+1)+'" /><button type="button" data-pv-remove="'+i+'" aria-label="Quitar foto">✕</button></span>'; }).join("") + '</div>';
       html += '<div class="field" style="margin-bottom:10px"><label for="pub-caption">Descripción</label><textarea id="pub-caption" rows="2" maxlength="300" placeholder="Descripción… #etiquetas"></textarea></div>';
       html += (typeof donateToggleHtml === "function" ? donateToggleHtml() : "");
       html += '<div style="display:flex;gap:8px"><button class="btn btn-green" id="pub-send" type="button" style="flex:1">Publicar</button><button class="btn" id="pub-cancel" type="button">Cancelar</button></div>';
       html += '</div>';
       box.innerHTML = html;
+      var bk2 = $("pub-sheet-back"); if(bk2) bk2.addEventListener("click", function(){ if(typeof closePublishSheet === "function") closePublishSheet(); });
       $("pub-cancel").addEventListener("click", function(){ FEED.pendingImgs = []; renderPublishBox(); });
       $("pub-send").addEventListener("click", publishPost);
       if(typeof attachPublishExtras === "function") attachPublishExtras();
@@ -3835,6 +3889,7 @@
           FEED.pendingImgs = [];
           FEED.pendingVideo = meta;
           renderPublishBox();
+          if(typeof openPublishSheet === "function") openPublishSheet();
           toast("Video listo (" + Math.round(meta.duration) + " s). Escribe la descripción y publica.", "ok");
         });
       });
@@ -4175,20 +4230,64 @@
     }
     function attachPublishExtras(){
       var dt = $("pub-donations"); if(dt) dt.addEventListener("change", function(){ FEED.donationsOn = this.checked; });
-      var ov = $("pub-overlay"); if(ov) ov.addEventListener("input", function(){ FEED.textOverlay = this.value; });
+      var ov = $("pub-overlay"); if(ov) ov.addEventListener("input", function(){ FEED.textOverlay = this.value; if(typeof syncOverlayStage === "function") syncOverlayStage(); });
       document.querySelectorAll("[data-ov-color]").forEach(function(b){
         b.addEventListener("click", function(){
           FEED.overlayColor = b.getAttribute("data-ov-color");
           document.querySelectorAll("[data-ov-color]").forEach(function(x){ x.classList.toggle("sel", x === b); });
+          if(typeof syncOverlayStage === "function") syncOverlayStage();
         });
       });
       var sc = $("pub-sound-clear"); if(sc) sc.addEventListener("click", function(){ STUDIO.sound = null; syncStudioSoundChip(); renderPublishBox(); });
     }
+    /* La pastilla superior del estudio muestra el sonido fijado (o "Sonido
+       original") y la línea bajo la cámara recuerda que suena al grabar. */
     function syncStudioSoundChip(){
-      var c = $("studio-sound-chip");
-      if(c) c.textContent = STUDIO.sound ? ("🎵 " + (STUDIO.sound.name || "Audio")) : "";
+      var pill = $("studio-sound-pill");
+      if(pill) pill.textContent = STUDIO.sound ? ("🎵 " + (STUDIO.sound.name || "Audio")) : "🎵 Sonido original";
       var sl = $("rec-sound-line");
-      if(sl) sl.innerHTML = STUDIO.sound ? '<div class="pub-sound">🎵 Usando: ' + esc(STUDIO.sound.name || "Audio") + ' · ' + esc(STUDIO.sound.authorName || "") + ' — suena al grabar y tu micrófono va apagado</div>' : "";
+      if(sl) sl.innerHTML = STUDIO.sound ? '<div class="pub-sound">🎵 ' + esc(STUDIO.sound.name || "Audio") + ' · ' + esc(STUDIO.sound.authorName || "") + ' — suena al grabar, micrófono apagado</div>' : "";
+    }
+    /* ---------- Hoja de vista previa / descripción sobre el estudio ---------- */
+    function openPublishSheet(){ var b = $("publish-box"); if(b) b.classList.add("pub-open"); }
+    function closePublishSheet(){ var b = $("publish-box"); if(b) b.classList.remove("pub-open"); }
+    /* Texto/subtítulo en vivo sobre la cámara (mismo texto y color que
+       llevará la publicación). */
+    function syncOverlayStage(){
+      var o = $("st-overlay-text"); if(!o) return;
+      var t = (typeof FEED !== "undefined" && FEED.textOverlay) || "";
+      o.textContent = t;
+      o.style.color = (typeof FEED !== "undefined" && FEED.overlayColor) || "#FFFFFF";
+      o.classList.toggle("hidden", !t);
+    }
+    /* Miniatura del botón de galería: última foto elegida o póster del
+       video pendiente; sin material, el icono 🖼. También decide si el
+       botón ✓ Siguiente de FOTO se ve y qué muestra el escenario. */
+    function syncGalleryThumb(){
+      var th = $("st-gallery-thumb");
+      var last = (typeof FEED !== "undefined" && FEED.pendingImgs && FEED.pendingImgs.length) ? FEED.pendingImgs[FEED.pendingImgs.length - 1] : null;
+      var poster = (typeof FEED !== "undefined" && FEED.pendingVideo && FEED.pendingVideo.poster) ? FEED.pendingVideo.poster : null;
+      if(th){
+        if(last) th.innerHTML = '<img src="' + last + '" alt="" />';
+        else if(poster) th.innerHTML = '<img src="' + esc(poster) + '" alt="" />';
+        else th.textContent = "🖼";
+      }
+      var fd = $("st-foto-done");
+      if(fd) fd.classList.toggle("hidden", !last);
+      syncPhotoStage();
+    }
+    /* En modo FOTO sin cámara activa, el escenario muestra la última foto;
+       sin foto ni cámara, el aviso de usar la galería. */
+    function syncPhotoStage(){
+      var img = $("st-photo-img"), nc = $("st-nocam");
+      var last = (typeof FEED !== "undefined" && FEED.pendingImgs && FEED.pendingImgs.length) ? FEED.pendingImgs[FEED.pendingImgs.length - 1] : null;
+      var inFoto = typeof STUDIO !== "undefined" && STUDIO.mode === "foto";
+      var hasStream = typeof REC !== "undefined" && !!REC.stream;
+      if(img){
+        if(inFoto && !hasStream && last){ img.src = last; img.classList.remove("hidden"); }
+        else img.classList.add("hidden");
+      }
+      if(nc) nc.classList.toggle("hidden", !(inFoto && !hasStream && !last));
     }
     function syncStudioToPending(){
       var st = $("studio"); if(!st || st.classList.contains("hidden")) return;
@@ -4206,8 +4305,11 @@
       syncStudioSoundChip();
       studioSetMode(mode || "foto");
       renderPublishBox();
+      syncOverlayStage();
+      syncGalleryThumb();
     }
     function closeStudio(){
+      closePublishSheet();
       stopRecStream();
       stopStudioSound();
       var st = $("studio"); if(st) st.classList.add("hidden");
@@ -4215,11 +4317,56 @@
     function studioSetMode(mode, silent){
       STUDIO.mode = mode;
       document.querySelectorAll("[data-studio-tab]").forEach(function(b){ b.classList.toggle("active", b.getAttribute("data-studio-tab") === mode); });
-      var f = $("studio-foto"), v = $("studio-video");
-      if(f) f.classList.toggle("hidden", mode !== "foto");
-      if(v) v.classList.toggle("hidden", mode !== "video");
-      if(mode === "video"){ syncStudioSoundChip(); startRecPreview(); }
-      else stopRecStream();
+      var st = $("studio");
+      if(st){ st.classList.toggle("mode-video", mode === "video"); st.classList.toggle("mode-foto", mode !== "video"); }
+      if(mode === "video"){
+        syncStudioSoundChip();
+        /* Si la vista previa se abrió en modo FOTO (solo video, sin
+           micrófono) y no hay sonido reutilizado, se reabre con audio
+           para que el video lleve la voz. */
+        if(REC.stream && !STUDIO.sound && REC.stream.getAudioTracks().length === 0){
+          REC.stream.getTracks().forEach(function(t){ try{ t.stop(); }catch(e){} });
+          REC.stream = null;
+        }
+        startRecPreview();
+      } else {
+        if(REC.recording) recPauseSeg();
+        startPhotoPreview();
+      }
+      syncPhotoStage();
+    }
+
+    /* ---------- Modo FOTO: vista previa en vivo y disparador ---------- */
+    var PHOTO_STARTING = false;
+    function startPhotoPreview(){
+      var pv = $("rec-preview");
+      if(REC.stream){ if(pv && pv.srcObject !== REC.stream) pv.srcObject = REC.stream; syncPhotoStage(); return; }
+      if(!(navigator.mediaDevices && navigator.mediaDevices.getUserMedia)){ syncPhotoStage(); return; }
+      if(PHOTO_STARTING) return;
+      PHOTO_STARTING = true;
+      navigator.mediaDevices.getUserMedia({video:{facingMode:REC.facing}, audio:false}).then(function(stream){
+        PHOTO_STARTING = false;
+        REC.stream = stream;
+        var p2 = $("rec-preview"); if(p2) p2.srcObject = stream;
+        syncPhotoStage();
+      }).catch(function(){ PHOTO_STARTING = false; syncPhotoStage(); });
+    }
+    function shutterTap(){
+      var v = $("rec-preview");
+      if(REC.stream && v && v.videoWidth){
+        if(FEED.pendingImgs.length >= 10){ toast("Máximo 10 fotos por publicación.", "err"); return; }
+        var w = v.videoWidth, h = v.videoHeight, sc = Math.min(1, 1280 / Math.max(w, h));
+        var cv = document.createElement("canvas");
+        cv.width = Math.max(2, Math.round(w * sc)); cv.height = Math.max(2, Math.round(h * sc));
+        try{
+          cv.getContext("2d").drawImage(v, 0, 0, cv.width, cv.height);
+          var d = cv.toDataURL("image/jpeg", 0.85);
+          if(d){ FEED.pendingImgs.push(d); renderPublishBox(); toast("Foto " + FEED.pendingImgs.length + " de 10 📸 Cuando termines, toca ✓ Siguiente.", "ok"); }
+        }catch(e){ toast("No se pudo tomar la foto.", "err"); }
+        return;
+      }
+      /* Sin cámara disponible: la galería es la acción principal. */
+      var f = $("file-post"); if(f) f.click();
     }
 
     /* ---------- Grabadora por segmentos ---------- */
@@ -4229,6 +4376,8 @@
       if(REC_OK) return;
       var u = $("rec-unsupported"); if(u) u.classList.remove("hidden");
       var r = $("rec-ui"); if(r) r.classList.add("hidden");
+      var rb = $("rec-btn"); if(rb) rb.classList.add("hidden");
+      var rs = $("rec-side"); if(rs) rs.classList.add("hidden");
     }
     function pickRecMime(){
       var cands = ["video/mp4", "video/webm;codecs=vp9,opus", "video/webm;codecs=vp8,opus", "video/webm"];
@@ -4261,6 +4410,7 @@
       var fill = $("rec-fill"); if(fill) fill.style.width = Math.min(100, el / max * 100) + "%";
       var tm = $("rec-time"); if(tm) tm.textContent = fmtDur(el) + " / " + fmtDur(max);
       var btn = $("rec-btn"); if(btn) btn.classList.toggle("recording", REC.recording);
+      var bic = $("rec-btn-ic"); if(bic) bic.textContent = REC.recording ? "⏸" : (REC.chunks.length ? "▶" : "");
       var has = REC.chunks.length > 0 && !REC.recording;
       var dn = $("rec-done"); if(dn) dn.classList.toggle("hidden", !has);
       var rt = $("rec-retake"); if(rt) rt.classList.toggle("hidden", !has);
@@ -4331,6 +4481,7 @@
         FEED.pendingVideo = meta;
         recReset();
         renderPublishBox();
+        openPublishSheet();
         toast("Video grabado listo 🎬 Agrega texto y publica.", "ok");
       });
     }
@@ -4360,12 +4511,14 @@
       db.collection("posts").doc(rootId).get().then(function(s){ show(s.exists ? Object.assign({id:s.id}, s.data()) : p); }).catch(function(){ show(p); });
     }
 
-    /* ---------- Ingresos / Monetización en hoja (desde el perfil) ---------- */
+    /* ---------- Ingresos en hoja (desde el perfil) ----------
+       Solo Saldo, Recaudado, Cobros, movimientos y Retirar. La sección
+       "📈 Monetización" se quitó de la vista a pedido del usuario; el
+       cálculo interno del feed no se toca. */
     function openEarningsSheet(){
       if(!S.profile) return;
-      openModal('<h2>💰 Ingresos</h2><div id="prof-earnings"><div class="empty-note">Cargando ingresos…</div></div><div class="sec-title">📈 Monetización</div><div id="prof-monet"><div class="empty-note">Cargando monetización…</div></div><div class="actions"><button class="btn" onclick="closeModal()" type="button">Cerrar</button></div>');
+      openModal('<h2>💰 Ingresos</h2><div id="prof-earnings"><div class="empty-note">Cargando ingresos…</div></div><div class="actions"><button class="btn" onclick="closeModal()" type="button">Cerrar</button></div>');
       if(typeof loadEarningsPanel === "function") loadEarningsPanel();
-      if(typeof loadMonetPanel === "function") loadMonetPanel(S.profile.uid, true);
     }
 
     /* ---------- Menú ⋯ del perfil ---------- */
@@ -4385,10 +4538,51 @@
       var bl = $("pm-block"); if(bl) bl.addEventListener("click", function(){ closeModal(); blockUser(uid, name); showLobby(); });
     }
 
+    /* ---------- Pastilla de sonido y editor de texto del estudio ---------- */
+    function openSoundPill(){
+      if(STUDIO.sound){
+        openModal('<h2>🎵 ' + esc(STUDIO.sound.name || "Audio") + '</h2><p class="sub">de ' + esc(STUDIO.sound.authorName || "") + ' · Suena mientras grabas y tu micrófono va apagado.</p><div class="actions"><button class="btn btn-pink" id="pill-snd-clear" type="button">Quitar sonido</button><button class="btn" onclick="closeModal()" type="button">Cerrar</button></div>');
+        var clr = $("pill-snd-clear");
+        if(clr) clr.addEventListener("click", function(){
+          STUDIO.sound = null;
+          syncStudioSoundChip();
+          closeModal();
+          toast("Sonido quitado: el video llevará tu sonido original.", "ok");
+        });
+      } else {
+        toast("Este video llevará tu sonido original 🎙 Para reutilizar un audio, abre un video del feed y toca «Usar este audio».", "ok");
+      }
+    }
+    function openTextSheet(){
+      openModal('<h2>Aa Texto sobre el video</h2>' +
+        '<div class="field"><label for="st-ov-text">Texto / subtítulo</label><input id="st-ov-text" type="text" maxlength="80" placeholder="Ej. ¡Miren esto! 🔥" value="' + esc(FEED.textOverlay || "") + '" /></div>' +
+        '<div class="ov-chips">' + overlayChipsHtml() + '</div>' +
+        '<div class="actions"><button class="btn btn-green" id="st-ov-done" type="button">Listo</button><button class="btn" onclick="closeModal()" type="button">Cancelar</button></div>');
+      var inp = $("st-ov-text");
+      if(inp) inp.addEventListener("input", function(){ FEED.textOverlay = this.value; syncOverlayStage(); });
+      document.querySelectorAll("[data-ov-color]").forEach(function(b){
+        b.addEventListener("click", function(){
+          FEED.overlayColor = b.getAttribute("data-ov-color");
+          document.querySelectorAll("[data-ov-color]").forEach(function(x){ x.classList.toggle("sel", x === b); });
+          syncOverlayStage();
+        });
+      });
+      var dn = $("st-ov-done"); if(dn) dn.addEventListener("click", function(){ closeModal(); });
+    }
+
     /* ---------- Wiring del estudio y del FAB ---------- */
     (function(){
       var fab = $("fab-room"); if(fab) fab.addEventListener("click", function(){ if(typeof openCreateRoom === "function") openCreateRoom(); });
       var sc = $("studio-close"); if(sc) sc.addEventListener("click", function(){ closeStudio(); });
+      var pill = $("studio-sound-pill"); if(pill) pill.addEventListener("click", openSoundPill);
+      var txb = $("st-text-btn"); if(txb) txb.addEventListener("click", openTextSheet);
+      var gb = $("st-gallery-btn"); if(gb) gb.addEventListener("click", function(){
+        var f = $(STUDIO.mode === "video" ? "file-post-video" : "file-post");
+        if(f) f.click();
+      });
+      var sh = $("st-shutter"); if(sh) sh.addEventListener("click", shutterTap);
+      var fdn = $("st-foto-done"); if(fdn) fdn.addEventListener("click", function(){ if(FEED.pendingImgs.length) openPublishSheet(); });
+      var rc = $("rec-continue"); if(rc) rc.addEventListener("click", function(){ openPublishSheet(); });
       document.querySelectorAll("[data-studio-tab]").forEach(function(b){
         b.addEventListener("click", function(){ studioSetMode(b.getAttribute("data-studio-tab")); });
       });
