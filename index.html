@@ -294,6 +294,11 @@
       .stories-row{display:flex;gap:14px;overflow-x:auto;padding:4px 2px 14px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
       .stories-row::-webkit-scrollbar{display:none}
       .story-item{position:relative;background:none;border:none;color:var(--text);display:flex;flex-direction:column;align-items:center;gap:6px;min-width:70px;padding:0;cursor:pointer;flex:none}
+      .story-main{display:flex;flex-direction:column;align-items:center;gap:6px;background:none;border:none;color:inherit;font:inherit;padding:0;margin:0;cursor:pointer;text-align:center}
+      /* El input de estados NO usa display:none: con display:none, varios
+         navegadores móviles ignoran la activación por <label for>; oculto
+         visual de 1px el label lo abre de forma nativa en todos. */
+      #file-story{position:absolute;width:1px;height:1px;opacity:0;overflow:hidden;pointer-events:none}
       .story-ring{width:62px;height:62px;border-radius:50%;padding:3px;background:var(--line2);display:flex;flex:none}
       .story-ring.unseen{background:linear-gradient(135deg,var(--green),var(--cyan),var(--pink))}
       .story-ring .story-av{width:100%;height:100%;border-radius:50%;overflow:hidden;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:1.3rem;color:#0a0f1c;border:2px solid var(--bg)}
@@ -650,7 +655,7 @@
         <div id="view-feed" class="view hidden">
           <div class="lobby-head"><h1>Feed</h1></div>
           <div id="stories-row" class="stories-row"></div>
-          <input type="file" id="file-story" accept="image/*,video/mp4,video/webm,video/quicktime" class="hidden" />
+          <input type="file" id="file-story" accept="image/*,video/mp4,video/webm,video/quicktime" />
           <div class="feed-search">
             <input id="feed-q" type="search" placeholder="🔎 Buscar personas o #etiquetas…" aria-label="Buscar personas o etiquetas" autocomplete="off" />
             <div id="feed-q-results"></div>
@@ -1958,9 +1963,10 @@
       var posts = sortedFeedPosts();
       if(FEED.tagFilter) posts = posts.filter(function(p){ return (p.tags||[]).indexOf(FEED.tagFilter) >= 0; });
       if(!posts.length){
-        box.innerHTML = FEED.tagFilter
+        box.innerHTML = (FEED.tagFilter
           ? '<div class="empty-note">Sin publicaciones con <strong>#'+esc(FEED.tagFilter)+'</strong> todavía.</div>'
-          : '<div class="empty-note">Sin publicaciones todavía.</div>';
+          : '<div class="empty-note">Sin publicaciones todavía.</div>') + renderAdCard(0);
+        pushAdsense();
         return;
       }
       if(typeof checkRepostOriginals === "function") checkRepostOriginals(posts);
@@ -1969,6 +1975,9 @@
         html += postCardHtml(p);
         if((i+1) % 5 === 0) html += renderAdCard(adN++);
       });
+      /* Con pocas publicaciones (1–4) la cadencia de 5 nunca dispara: se
+         garantiza al menos una tarjeta de anuncio en video al final. */
+      if(adN === 0) html += renderAdCard(adN++);
       box.innerHTML = html;
       if(typeof observeFeedVideos==="function") observeFeedVideos(box);
       if(typeof observePostViews==="function") observePostViews(box);
@@ -3696,9 +3705,26 @@
     function renderStoriesRow(){
       var row = $("stories-row"); if(!row || !S.profile) return;
       var mine = STORIES.byUser[S.profile.uid] || [];
-      var html = '<button class="story-item" type="button" data-story-add>' +
-        '<span class="story-ring' + (mine.length ? " unseen" : "") + '">' + storyAvatarHtml(S.profile.name, S.profile.uid, S.profile.photo) + '</span>' +
-        '<span class="story-plus">＋</span><span class="story-name">Tu estado</span></button>';
+      var ringHtml = '<span class="story-ring' + (mine.length ? " unseen" : "") + '">' + storyAvatarHtml(S.profile.name, S.profile.uid, S.profile.photo) + '</span>';
+      var nameHtml = '<span class="story-name">Tu estado</span>';
+      /* Crear estado se abre con un <label for="file-story"> real, no con un
+         click() programático sobre el input oculto: en navegadores móviles y
+         webviews ese click sintético se ignora en silencio y el compositor
+         nunca abría. El label activa el input de forma nativa al tocarlo.
+         Con estado activo, el círculo abre el visor (JS) y el ＋ es el label.
+         Invitado: se conserva el botón JS que pide crear cuenta primero. */
+      var mainHtml, plusHtml;
+      if(isGuestUser()){
+        mainHtml = '<button class="story-main" type="button" data-story-add>' + ringHtml + '<span class="story-plus">＋</span>' + nameHtml + '</button>';
+        plusHtml = '';
+      } else if(mine.length){
+        mainHtml = '<button class="story-main" type="button" data-story-add aria-label="Ver tu estado">' + ringHtml + nameHtml + '</button>';
+        plusHtml = '<label class="story-plus" for="file-story" aria-label="Agregar otro estado">＋</label>';
+      } else {
+        mainHtml = '<label class="story-main" for="file-story" aria-label="Crear estado">' + ringHtml + nameHtml + '</label>';
+        plusHtml = '<label class="story-plus" for="file-story" aria-hidden="true">＋</label>';
+      }
+      var html = '<div class="story-item">' + mainHtml + plusHtml + '</div>';
       STORIES.order.forEach(function(uid){
         var list = STORIES.byUser[uid] || []; if(!list.length) return;
         var first = list[list.length - 1];
