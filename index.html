@@ -431,6 +431,31 @@
       .act-dot{width:8px;height:8px;border-radius:50%;background:var(--cyan);flex:none;margin-top:7px}
       .chat-time{color:var(--muted2);font-size:.74rem;white-space:nowrap}
       .unread-dot{min-width:20px;height:20px;border-radius:999px;background:var(--cyan);color:#00222a;font-size:.7rem;font-weight:800;display:inline-flex;align-items:center;justify-content:center;padding:0 6px}
+      /* Pasarela de avisos de la sala: una sola línea, rota sola */
+      .ticker{flex:none;display:flex;align-items:center;gap:10px;background:#000;border-bottom:1px solid var(--line);padding:6px 14px;min-height:29px}
+      .ticker-txt{flex:1;min-width:0;font-size:.79rem;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;transition:opacity .3s ease}
+      .ticker-txt.fade{opacity:0}
+      .ticker-dots{display:flex;gap:4px;flex:none}
+      .ticker-dots span{width:5px;height:5px;border-radius:50%;background:#2b2b2b}
+      .ticker-dots span.on{background:var(--cyan)}
+      /* Franja de abiertos: fija justo encima del menú inferior */
+      .open-tabs{display:flex;gap:8px;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;background:#000;border-top:1px solid var(--line);padding:8px 10px;flex:none}
+      .open-tabs::-webkit-scrollbar{display:none}
+      .open-chip{display:inline-flex;align-items:center;gap:7px;flex:none;background:#111;border:1px solid var(--line2);border-radius:999px;padding:4px 5px 4px 11px;color:var(--text);font-size:.85rem;font-weight:600;max-width:210px;min-height:34px;cursor:pointer}
+      .open-chip.active{border-color:var(--cyan)}
+      .open-chip .lbl{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+      .open-chip .avatar{width:22px;height:22px;font-size:.68rem}
+      .open-chip .udot{width:8px;height:8px;border-radius:50%;background:var(--cyan);flex:none}
+      .open-chip .x{width:24px;height:24px;min-height:24px;border-radius:50%;border:none;background:#1e1e1e;color:var(--muted);font-size:.72rem;font-weight:800;display:inline-flex;align-items:center;justify-content:center;flex:none;padding:0}
+      /* Perfil: contadores tocables, reenvíos y casilla de publicar */
+      .ig-stat-btn{background:none;border:none;color:var(--text);text-align:center;padding:0;min-height:0;cursor:pointer;font:inherit}
+      .ig-stat-btn b{display:block;font-size:1.15rem}
+      .ig-stat-btn span{font-size:.72rem;color:var(--muted);letter-spacing:.02em}
+      .repost-line{padding:9px 14px 0;color:var(--muted);font-size:.86rem}
+      .repost-line b{color:var(--text)}
+      .repost-gone{margin:10px 14px 0;background:#0d0d0d;border:1px dashed rgba(255,255,255,.2);border-radius:12px;padding:16px;color:var(--muted);font-size:.92rem;text-align:center}
+      .posts-grid button.add-tile{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;background:#0b0b0b;color:var(--cyan);font-size:1.7rem;font-weight:700;border:1px dashed rgba(0,229,255,.4)}
+      .posts-grid button.add-tile span{font-size:.72rem;font-weight:600;color:var(--muted)}
       ins.adsbygoogle{display:block;min-height:60px}
       /* toast */
       #toasts{position:fixed; left:50%; transform:translateX(-50%); bottom:calc(86px + var(--bottom-pad)); z-index:90; display:flex; flex-direction:column; gap:8px; width:min(92vw,430px)}
@@ -591,10 +616,10 @@
                 <div class="rn" id="room-title"># Sala</div>
                 <div class="rs" id="room-sub"></div>
               </div>
-              <span class="ttl-chip" id="room-ttl" title="Los mensajes de esta sala se borran solos">se borra en 40 min</span>
               <button class="icon-btn" id="btn-room-people" type="button" title="Presentes y moderación" aria-label="Presentes y moderación">👥</button>
               <button class="icon-btn" id="btn-room-share" type="button" title="Compartir esta sala" aria-label="Compartir esta sala">↗</button>
             </div>
+            <div class="ticker" id="room-ticker"><span class="ticker-txt" id="ticker-txt">⏱️ Los mensajes se borran en 40 minutos</span><span class="ticker-dots" id="ticker-dots"></span></div>
             <div class="msgs" id="room-msgs"></div>
             <div id="room-muted" class="muted-note hidden"></div>
             <div class="emoji-panel hidden" id="emoji-panel">
@@ -627,13 +652,8 @@
             <input id="feed-q" type="search" placeholder="🔎 Buscar personas o #etiquetas…" aria-label="Buscar personas o etiquetas" autocomplete="off" />
             <div id="feed-q-results"></div>
           </div>
-          <div style="display:flex;gap:8px;margin-bottom:12px">
-            <button class="btn btn-green" id="btn-publish" type="button" style="flex:1">Publicar fotos</button>
-            <button class="btn" id="btn-publish-video" type="button" style="flex:1">Video · máx 60 s</button>
-          </div>
           <input type="file" id="file-post" accept="image/*" multiple class="hidden" />
           <input type="file" id="file-post-video" accept="video/mp4,video/webm,video/quicktime,.mp4,.webm,.mov" class="hidden" />
-          <div id="publish-box"></div>
           <div id="feed-filter"></div>
           <div id="feed-list"><div class="empty-note">Cargando el feed…</div></div>
           <button class="btn hidden" id="btn-feed-more" type="button" style="width:100%;margin-bottom:8px">Cargar más</button>
@@ -680,6 +700,8 @@
           </div>
         </div>
       </main>
+
+      <div id="open-tabs" class="open-tabs hidden" aria-label="Salas y chats abiertos"></div>
 
       <nav id="main-nav" aria-label="Menú principal">
         <button class="main-nav-btn active" type="button" data-nav="salas"><span class="ic">🏠</span><span>Salas</span></button>
@@ -1480,14 +1502,57 @@
       }, function(){});
     }
     document.addEventListener("click", function(e){ var b=e.target.closest("[data-open-dm-chip]"); if(b) openDm(b.getAttribute("data-open-dm-chip")); });
-    /* Las pestañas rápidas de abajo y los renglones del lobby se eliminaron:
-       S.tabs sigue existiendo SOLO como registro interno de no leídos (alimenta
-       el badge de Chats del menú principal) y de la sala/chat abierto. Ya no se
-       dibuja ninguna barra de pestañas: cambiar de sala o chat se hace desde las
-       vistas Salas y Chats del menú de abajo. */
+    /* Franja de abiertos: fila fina FIJA justo encima del menú inferior, solo
+       visible si hay algo abierto. Primero las salas abiertas (# nombre) y
+       después los chats 1 a 1 abiertos (avatar + nombre), cada chip con punto
+       cian si hay mensajes sin leer y ✕ para cerrar. Salir con ← NO cierra:
+       la sala o el chat SIGUE en la franja hasta tocar su ✕. S.tabs es el
+       registro que la alimenta (y también el badge del menú principal). */
     function renderTabs(){
       updateMainNavBadge();
+      renderOpenStrip();
     }
+    function renderOpenStrip(){
+      var strip = $("open-tabs"); if(!strip) return;
+      var html = "";
+      S.tabs.filter(function(t){ return t.type === "room"; }).forEach(function(t){
+        var r = S.rooms.get(t.id);
+        if(r && r.closed) return;
+        var active = S.activeTab === tabKey(t);
+        html += '<span class="open-chip' + (active ? " active" : "") + '" data-chip="room:' + esc(t.id) + '" role="button" tabindex="0" aria-label="Ir a la sala ' + esc(r ? r.name : t.label) + '"><span style="color:var(--cyan);font-weight:800">#</span><span class="lbl">' + esc(r ? r.name : t.label) + '</span>' + (t.unread ? '<span class="udot" title="Mensajes sin leer"></span>' : "") + '<button class="x" type="button" data-chip-close="room:' + esc(t.id) + '" aria-label="Cerrar esta sala">✕</button></span>';
+      });
+      S.tabs.filter(function(t){ return t.type === "dm"; }).forEach(function(t){
+        var c = S.dmChats.get(t.id); if(!c) return;
+        var otherUid = c.members.filter(function(u){ return u !== S.profile.uid; })[0];
+        var otherName = c.from === S.profile.uid ? c.toName : c.fromName;
+        var active = S.activeTab === tabKey(t);
+        html += '<span class="open-chip' + (active ? " active" : "") + '" data-chip="dm:' + esc(t.id) + '" role="button" tabindex="0" aria-label="Ir al chat con ' + esc(otherName || "") + '">' + avatarSpan(otherName || "Usuario", otherUid, photoForUid(otherUid)) + '<span class="lbl">' + esc(otherName || "Chat") + '</span>' + (t.unread ? '<span class="udot" title="Mensajes sin leer"></span>' : "") + '<button class="x" type="button" data-chip-close="dm:' + esc(t.id) + '" aria-label="Cerrar este chat">✕</button></span>';
+      });
+      strip.innerHTML = html;
+      strip.classList.toggle("hidden", !html);
+    }
+    function closeOpenTab(type, id){
+      if(type === "room" && S.currentRoomId === id) leaveRoom();
+      if(type === "dm" && S.currentDmId === id) leaveDm();
+      removeTab(type, id);
+      renderTabs();
+    }
+    document.addEventListener("click", function(e){
+      var xc = e.target.closest("[data-chip-close]");
+      if(xc){
+        e.stopPropagation();
+        var kc = xc.getAttribute("data-chip-close").split(":");
+        closeOpenTab(kc[0], kc.slice(1).join(":"));
+        return;
+      }
+      var chip = e.target.closest("[data-chip]");
+      if(chip){
+        var kp = chip.getAttribute("data-chip").split(":");
+        var tp = kp[0], ip = kp.slice(1).join(":");
+        if(tp === "room") openRoom(ip);
+        else if(tp === "dm") openDm(ip);
+      }
+    });
     function updateMainNavBadge(){
       var total=0;
       S.tabs.forEach(function(t){ if(t.type==="dm") total+=t.unread||0; });
@@ -1607,12 +1672,12 @@
         var friendsCount=isOwn?S.friends.size:(friendsKnown?friendsList.length:"—");
         var html="";
         if(!isOwn) html+='<button class="btn btn-small btn-ghost" id="prof-back" type="button" style="margin-bottom:12px">← Volver</button>';
-        html+='<div class="ig-head"><span class="ig-avatar" style="background:'+(isValidPhoto(photo)?"transparent":colorFromUid(uid))+'"><span class="inner">'+avatarInner(name,uid,photo)+'</span></span><div class="ig-stats"><div><b>'+myRooms.length+'</b><span>salas creadas</span></div><div><b>'+friendsCount+'</b><span>amigos</span></div><div><b>'+(online?"●":"○")+'</b><span>'+(online?"en línea":"fuera")+'</span></div></div></div>';
+        html+='<div class="ig-head"><span class="ig-avatar" style="background:'+(isValidPhoto(photo)?"transparent":colorFromUid(uid))+'"><span class="inner">'+avatarInner(name,uid,photo)+'</span></span><div class="ig-stats"><div><b id="ig-posts-count">…</b><span>publicaciones</span></div><button class="ig-stat-btn" type="button" id="ig-followers-btn"><b id="ig-followers-count">…</b><span>seguidores</span></button><button class="ig-stat-btn" type="button" id="ig-following-btn"><b id="ig-following-count">…</b><span>seguidos</span></button></div></div>';
         html+='<div class="ig-name">'+esc(name)+' <span class="mono" style="color:var(--muted);font-size:.85rem">#'+esc(num)+'</span>'+(prof&&prof.isGuest?' <span class="badge badge-invitado">INVITADO</span>':"")+'</div>';
         html+='<div class="ig-meta" style="display:flex;align-items:center;gap:6px"><span class="online-dot'+(online?"":" off")+'"></span><span class="online-txt'+(online?" on":"")+'">'+(online?"En línea":("Últ. vez "+(last||"hace rato")))+'</span>'+(loc?' · '+esc(loc):"")+'</div>';
         html+='<div class="ig-bio">'+(bio?esc(bio):(isOwn?'<span style="color:var(--muted)">Sin frase todavía.</span>':'<span style="color:var(--muted)">Sin frase en su perfil.</span>'))+'</div>';
         if(isOwn){
-          html+='<div class="ig-actions"><button class="btn btn-green" id="prof-edit-btn" type="button">Editar perfil</button><button class="btn" id="prof-account-btn" type="button">Mi cuenta</button></div><div id="prof-edit-box"></div>';
+          html+='<div class="ig-actions"><button class="btn btn-green" id="prof-publish-btn" type="button">＋ Publicar</button><button class="btn" id="prof-edit-btn" type="button">Editar perfil</button><button class="btn" id="prof-account-btn" type="button">Mi cuenta</button></div><div id="prof-edit-box"></div>';
         }else{
           html+='<div class="ig-actions"><button class="btn btn-green" id="prof-dm-btn" type="button">💬 Pedir chat 1 a 1</button>'+(isFriend(uid)?'<button class="btn" id="prof-unfriend-btn" type="button">Quitar de amigos</button>':'<button class="btn" id="prof-friend-btn" type="button">＋ Agregar a amigos</button>')+'</div>' +
           '<div class="ig-actions">'+((S.following && S.following.has(uid))?'<button class="btn" id="prof-unfollow-btn" type="button">✓ Siguiendo</button>':'<button class="btn" id="prof-follow-btn" type="button">⭐ Seguir</button>')+'<button class="btn" id="prof-donate-btn" type="button">💝 Apoyar</button></div>' +
@@ -1634,6 +1699,10 @@
         if(isOwn) html+='<p class="legal-links"><a href="privacidad.html">Privacidad</a> · <a href="terminos.html">Términos</a></p>';
         box.innerHTML=html;
         if(typeof loadProfileGrid==="function") loadProfileGrid(uid);
+        if(typeof loadFollowCounts==="function") loadFollowCounts(uid);
+        var flb=$("ig-followers-btn"); if(flb) flb.addEventListener("click", function(){ if(typeof openFollowList==="function") openFollowList(uid, "followers"); });
+        var fgb=$("ig-following-btn"); if(fgb) fgb.addEventListener("click", function(){ if(typeof openFollowList==="function") openFollowList(uid, "following"); });
+        var ppb=$("prof-publish-btn"); if(ppb) ppb.addEventListener("click", function(){ if(typeof openPublishComposer==="function") openPublishComposer(); });
         if(isOwn && typeof loadSavedGrid==="function") loadSavedGrid();
         var back=$("prof-back"); if(back) back.addEventListener("click", function(){ showFriendsView(); });
         if(isOwn){
@@ -1695,7 +1764,7 @@
        Publicaciones permanentes en la colección posts (+ posts/{id}/comments).
        Orden algorítmico en cliente: (likes×2 + comentarios×3) con decaimiento
        por antigüedad, impulso a lo nuevo (<6 h) y a autores con ≤3 posts. */
-    var FEED = { posts:[], extra:{}, unsub:null, started:false, authorCounts:{}, cUnsubs:{}, cData:{}, openComments:{}, pendingImgs:[], tagFilter:null, pendingVideo:null, lastDoc:null, hasMore:false, loading:false };
+    var FEED = { posts:[], extra:{}, unsub:null, started:false, authorCounts:{}, cUnsubs:{}, cData:{}, openComments:{}, pendingImgs:[], tagFilter:null, pendingVideo:null, lastDoc:null, hasMore:false, loading:false, origStatus:{} };
     function feedPostById(id){
       var p = FEED.posts.filter(function(x){ return x.id===id; })[0];
       return p || FEED.extra[id] || null;
@@ -1809,6 +1878,7 @@
       var isVideo = p.type === "video" && !!p.videoUrl;
       if(!imgs.length && !isVideo) return "";
       var mine = S.profile && p.uid === S.profile.uid;
+      var origGone = !!(p.repostOf && FEED.origStatus && FEED.origStatus[p.repostOf] === false);
       var liked = S.profile && (p.likes||[]).indexOf(S.profile.uid) >= 0;
       var info = onlineInfoFor(p.uid);
       var onHtml = info ? (info.online ? ' · <span style="color:#86efac">● En línea</span>' : ' · ○ Últ. vez') : "";
@@ -1816,17 +1886,21 @@
       html += '<div style="display:flex;align-items:stretch"><button class="post-head" type="button" data-post-author="'+esc(p.id)+'">' + avatarSpan(p.name||"Usuario", p.uid, p.photo||null) +
         '<span class="who"><span class="nm">'+esc(p.name||"Usuario")+'</span><span class="sub" style="display:block">#'+esc(p.num||"") + onHtml + '</span></span></button>' +
         '<div style="display:flex;align-items:center;padding-right:10px"><button class="post-menu-btn" type="button" data-post-menu="'+esc(p.id)+'" aria-label="Opciones de la publicación">⋯</button></div></div>';
-      if(isVideo){
+      if(p.repostOf) html += '<div class="repost-line">🔁 <b>' + esc(p.name || "") + '</b> reenvió · de <b>' + esc(p.origName || "Usuario") + '</b></div>';
+      if(origGone){
+        html += '<div class="repost-gone">Publicación original no disponible</div>';
+      } else if(isVideo){
         html += '<div class="post-video-wrap"><video class="post-video" src="'+esc(p.videoUrl)+'"' + (isPostImg(p.poster) ? ' poster="'+esc(p.poster)+'"' : '') + ' muted loop playsinline preload="metadata"></video><span class="vid-badge">🎬 VIDEO</span><button class="vid-sound-btn" type="button" data-vid-sound aria-label="Activar o quitar el sonido del video">🔇</button></div>';
       } else {
         html += '<div class="post-carousel" onscroll="feedCarouselScroll(this)">' + imgs.map(function(src){ return '<img src="'+esc(src)+'" alt="Foto de '+esc(p.name||"")+'" loading="lazy" />'; }).join("") + '</div>';
         if(imgs.length > 1) html += '<div class="post-dots">' + imgs.map(function(_,i){ return '<span class="'+(i===0?"on":"")+'"></span>'; }).join("") + '</div>';
       }
-      if(p.caption) html += '<div class="post-caption"><strong>'+esc(p.name||"")+'</strong> ' + linkifyTags(esc(p.caption)) + '</div>';
+      if(p.caption && !origGone) html += '<div class="post-caption"><strong>'+esc(p.repostOf ? (p.origName||"") : (p.name||""))+'</strong> ' + linkifyTags(esc(p.caption)) + '</div>';
       var isSaved = !!(S.savedPosts && S.savedPosts.has(p.id));
       html += '<div class="post-actions"><button class="like-btn'+(liked?" liked":"")+'" type="button" data-like="'+esc(p.id)+'">'+(liked?"❤️":"🤍")+' <span>'+(p.likes||[]).length+'</span></button>' +
         '<button class="like-btn" type="button" data-comments-toggle="'+esc(p.id)+'">💬 <span>'+(p.commentCount||0)+' comentarios</span></button>' +
         '<button class="like-btn'+(isSaved?" saved":"")+'" type="button" data-save="'+esc(p.id)+'">🔖 <span>'+(isSaved?"Guardado":"Guardar")+'</span></button>' +
+        (!mine && !origGone ? '<button class="like-btn" type="button" data-repost="'+esc(p.id)+'">🔁 <span>Reenviar</span></button>' : "") +
         (mine ? '<span class="badge badge-oficial">TUYA</span>' : "") + '</div>';
       html += '<div class="post-time">'+esc(postTimeLabel(p))+' · Publicación guardada, no se borra</div>';
       html += '<div class="post-comments hidden" data-comments-box="'+esc(p.id)+'"></div>';
@@ -1851,6 +1925,7 @@
           : '<div class="empty-note">Sin publicaciones todavía.</div>';
         return;
       }
+      if(typeof checkRepostOriginals === "function") checkRepostOriginals(posts);
       var html = "", adN = 0;
       posts.forEach(function(p, i){
         html += postCardHtml(p);
@@ -1989,6 +2064,18 @@
       img.onerror = function(){ URL.revokeObjectURL(url); cb(null); };
       img.src = url;
     }
+    /* ---------- Publicar desde el perfil (compositor en modal completa) ---------- */
+    function openPublishComposer(){
+      if(!S.profile) return;
+      if(isGuestUser()){ requireAccount("publicar en el feed"); return; }
+      openModal('<h2>Nueva publicación</h2><p class="sub">Se verá en tu perfil y en el feed.</p>' +
+        '<div style="display:flex;gap:8px"><button class="btn" id="pc-photos" type="button" style="flex:1">📷 Fotos</button><button class="btn" id="pc-video" type="button" style="flex:1">🎬 Video · máx 60 s</button></div>' +
+        '<div id="publish-box" style="margin-top:12px"></div>' +
+        '<div class="actions"><button class="btn" onclick="closeModal()" type="button">Cerrar</button></div>');
+      $("pc-photos").addEventListener("click", function(){ var f = $("file-post"); if(f) f.click(); });
+      $("pc-video").addEventListener("click", function(){ var f = $("file-post-video"); if(f) f.click(); });
+      renderPublishBox();
+    }
     function renderPublishBox(){
       var box = $("publish-box"); if(!box) return;
       if(!FEED.pendingImgs.length && !FEED.pendingVideo){ box.innerHTML = ""; return; }
@@ -2037,8 +2124,10 @@
       }).then(function(){
         FEED.pendingImgs = [];
         renderPublishBox();
+        closeModal();
         loadFeedPage(true);
-        toast("¡Publicado! 🎉", "ok");
+        if(S.mainNav === "perfil" && typeof renderProfileView === "function") renderProfileView();
+        toast("¡Publicado! 🎉 Ya está en tu perfil y en el feed.", "ok");
         var views = $("views"); if(views) views.scrollTop = 0;
       }).catch(function(e){ console.warn(e); toast("No se pudo publicar. Revisa tu conexión.", "err"); if(btn){ btn.disabled = false; btn.textContent = "Publicar"; } });
     }
@@ -2072,13 +2161,16 @@
         });
         arr.forEach(function(p){ FEED.extra[p.id] = p; });
         var cnt = $("prof-posts-count"); if(cnt) cnt.textContent = arr.length ? "· " + arr.length : "";
+        var ipc = $("ig-posts-count"); if(ipc) ipc.textContent = arr.length;
+        var ownGrid = uid === S.profile.uid;
+        var plusTile = ownGrid ? '<button type="button" class="add-tile" data-publish-open aria-label="Publicar una foto o video">＋<span>Publicar</span></button>' : "";
         if(!arr.length){
-          grid.innerHTML = '<div class="empty-note">' + 'Sin publicaciones todavía.' + '</div>';
+          grid.innerHTML = ownGrid ? '<div class="posts-grid">' + plusTile + '</div>' : '<div class="empty-note">' + 'Sin publicaciones todavía.' + '</div>';
           return;
         }
-        grid.innerHTML = '<div class="posts-grid">' + arr.map(function(p){
+        grid.innerHTML = '<div class="posts-grid">' + plusTile + arr.map(function(p){
           var img = (p.imgs||[]).filter(isPostImg)[0] || (p.type==="video" && isPostImg(p.poster) ? p.poster : null);
-          var badge = p.type==="video" ? '<span class="multi">🎬</span>' : ((p.imgs||[]).length > 1 ? '<span class="multi">⧉ '+(p.imgs||[]).length+'</span>' : "");
+          var badge = p.repostOf ? '<span class="multi">🔁</span>' : (p.type==="video" ? '<span class="multi">🎬</span>' : ((p.imgs||[]).length > 1 ? '<span class="multi">⧉ '+(p.imgs||[]).length+'</span>' : ""));
           if(!img) return p.type==="video" ? '<button type="button" data-profile-post="'+esc(p.id)+'" aria-label="Abrir video"><span class="grid-video-ph">🎬</span>'+badge+'</button>' : "";
           return '<button type="button" data-profile-post="'+esc(p.id)+'" aria-label="Abrir publicación"><img src="'+esc(img)+'" alt="Publicación de '+esc(p.name||"")+'" loading="lazy" />' + badge + '</button>';
         }).join("") + '</div>';
@@ -2097,6 +2189,8 @@
       var tg = t.closest("[data-tag]"); if(tg){ e.preventDefault(); if(typeof setTagFilter==="function") setTagFilter(tg.getAttribute("data-tag")); var qr=$("feed-q-results"); if(qr) qr.innerHTML=""; return; }
       var cf = t.closest("[data-clear-tag]"); if(cf){ FEED.tagFilter = null; renderFeed(); return; }
       var svd = t.closest("[data-save]"); if(svd){ if(typeof toggleSave==="function") toggleSave(svd.getAttribute("data-save")); return; }
+      var rpb = t.closest("[data-repost]"); if(rpb){ if(typeof repostPost==="function") repostPost(rpb.getAttribute("data-repost")); return; }
+      var pub = t.closest("[data-publish-open]"); if(pub){ if(typeof openPublishComposer==="function") openPublishComposer(); return; }
       var snd = t.closest("[data-vid-sound]"); if(snd){
         var wrap = snd.closest(".post-video-wrap"); var vv = wrap ? wrap.querySelector("video") : null;
         if(vv){ vv.muted = !vv.muted; snd.textContent = vv.muted ? "🔇" : "🔊"; if(!vv.muted && vv.paused){ var pr0 = vv.play(); if(pr0 && pr0.catch) pr0.catch(function(){}); } }
@@ -2156,7 +2250,7 @@
         if(k==="perfil"){ openMyProfile(); return; }
       });
       var chip=document.querySelector(".me-chip"); if(chip){ chip.style.cursor="pointer"; chip.addEventListener("click", function(){ openMyProfile(); }); }
-      /* Sin barra de pestañas, salir es explícito: ← en la sala vuelve a Salas y ← en el 1 a 1 vuelve a Chats. */
+      /* La franja de abiertos queda viva al salir: ← vuelve a Salas/Amigos pero la sala o el chat sigue en la franja hasta cerrarlo con su ✕. */
       var rb=$("btn-room-back"); if(rb) rb.addEventListener("click", function(){ showLobby(); });
       var dbk=$("btn-dm-back"); if(dbk) dbk.addEventListener("click", function(){ showChatsList(); });
     })();
@@ -2199,7 +2293,9 @@
       S.currentRoomId = room.id; S.roomDoc = room; S.roomMsgs = []; S.roomPresence = []; S.myRoomMute = null;
       addTab("room", room.id, room.name);
       setActiveTab("room:" + room.id);
+      S.roomTtlMsg = null;
       renderRoomHead();
+      startTicker();
       $("room-msgs").innerHTML = '<div class="msg system">Entraste a #'+esc(room.name)+'. Los mensajes se borran solos a los 40 minutos.</div>';
       joinPresence(room.id);
       // listeners de la sala
@@ -2239,6 +2335,47 @@
         " · " + S.roomPresence.length + " presente" + (S.roomPresence.length===1?"":"s");
       if(!r.official) sub += " · modera: " + (r.ownerUid === S.profile.uid ? "tú" : (r.ownerName || "su creador"));
       $("room-sub").textContent = sub;
+      renderTicker();
+    }
+    /* ---------- Pasarela de avisos de la sala: rota sola cada ~4 s ---------- */
+    var TICKER = { msgs:[], idx:0, timer:null, fadeTimer:null };
+    function tickerMessages(){
+      var r = S.roomDoc;
+      var arr = ["⏱️ Los mensajes se borran en 40 minutos"];
+      if(r) arr.push("📍 Estás en la sala " + r.name);
+      arr.push("🤝 Respeta a los demás usuarios");
+      arr.push("🚫 Nada de spam ni acoso");
+      if(r && r.adult) arr.push("🔞 Sala solo para adultos");
+      if(S.roomTtlMsg) arr.push(S.roomTtlMsg);
+      arr.push("🛡️ Si algo te incomoda, reporta con el botón de la sala");
+      return arr;
+    }
+    function renderTicker(){
+      var txt = $("ticker-txt"), dots = $("ticker-dots");
+      if(!txt || !S.currentRoomId) return;
+      TICKER.msgs = tickerMessages();
+      if(TICKER.idx >= TICKER.msgs.length) TICKER.idx = 0;
+      txt.textContent = TICKER.msgs[TICKER.idx] || "";
+      if(dots) dots.innerHTML = TICKER.msgs.map(function(_, i){ return '<span class="' + (i === TICKER.idx ? "on" : "") + '"></span>'; }).join("");
+    }
+    function startTicker(){
+      stopTicker();
+      TICKER.idx = 0;
+      renderTicker();
+      TICKER.timer = setInterval(function(){
+        var txt = $("ticker-txt");
+        if(!txt || TICKER.msgs.length < 2) return;
+        txt.classList.add("fade");
+        TICKER.fadeTimer = setTimeout(function(){
+          TICKER.idx = (TICKER.idx + 1) % TICKER.msgs.length;
+          renderTicker();
+          var t2 = $("ticker-txt"); if(t2) t2.classList.remove("fade");
+        }, 320);
+      }, 4000);
+    }
+    function stopTicker(){
+      if(TICKER.timer){ clearInterval(TICKER.timer); TICKER.timer = null; }
+      if(TICKER.fadeTimer){ clearTimeout(TICKER.fadeTimer); TICKER.fadeTimer = null; }
     }
     function renderComposerState(){
       var muted = S.myRoomMute && S.myRoomMute.kind === "mute";
@@ -2256,6 +2393,7 @@
     }
     function leaveRoom(){
       var rid = S.currentRoomId; if(!rid) return;
+      stopTicker();
       S.roomUnsubs.forEach(function(u){ try{u();}catch(e){} }); S.roomUnsubs = [];
       if(S.presenceTimer){ clearInterval(S.presenceTimer); S.presenceTimer = null; }
       if(S.tickTimer){ clearInterval(S.tickTimer); S.tickTimer = null; }
@@ -2289,7 +2427,8 @@
       });
       box.innerHTML = html || '<div class="msg system">Sala tranquila por ahora. Escribe el primer mensaje: se borrará solo en 40 minutos.</div>';
       box.scrollTop = box.scrollHeight;
-      if(oldest) $("room-ttl").textContent = "el más viejo se borra en " + Math.max(0, Math.round((oldest-now)/60000)) + " min";
+      var ttlMsg = oldest ? "⏳ El mensaje más viejo se borra en " + Math.max(0, Math.round((oldest-now)/60000)) + " min" : null;
+      if(ttlMsg !== S.roomTtlMsg){ S.roomTtlMsg = ttlMsg; renderTicker(); }
     }
     $("room-msgs").addEventListener("click", function(e){
       var vimg = e.target.closest("[data-view-img]");
@@ -2933,12 +3072,13 @@
       if(typeof updateMainNavBadge==="function") updateMainNavBadge();
       if(typeof renderActivity==="function") renderActivity();
     }
-    function notifIcon(t){ return t === "like" ? "❤️" : t === "comment" ? "💬" : t === "friend" ? "👥" : t === "follow" ? "⭐" : t === "dm" ? "✉️" : "🔔"; }
+    function notifIcon(t){ return t === "like" ? "❤️" : t === "comment" ? "💬" : t === "friend" ? "👥" : t === "follow" ? "⭐" : t === "repost" ? "🔁" : t === "dm" ? "✉️" : "🔔"; }
     function notifText(n){
       if(n.type === "like") return "le dio ❤️ a tu publicación";
       if(n.type === "comment") return "comentó tu publicación" + (n.text ? ": «" + n.text + "»" : "");
       if(n.type === "friend") return "te agregó a sus amigos";
       if(n.type === "follow") return "empezó a seguirte";
+      if(n.type === "repost") return "reenvió tu publicación";
       if(n.type === "dm") return "te pidió un chat 1 a 1";
       return n.text || "interactuó contigo";
     }
@@ -3023,15 +3163,126 @@
     function followUser(target){
       if(!target || !target.uid || target.uid === S.profile.uid) return;
       S.following.add(target.uid);
-      db.collection("follows").doc(S.profile.uid).collection("list").doc(target.uid).set({name:target.name || "Usuario", num:target.num || "", at:TS()})
+      FOLLOWLISTS.uid = null; /* los contadores del perfil se recalculan al abrirlo */
+      db.collection("follows").doc(S.profile.uid).collection("list").doc(target.uid).set({name:target.name || "Usuario", num:target.num || "", photo:(typeof photoForUid === "function" ? photoForUid(target.uid) : null) || target.photo || null, at:TS()})
         .then(function(){ toast("Ahora sigues a " + (target.name || "esta persona") + " ⭐", "ok"); notify(target.uid, "follow", "", ""); })
         .catch(function(){ toast("Seguir aún no está disponible en el servidor. Inténtalo más tarde.", "err"); });
+      /* Lado espejo: followers/{target}/list/{yo} con mis datos, para que su
+         contador y su lista de Seguidores funcionen. Falla suave: si las reglas
+         de followers aún no están publicadas, Seguir sigue funcionando igual. */
+      try{
+        db.collection("followers").doc(target.uid).collection("list").doc(S.profile.uid).set({name:S.profile.name, num:S.profile.num, photo:S.profile.photo || null, at:TS()}).catch(function(){});
+      }catch(e){}
     }
     function unfollowUser(uid){
       S.following.delete(uid);
+      FOLLOWLISTS.uid = null;
       db.collection("follows").doc(S.profile.uid).collection("list").doc(uid).delete()
         .then(function(){ toast("Dejaste de seguir a esta persona.", "ok"); })
         .catch(function(){});
+      try{
+        db.collection("followers").doc(uid).collection("list").doc(S.profile.uid).delete().catch(function(){});
+      }catch(e){}
+    }
+
+    /* ---------- Seguidores / Seguidos: contadores y listas del perfil ---------- */
+    var FOLLOWLISTS = { uid:null, followers:null, following:null, at:0 };
+    function loadFollowCounts(uid){
+      if(!uid || !S.profile) return;
+      function apply(){
+        if(S.viewingProfileUid !== uid) return;
+        var fc = $("ig-followers-count"), fg = $("ig-following-count");
+        if(fc && FOLLOWLISTS.followers) fc.textContent = FOLLOWLISTS.followers.length;
+        if(fg && FOLLOWLISTS.following) fg.textContent = FOLLOWLISTS.following.length;
+      }
+      if(FOLLOWLISTS.uid === uid && FOLLOWLISTS.followers && FOLLOWLISTS.following && Date.now() - FOLLOWLISTS.at < 20000){ apply(); return; }
+      FOLLOWLISTS.uid = uid;
+      try{
+        db.collection("followers").doc(uid).collection("list").limit(500).get().then(function(q){
+          var arr = []; q.forEach(function(d){ arr.push(Object.assign({uid:d.id}, d.data())); });
+          if(FOLLOWLISTS.uid === uid){ FOLLOWLISTS.followers = arr; FOLLOWLISTS.at = Date.now(); apply(); }
+        }).catch(function(){ if(FOLLOWLISTS.uid === uid && !FOLLOWLISTS.followers){ FOLLOWLISTS.followers = []; apply(); } });
+      }catch(e){ if(FOLLOWLISTS.uid === uid){ FOLLOWLISTS.followers = []; apply(); } }
+      try{
+        db.collection("follows").doc(uid).collection("list").limit(500).get().then(function(q){
+          var arr = []; q.forEach(function(d){ arr.push(Object.assign({uid:d.id}, d.data())); });
+          if(FOLLOWLISTS.uid === uid){ FOLLOWLISTS.following = arr; FOLLOWLISTS.at = Date.now(); apply(); }
+        }).catch(function(){
+          if(FOLLOWLISTS.uid === uid && !FOLLOWLISTS.following){
+            FOLLOWLISTS.following = (uid === S.profile.uid) ? Array.from(S.following).map(function(u){ return {uid:u, name:"Usuario", num:""}; }) : [];
+            apply();
+          }
+        });
+      }catch(e){ if(FOLLOWLISTS.uid === uid){ FOLLOWLISTS.following = []; apply(); } }
+    }
+    function openFollowList(uid, kind){
+      var isFollowers = kind === "followers";
+      var title = isFollowers ? "Seguidores" : "Seguidos";
+      function showList(arr){
+        var html = '<h2>' + title + '</h2>';
+        if(!arr || !arr.length) html += '<div class="empty-note">' + (isFollowers ? 'Sin seguidores todavía.' : 'Sin seguidos todavía.') + '</div>';
+        else html += arr.map(function(p){
+          return '<button class="friend-card" type="button" data-follow-person="' + esc(p.uid) + '">' + avatarSpan(p.name || "Usuario", p.uid, p.photo || photoForUid(p.uid)) + '<span style="flex:1;min-width:0"><strong>' + esc(p.name || "Usuario") + '</strong> <span class="mono" style="color:var(--muted);font-size:.76rem">#' + esc(p.num || "") + '</span></span><span style="color:var(--muted)">›</span></button>';
+        }).join("");
+        html += '<div class="actions"><button class="btn" onclick="closeModal()" type="button">Cerrar</button></div>';
+        openModal(html);
+        document.querySelectorAll("[data-follow-person]").forEach(function(b){
+          b.addEventListener("click", function(){
+            var pu = b.getAttribute("data-follow-person");
+            var person = (arr || []).filter(function(x){ return x.uid === pu; })[0] || {};
+            closeModal();
+            openUserProfile(pu, person.name || "Usuario", person.num || "", person.photo || null);
+          });
+        });
+      }
+      if(FOLLOWLISTS.uid === uid && FOLLOWLISTS[kind]){ showList(FOLLOWLISTS[kind]); return; }
+      openModal('<h2>' + title + '</h2><div class="empty-note">Cargando…</div>');
+      var col = isFollowers ? "followers" : "follows";
+      try{
+        db.collection(col).doc(uid).collection("list").limit(500).get().then(function(q){
+          var arr = []; q.forEach(function(d){ arr.push(Object.assign({uid:d.id}, d.data())); });
+          FOLLOWLISTS.uid = uid; FOLLOWLISTS[kind] = arr;
+          showList(arr);
+        }).catch(function(){ showList([]); });
+      }catch(e){ showList([]); }
+    }
+
+    /* ---------- Reenviar (repost): copia con crédito al autor original ---------- */
+    function checkRepostOriginals(posts){
+      if(!posts || !S.profile) return;
+      var need = {};
+      posts.forEach(function(p){ if(p && p.repostOf && FEED.origStatus[p.repostOf] === undefined) need[p.repostOf] = true; });
+      Object.keys(need).forEach(function(id){
+        FEED.origStatus[id] = "pending";
+        db.collection("posts").doc(id).get().then(function(s){
+          FEED.origStatus[id] = !!s.exists;
+          if(!s.exists && typeof renderFeed === "function") renderFeed();
+        }).catch(function(){ FEED.origStatus[id] = true; });
+      });
+    }
+    function repostPost(postId){
+      var p = feedPostById(postId); if(!p || !S.profile) return;
+      if(isGuestUser()){ requireAccount("reenviar publicaciones"); return; }
+      var srcId = p.repostOf || p.id;
+      function create(src){
+        if(!src){ toast("La publicación original ya no está disponible.", "err"); return; }
+        if(src.uid === S.profile.uid){ toast("Esa publicación es tuya.", "ok"); return; }
+        db.collection("posts").add({
+          uid:S.profile.uid, name:S.profile.name, num:S.profile.num, photo:S.profile.photo || null,
+          type:src.type || "photo", imgs:(src.imgs || []).slice(), videoUrl:src.videoUrl || null, poster:src.poster || null,
+          caption:src.caption || "", tags:(src.tags || []).slice(), likes:[], commentCount:0, createdAt:TS(),
+          repostOf:srcId, origUid:src.uid, origName:src.name || "Usuario", origNum:src.num || "", origPhoto:src.photo || null
+        }).then(function(){
+          FEED.origStatus[srcId] = true;
+          toast("Reenviado a tu perfil 🔁", "ok");
+          notify(src.uid, "repost", "", srcId);
+          loadFeedPage(true);
+          if(S.mainNav === "perfil" && typeof renderProfileView === "function") renderProfileView();
+        }).catch(function(){ toast("No se pudo reenviar. Revisa tu conexión.", "err"); });
+      }
+      var local = feedPostById(srcId);
+      if(local) create(local);
+      else db.collection("posts").doc(srcId).get().then(function(s){ create(s.exists ? Object.assign({id:s.id}, s.data()) : null); }).catch(function(){ toast("No se pudo reenviar.", "err"); });
     }
 
     /* ---------- Guardados (saved/{uid}/list) ---------- */
@@ -3060,7 +3311,7 @@
     }
     function gridTileHtml(p){
       var img = (p.imgs || []).filter(isPostImg)[0] || (p.type === "video" && isPostImg(p.poster) ? p.poster : null);
-      var badge = p.type === "video" ? '<span class="multi">🎬</span>' : ((p.imgs || []).length > 1 ? '<span class="multi">⧉ ' + (p.imgs || []).length + '</span>' : "");
+      var badge = p.repostOf ? '<span class="multi">🔁</span>' : (p.type === "video" ? '<span class="multi">🎬</span>' : ((p.imgs || []).length > 1 ? '<span class="multi">⧉ ' + (p.imgs || []).length + '</span>' : ""));
       if(!img) return p.type === "video" ? '<button type="button" data-profile-post="' + esc(p.id) + '" aria-label="Abrir video"><span class="grid-video-ph">🎬</span>' + badge + '</button>' : "";
       return '<button type="button" data-profile-post="' + esc(p.id) + '" aria-label="Abrir publicación"><img src="' + esc(img) + '" alt="Publicación de ' + esc(p.name || "") + '" loading="lazy" />' + badge + '</button>';
     }
@@ -3159,8 +3410,10 @@
       }).then(function(){
         FEED.pendingVideo = null;
         renderPublishBox();
+        closeModal();
         loadFeedPage(true);
-        toast("¡Video publicado! 🎬 Ya está en el feed de la plaza.", "ok");
+        if(S.mainNav === "perfil" && typeof renderProfileView === "function") renderProfileView();
+        toast("¡Video publicado! 🎬 Ya está en tu perfil y en el feed.", "ok");
         var views = $("views"); if(views) views.scrollTop = 0;
       }).catch(function(e){
         console.warn("video post", e);
