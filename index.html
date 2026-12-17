@@ -481,6 +481,59 @@
       .posts-grid button.add-tile{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;background:#0b0b0b;color:var(--cyan);font-size:1.7rem;font-weight:700;border:1px dashed rgba(0,229,255,.4)}
       .posts-grid button.add-tile span{font-size:.72rem;font-weight:600;color:var(--muted)}
       ins.adsbygoogle{display:block;min-height:60px}
+      /* ============ ESTUDIO TikTok + FAB + PERFIL TikTok ============ */
+      .fab-room{position:fixed;right:16px;bottom:calc(96px + var(--bottom-pad));width:56px;height:56px;min-height:56px;border-radius:50%;border:3px solid #000;background:linear-gradient(135deg,var(--cyan),var(--pink));color:#fff;font-size:1.7rem;font-weight:800;z-index:40;display:flex;align-items:center;justify-content:center;box-shadow:0 8px 22px rgba(0,0,0,.5);padding:0;line-height:1}
+      .studio{position:fixed;inset:0;background:#000;z-index:120;display:flex;flex-direction:column}
+      .studio-head{display:flex;align-items:center;gap:10px;padding:12px 14px;border-bottom:1px solid var(--line);flex:none}
+      .studio-head .st-title{flex:1;font-weight:800;font-size:1.05rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+      #studio-sound-chip{color:var(--muted);font-size:.78rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:38vw}
+      .studio-body{flex:1;overflow-y:auto;padding:16px 14px calc(16px + var(--bottom-pad));-webkit-overflow-scrolling:touch}
+      .studio-tabs{display:flex;border-top:1px solid var(--line);padding-bottom:var(--bottom-pad);flex:none;background:#000}
+      .studio-tabs button{flex:1;background:none;border:none;color:var(--muted);font-weight:800;letter-spacing:.16em;padding:14px 6px;font-size:.85rem;min-height:48px}
+      .studio-tabs button.active{color:var(--cyan)}
+      .rec-stage{position:relative;border-radius:16px;overflow:hidden;background:#0a0a0a;border:1px solid var(--line)}
+      #rec-preview{width:100%;aspect-ratio:3/4;max-height:52dvh;object-fit:cover;display:block;background:#000}
+      .rec-top{position:absolute;top:10px;left:10px;right:10px;display:flex;justify-content:space-between;align-items:flex-start;gap:8px}
+      .rec-durs{display:flex;gap:6px}
+      .rec-durs button{background:rgba(0,0,0,.55);color:#fff;border:1px solid rgba(255,255,255,.3);border-radius:999px;padding:6px 13px;font-weight:700;min-height:34px;font-size:.85rem}
+      .rec-durs button.sel{background:var(--cyan);color:#00222a;border-color:var(--cyan)}
+      .rec-progress{height:8px;background:#222;border-radius:99px;position:relative;margin-top:12px}
+      #rec-fill{height:100%;background:var(--cyan);width:0;border-radius:99px;transition:width .12s linear}
+      .rec-mark{position:absolute;top:-2px;width:2px;height:12px;background:#fff;border-radius:2px}
+      .rec-time{font-family:"IBM Plex Mono",monospace;font-size:.8rem;color:var(--muted);margin-top:6px;text-align:center}
+      .rec-controls{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:14px;min-height:70px}
+      .rec-controls .btn{min-width:96px}
+      #rec-btn{width:70px;height:70px;min-height:70px;border-radius:50%;border:4px solid #fff;background:var(--red);cursor:pointer;flex:none;padding:0}
+      #rec-btn.recording{background:#fff;border-color:var(--red)}
+      .switch-row{display:flex;align-items:center;gap:10px;background:#111;border:1px solid var(--line2);border-radius:12px;padding:12px 14px;margin:10px 0;cursor:pointer;font-size:.93rem;line-height:1.4}
+      .switch-row input{width:22px;height:22px;accent-color:var(--green-d);flex:none}
+      .pub-sound{display:flex;align-items:center;gap:8px;color:var(--muted);font-size:.9rem;margin:8px 0;flex-wrap:wrap}
+      .sound-line{display:block;background:none;border:none;color:var(--text);font-size:.9rem;padding:8px 14px 0;cursor:pointer;text-align:left;min-height:0;width:100%}
+      .sound-line:active{opacity:.7}
+      .ov-chips{display:flex;gap:8px;margin:0 0 10px;flex-wrap:wrap}
+      .ov-chip{width:30px;height:30px;min-height:30px;border-radius:50%;border:2px solid rgba(255,255,255,.25);padding:0;cursor:pointer;flex:none}
+      .ov-chip.sel{border-color:#fff;box-shadow:0 0 0 2px rgba(255,255,255,.35)}
+      .vid-overlay{position:absolute;left:10px;right:10px;bottom:14%;text-align:center;font-weight:800;font-size:1.25rem;text-shadow:0 2px 8px rgba(0,0,0,.85);pointer-events:none;line-height:1.3;z-index:1}
+      .grid-views{position:absolute;left:5px;bottom:5px;background:rgba(0,0,0,.65);color:#fff;font-size:.68rem;font-weight:700;border-radius:999px;padding:2px 7px}
+      /* Perfil estilo TikTok (captura de referencia) */
+      .tk-topbar{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;min-height:40px}
+      .tk-head{display:flex;gap:14px;align-items:flex-start}
+      .tk-main{flex:1;min-width:0}
+      .tk-name{font-size:1.65rem;font-weight:800;line-height:1.12;word-break:break-word}
+      .tk-handle{color:var(--muted);font-size:.92rem;margin-top:3px}
+      .tk-stats{display:flex;gap:26px;margin-top:14px}
+      .tk-stat{background:none;border:none;color:var(--text);text-align:left;padding:0;min-height:0;cursor:pointer;font:inherit}
+      .tk-stat b{display:block;font-size:1.25rem;line-height:1.15}
+      .tk-stat span{font-size:.8rem;color:var(--muted)}
+      div.tk-stat{cursor:default}
+      .tk-loc{color:var(--muted);font-size:.85rem;margin-top:8px}
+      .tk-avatar-wrap{position:relative;flex:none}
+      .tk-avatar{width:92px;height:92px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:2.2rem;color:#0a0f1c;overflow:hidden;background:var(--panel3)}
+      .tk-avatar img{width:100%;height:100%;object-fit:cover;display:block}
+      .tk-online-dot{position:absolute;right:4px;bottom:4px;width:16px;height:16px;border-radius:50%;background:#22c55e;border:3px solid #000}
+      .tk-tabs{display:flex;border-bottom:1px solid var(--line);margin-top:16px}
+      .tk-tab{flex:1;background:none;border:none;color:var(--muted);font-size:1.15rem;padding:9px 0;min-height:44px;border-bottom:2px solid transparent;cursor:pointer}
+      .tk-tab.active{color:var(--text);border-bottom-color:var(--text)}
       /* toast */
       #toasts{position:fixed; left:50%; transform:translateX(-50%); bottom:calc(86px + var(--bottom-pad)); z-index:90; display:flex; flex-direction:column; gap:8px; width:min(92vw,430px)}
       .toast{background:var(--panel3); border:1px solid var(--line2); color:var(--text); border-radius:12px; padding:12px 15px; font-size:.92rem; line-height:1.5; box-shadow:0 10px 30px rgba(0,0,0,.45)}
@@ -615,6 +668,7 @@
           </div>
 
           
+          <button id="fab-room" class="fab-room hidden" type="button" aria-label="Crear sala" title="Crear sala">＋</button>
           <button class="btn btn-ghost btn-small" id="btn-share-app" type="button">Compartir PlazaChat</button>
         </div>
 
@@ -719,11 +773,63 @@
       <nav id="main-nav" aria-label="Menú principal">
         <button class="main-nav-btn active" type="button" data-nav="salas"><span class="ic">🏠</span><span>Salas</span></button>
         <button class="main-nav-btn" type="button" data-nav="feed"><span class="ic">🎬</span><span>Feed</span></button>
-        <button class="main-nav-create" type="button" data-nav="crear" aria-label="Crear sala nueva"><span class="plus">＋</span><span>Crear sala</span></button>
+        <button class="main-nav-create" type="button" data-nav="crear" aria-label="Crear publicación"><span class="plus">＋</span><span>Crear</span></button>
         <button class="main-nav-btn" type="button" data-nav="amigos"><span class="ic">💬</span><span>Amigos</span><span class="inbox-badge hidden" id="nav-amigos-badge">0</span></button>
         <button class="main-nav-btn" type="button" data-nav="perfil"><span class="ic">👤</span><span>Perfil</span></button>
       </nav>
     </section>
+
+    <!-- ================= ESTUDIO DE PUBLICACIÓN (tipo TikTok) ================= -->
+    <div id="studio" class="studio hidden">
+      <div class="studio-head">
+        <button class="icon-btn" id="studio-close" type="button" aria-label="Cerrar el estudio">✕</button>
+        <div class="st-title">Crear publicación</div>
+        <span id="studio-sound-chip"></span>
+      </div>
+      <div class="studio-body">
+        <div id="studio-foto">
+          <div style="display:flex;gap:8px">
+            <button class="btn" id="st-gallery" type="button" style="flex:1">📷 Galería</button>
+            <label class="btn" for="file-photo-cam" style="flex:1;justify-content:center">📸 Cámara</label>
+          </div>
+          <p style="color:var(--muted2);font-size:.82rem;margin:10px 0 0">Hasta 10 fotos por publicación.</p>
+        </div>
+        <div id="studio-video" class="hidden">
+          <div id="rec-unsupported" class="empty-note hidden">Tu navegador no permite grabar aquí. Sube un video de tu galería (máx. 60 s).</div>
+          <div id="rec-ui">
+            <div class="rec-stage">
+              <video id="rec-preview" autoplay muted playsinline></video>
+              <div class="rec-top">
+                <div class="rec-durs" id="rec-durs">
+                  <button type="button" data-dur="15" class="sel">15 s</button>
+                  <button type="button" data-dur="30">30 s</button>
+                  <button type="button" data-dur="60">60 s</button>
+                </div>
+                <button class="icon-btn" id="rec-flip" type="button" aria-label="Girar cámara" title="Girar cámara" style="background:rgba(0,0,0,.55)">🔄</button>
+              </div>
+            </div>
+            <div class="rec-progress"><div id="rec-fill"></div><div id="rec-marks"></div></div>
+            <div class="rec-time" id="rec-time">0:00 / 0:15</div>
+            <div id="rec-sound-line"></div>
+            <div class="rec-controls">
+              <button class="btn btn-small hidden" id="rec-retake" type="button">↩ Rehacer</button>
+              <button id="rec-btn" type="button" aria-label="Grabar o pausar la grabación"></button>
+              <button class="btn btn-small btn-green hidden" id="rec-done" type="button">Siguiente →</button>
+            </div>
+          </div>
+          <button class="btn" id="rec-upload" type="button" style="width:100%;margin-top:12px">🎬 Subir de galería (máx. 60 s)</button>
+          <div id="rec-has-video" class="hidden" style="margin-top:12px">
+            <div class="empty-note">Video listo abajo 👇 Revisa la vista previa, agrega texto y publica. <button class="btn btn-small" id="rec-discard" type="button" style="margin-left:8px">Descartar</button></div>
+          </div>
+        </div>
+        <div id="publish-box" style="margin-top:14px"></div>
+      </div>
+      <div class="studio-tabs">
+        <button type="button" data-studio-tab="foto" class="active">FOTO</button>
+        <button type="button" data-studio-tab="video">VIDEO</button>
+      </div>
+    </div>
+    <input type="file" id="file-photo-cam" accept="image/*" capture="environment" class="hidden" />
 
     <div id="modal-root"></div>
     <div id="toasts"></div>
@@ -739,6 +845,9 @@
     /* Donaciones con Stripe: URL base del enlace de pago (vacía = aún sin enlace).
        Cuando exista, se abre como STRIPE_DONATE_BASE + ?creator=<uid>&amount=<mxn> */
     window.STRIPE_DONATE_BASE = "";
+    /* Alta de cobros (Stripe Connect onboarding): URL del flujo de registro
+       del creador. Vacía = el alta queda "en preparación" (payouts pendiente). */
+    window.STRIPE_ONBOARD_URL = "";
     /* Fondo de Creadores: total mensual en MXN (50% de ingresos por anuncios).
        Hoy $0: se actualiza cuando AdSense pague; nunca se inventan cifras. */
     window.CREATOR_POOL_MXN = 0;
@@ -1478,7 +1587,8 @@
       }
     }
     $("btn-share-app").addEventListener("click", function(){ copyText(shareLink(null), "Link de PlazaChat copiado. Compártelo para invitar a tu grupo."); });
-    // La creación de salas vive SOLO en el botón central ＋ del menú principal (ver wiring en el segundo script).
+    // La creación de salas vive en el botón flotante ＋ de la vista Salas;
+    // el ＋ central del menú principal abre el ESTUDIO de publicación.
     /* Sin planes: la monetización es anuncios + donaciones + Fondo de Creadores. */
     function openCreatorFund(){
       openModal('<h2>📈 Fondo de Creadores</h2><p class="sub">Sin planes ni suscripciones. Ganas por lo que la gente ve.</p>' +
@@ -1559,6 +1669,13 @@
       if(dmsHtml) html += '<div class="open-row"><span class="open-row-label">Chats</span>' + dmsHtml + '</div>';
       strip.innerHTML = html;
       strip.classList.toggle("hidden", !html);
+      /* El FAB de crear sala flota SOBRE la franja: su base sube lo que mida
+         la franja (0, 1 o 2 filas) para no taparla nunca. */
+      var fab2 = $("fab-room");
+      if(fab2){
+        fab2.classList.toggle("hidden", S.activeTab !== "lobby");
+        fab2.style.bottom = "calc(" + (88 + (html ? strip.offsetHeight : 0)) + "px + var(--bottom-pad))";
+      }
     }
     function closeOpenTab(type, id){
       if(type === "room" && S.currentRoomId === id) leaveRoom();
@@ -1614,6 +1731,7 @@
       var vf=$("view-friends"); if(vf) vf.classList.toggle("hidden", k!=="friends");
       var vd=$("view-feed"); if(vd) vd.classList.toggle("hidden", k!=="feed");
       var vp=$("view-profile"); if(vp) vp.classList.toggle("hidden", k!=="profile");
+      var fab0=$("fab-room"); if(fab0) fab0.classList.toggle("hidden", k!=="lobby");
       var views=$("views"); if(views) views.scrollTop=0;
       updateMainNavUI();
       renderTabs();
@@ -1700,23 +1818,27 @@
         var myRooms=Array.from(S.rooms.values()).filter(function(r){ return r.ownerUid===uid && !r.closed; });
         var friendsCount=isOwn?S.friends.size:(friendsKnown?friendsList.length:"—");
         var html="";
-        if(!isOwn) html+='<button class="btn btn-small btn-ghost" id="prof-back" type="button" style="margin-bottom:12px">← Volver</button>';
-        html+='<div class="ig-head"><span class="ig-avatar" style="background:'+(isValidPhoto(photo)?"transparent":colorFromUid(uid))+'"><span class="inner">'+avatarInner(name,uid,photo)+'</span></span><div class="ig-stats"><div><b id="ig-posts-count">…</b><span>publicaciones</span></div><button class="ig-stat-btn" type="button" id="ig-followers-btn"><b id="ig-followers-count">…</b><span>seguidores</span></button><button class="ig-stat-btn" type="button" id="ig-following-btn"><b id="ig-following-count">…</b><span>seguidos</span></button></div></div>';
-        html+='<div class="ig-name">'+esc(name)+' <span class="mono" style="color:var(--muted);font-size:.85rem">#'+esc(num)+'</span>'+(prof&&prof.isGuest?' <span class="badge badge-invitado">INVITADO</span>':"")+'</div>';
-        html+='<div class="ig-meta" style="display:flex;align-items:center;gap:6px"><span class="online-dot'+(online?"":" off")+'"></span><span class="online-txt'+(online?" on":"")+'">'+(online?"En línea":("Últ. vez "+(last||"hace rato")))+'</span>'+(loc?' · '+esc(loc):"")+'</div>';
+        /* Perfil estilo TikTok: nombre grande, @handle #número, stats
+           Siguiendo · Seguidores · Me gusta, foto grande a la derecha con
+           punto de en línea, bio y pastillas simples. Reportar/Bloquear y
+           amigos viven en el menú ⋯; Ingresos en su propia hoja. */
+        html+='<div class="tk-topbar">' + (!isOwn ? '<button class="btn btn-small btn-ghost" id="prof-back" type="button">← Volver</button>' : '<span></span>') + '<button class="icon-btn" id="prof-menu-btn" type="button" aria-label="Más opciones" title="Más opciones">⋯</button></div>';
+        html+='<div class="tk-head"><div class="tk-main"><div class="tk-name">'+esc(name)+'</div>' +
+          '<div class="tk-handle">@'+esc(slugify(name))+' <span class="mono">#'+esc(num)+'</span>'+(prof&&prof.isGuest?' <span class="badge badge-invitado">INVITADO</span>':"")+'</div>' +
+          '<div class="tk-stats"><button class="tk-stat" type="button" id="ig-following-btn"><b id="ig-following-count">…</b><span>Siguiendo</span></button><button class="tk-stat" type="button" id="ig-followers-btn"><b id="ig-followers-count">…</b><span>Seguidores</span></button><div class="tk-stat"><b id="ig-likes-count">…</b><span>Me gusta</span></div></div>' +
+          (loc ? '<div class="tk-loc">📍 '+esc(loc)+'</div>' : "") +
+          '</div>' +
+          '<div class="tk-avatar-wrap"><span class="tk-avatar" style="background:'+(isValidPhoto(photo)?"transparent":colorFromUid(uid))+'">'+avatarInner(name,uid,photo)+'</span>'+(online?'<span class="tk-online-dot" title="En línea"></span>':"")+'</div></div>';
         html+='<div class="ig-bio">'+(bio?esc(bio):(isOwn?'<span style="color:var(--muted)">Sin frase todavía.</span>':'<span style="color:var(--muted)">Sin frase en su perfil.</span>'))+'</div>';
         html+='<div id="prof-raised" style="margin-top:8px"><div class="earn-row"><b>💝 Recaudado</b><span>…</span></div></div>';
         if(isOwn){
-          html+='<div class="ig-actions"><button class="btn btn-green" id="prof-publish-btn" type="button">＋ Publicar</button><button class="btn" id="prof-edit-btn" type="button">Editar perfil</button><button class="btn" id="prof-account-btn" type="button">Mi cuenta</button></div><div id="prof-edit-box"></div>';
+          html+='<div class="ig-actions"><button class="btn btn-green" id="prof-edit-btn" type="button">Editar perfil</button><button class="btn" id="prof-earnings-btn" type="button">💰 Ingresos</button><button class="btn" id="prof-share-btn" type="button">Compartir</button></div><div id="prof-edit-box"></div>';
         }else{
-          html+='<div class="ig-actions"><button class="btn btn-green" id="prof-dm-btn" type="button">💬 Pedir chat 1 a 1</button>'+(isFriend(uid)?'<button class="btn" id="prof-unfriend-btn" type="button">Quitar de amigos</button>':'<button class="btn" id="prof-friend-btn" type="button">＋ Agregar a amigos</button>')+'</div>' +
-          '<div class="ig-actions">'+((S.following && S.following.has(uid))?'<button class="btn" id="prof-unfollow-btn" type="button">✓ Siguiendo</button>':'<button class="btn" id="prof-follow-btn" type="button">⭐ Seguir</button>')+'<button class="btn" id="prof-donate-btn" type="button">💝 Donar</button></div>' +
-          '<div class="ig-actions"><button class="btn" id="prof-report-btn" type="button">Reportar</button><button class="btn" id="prof-block-btn" type="button">Bloquear</button></div>';
+          html+='<div class="ig-actions">'+((S.following && S.following.has(uid))?'<button class="btn" id="prof-unfollow-btn" type="button">✓ Siguiendo</button>':'<button class="btn btn-green" id="prof-follow-btn" type="button">Seguir</button>')+'<button class="btn" id="prof-dm-btn" type="button">💬 Chat</button><button class="btn" id="prof-donate-btn" type="button">💝 Donar</button></div>';
         }
-        html+='<div class="sec-title">Publicaciones <span id="prof-posts-count" style="letter-spacing:0;text-transform:none"></span></div><div id="prof-posts-grid"><div class="empty-note">Cargando publicaciones…</div></div>';
-        if(isOwn) html+='<div class="sec-title">Guardados</div><div id="prof-saved-grid"><div class="empty-note">Cargando guardados…</div></div>';
-        if(isOwn) html+='<div class="sec-title">💰 Ingresos</div><div id="prof-earnings"><div class="empty-note">Cargando ingresos…</div></div><div class="sec-title">📈 Monetización</div><div id="prof-monet"><div class="empty-note">Cargando monetización…</div></div>';
-        else html+='<div class="sec-title">📈 Monetización</div><div id="prof-monet"><div class="empty-note">Cargando…</div></div>';
+        html+='<div class="tk-tabs"><button class="tk-tab active" id="tk-tab-posts" type="button" aria-label="Publicaciones">▦</button>' + (isOwn ? '<button class="tk-tab" id="tk-tab-saved" type="button" aria-label="Guardados">🔖</button>' : '') + '</div>';
+        html+='<div id="prof-posts-grid"><div class="empty-note">Cargando publicaciones…</div></div>';
+        if(isOwn) html+='<div id="prof-saved-grid" class="hidden"><div class="empty-note">Cargando guardados…</div></div>';
         html+='<div class="sec-title">Salas que creó</div>';
         html+= myRooms.length? myRooms.map(roomCard).join("") : '<div class="empty-note">'+(isOwn?"Sin salas todavía.":"Sin salas todavía.")+'</div>';
         html+='<div class="sec-title">Amigos</div>';
@@ -1733,22 +1855,20 @@
         if(typeof loadProfileGrid==="function") loadProfileGrid(uid);
         if(typeof loadFollowCounts==="function") loadFollowCounts(uid);
         if(typeof loadRaisedInto==="function") loadRaisedInto(uid, "prof-raised");
-        if(isOwn && typeof loadEarningsPanel==="function") loadEarningsPanel();
-        if(typeof loadMonetPanel==="function") loadMonetPanel(uid, isOwn);
         var flb=$("ig-followers-btn"); if(flb) flb.addEventListener("click", function(){ if(typeof openFollowList==="function") openFollowList(uid, "followers"); });
         var fgb=$("ig-following-btn"); if(fgb) fgb.addEventListener("click", function(){ if(typeof openFollowList==="function") openFollowList(uid, "following"); });
-        var ppb=$("prof-publish-btn"); if(ppb) ppb.addEventListener("click", function(){ if(typeof openPublishComposer==="function") openPublishComposer(); });
         if(isOwn && typeof loadSavedGrid==="function") loadSavedGrid();
+        var tp=$("tk-tab-posts"), tsd=$("tk-tab-saved");
+        if(tp) tp.addEventListener("click", function(){ tp.classList.add("active"); if(tsd) tsd.classList.remove("active"); var g=$("prof-posts-grid"); if(g) g.classList.remove("hidden"); var s=$("prof-saved-grid"); if(s) s.classList.add("hidden"); });
+        if(tsd) tsd.addEventListener("click", function(){ tsd.classList.add("active"); if(tp) tp.classList.remove("active"); var g=$("prof-posts-grid"); if(g) g.classList.add("hidden"); var s=$("prof-saved-grid"); if(s) s.classList.remove("hidden"); if(typeof loadSavedGrid==="function") loadSavedGrid(); });
+        var mb=$("prof-menu-btn"); if(mb) mb.addEventListener("click", function(){ if(typeof openProfileMenu==="function") openProfileMenu(uid, isOwn, name, num); });
         var back=$("prof-back"); if(back) back.addEventListener("click", function(){ showFriendsView(); });
         if(isOwn){
           var eb=$("prof-edit-btn"); if(eb) eb.addEventListener("click", function(){ renderProfileEdit(prof||S.profile); });
-          var ab=$("prof-account-btn"); if(ab) ab.addEventListener("click", function(){ var b=$("btn-mis-salas"); if(b) b.click(); });
+          var gb=$("prof-earnings-btn"); if(gb) gb.addEventListener("click", function(){ if(typeof openEarningsSheet==="function") openEarningsSheet(); });
+          var sh=$("prof-share-btn"); if(sh) sh.addEventListener("click", function(){ copyText(shareLink(null), "Link de PlazaChat copiado. Compártelo para que te sigan."); });
         }else{
           var dm=$("prof-dm-btn"); if(dm) dm.addEventListener("click", function(){ requestDm({uid:uid,name:name}); });
-          var fr=$("prof-friend-btn"); if(fr) fr.addEventListener("click", function(){ addFriend({uid:uid,name:name,num:num,photo:photo}); setTimeout(renderProfileView,600); });
-          var uf=$("prof-unfriend-btn"); if(uf) uf.addEventListener("click", function(){ removeFriend(uid,name); setTimeout(renderProfileView,600); });
-          var bl=$("prof-block-btn"); if(bl) bl.addEventListener("click", function(){ blockUser(uid,name); showLobby(); });
-          var rp=$("prof-report-btn"); if(rp) rp.addEventListener("click", function(){ reportProfile(uid,name,num); });
           var fw=$("prof-follow-btn"); if(fw) fw.addEventListener("click", function(){ if(typeof followUser==="function") followUser({uid:uid,name:name,num:num}); setTimeout(renderProfileView,700); });
           var uw=$("prof-unfollow-btn"); if(uw) uw.addEventListener("click", function(){ if(typeof unfollowUser==="function") unfollowUser(uid); setTimeout(renderProfileView,700); });
           var dn=$("prof-donate-btn"); if(dn) dn.addEventListener("click", function(){ if(typeof openDonate==="function") openDonate(name, uid); });
@@ -1954,18 +2074,27 @@
       if(origGone){
         html += '<div class="repost-gone">Publicación original no disponible</div>';
       } else if(isVideo){
-        html += '<div class="post-video-wrap"><video class="post-video" src="'+esc(p.videoUrl)+'"' + (isPostImg(p.poster) ? ' poster="'+esc(p.poster)+'"' : '') + ' muted loop playsinline preload="metadata"></video><span class="vid-badge">🎬 VIDEO</span><button class="vid-sound-btn" type="button" data-vid-sound aria-label="Activar o quitar el sonido del video">🔇</button></div>';
+        var sndA = (p.sound && p.sound.audioUrl) ? p.sound.audioUrl : null;
+        html += '<div class="post-video-wrap"><video class="post-video" src="'+esc(p.videoUrl)+'"' + (isPostImg(p.poster) ? ' poster="'+esc(p.poster)+'"' : '') + ' muted loop playsinline preload="metadata"></video>' +
+          (sndA ? '<audio class="post-audio" src="'+esc(sndA)+'" loop preload="none" muted></audio>' : '') +
+          '<span class="vid-badge">🎬 VIDEO</span>' +
+          (p.textOverlay && p.textOverlay.text ? '<div class="vid-overlay" style="color:'+esc(p.textOverlay.color || "#FFFFFF")+'">'+esc(p.textOverlay.text)+'</div>' : '') +
+          '<button class="vid-sound-btn" type="button" data-vid-sound aria-label="Activar o quitar el sonido del video">🔇</button></div>';
       } else {
         html += '<div class="post-carousel" onscroll="feedCarouselScroll(this)">' + imgs.map(function(src){ return '<img src="'+esc(src)+'" alt="Foto de '+esc(p.name||"")+'" loading="lazy" />'; }).join("") + '</div>';
         if(imgs.length > 1) html += '<div class="post-dots">' + imgs.map(function(_,i){ return '<span class="'+(i===0?"on":"")+'"></span>'; }).join("") + '</div>';
       }
       if(p.caption && !origGone) html += '<div class="post-caption"><strong>'+esc(p.repostOf ? (p.origName||"") : (p.name||""))+'</strong> ' + linkifyTags(esc(p.caption)) + '</div>';
+      if(isVideo && !origGone){
+        var sndLbl = (p.sound && p.sound.fromPostId) ? ('🎵 ' + (p.sound.name || "Audio reutilizado") + ' · ' + (p.sound.authorName || "")) : ('🎵 sonido original · ' + (p.name || ""));
+        html += '<button class="sound-line" type="button" data-sound="'+esc(p.id)+'">'+esc(sndLbl)+'</button>';
+      }
       var isSaved = !!(S.savedPosts && S.savedPosts.has(p.id));
       html += '<div class="post-actions"><button class="like-btn'+(liked?" liked":"")+'" type="button" data-like="'+esc(p.id)+'">'+(liked?"❤️":"🤍")+' <span>'+(p.likes||[]).length+'</span></button>' +
         '<button class="like-btn" type="button" data-comments-toggle="'+esc(p.id)+'">💬 <span>'+(p.commentCount||0)+' comentarios</span></button>' +
         '<button class="like-btn'+(isSaved?" saved":"")+'" type="button" data-save="'+esc(p.id)+'">🔖 <span>'+(isSaved?"Guardado":"Guardar")+'</span></button>' +
         (!mine && !origGone ? '<button class="like-btn" type="button" data-repost="'+esc(p.id)+'">🔁 <span>Reenviar</span></button>' : "") +
-        (!mine && !origGone ? '<button class="like-btn" type="button" data-donate-post="'+esc(p.id)+'">💝 <span>Donar</span></button>' : "") +
+        (!mine && !origGone && p.donationsOn !== false ? '<button class="like-btn" type="button" data-donate-post="'+esc(p.id)+'">💝 <span>Donar</span></button>' : "") +
         (mine ? '<span class="badge badge-oficial">TUYA</span>' : "") + '</div>';
       html += '<div class="post-time">'+esc(postTimeLabel(p))+' · 👁 '+((p.views||0))+' vistas · Publicación guardada, no se borra</div>';
       html += '<div class="post-comments hidden" data-comments-box="'+esc(p.id)+'"></div>';
@@ -2134,42 +2263,46 @@
       img.onerror = function(){ URL.revokeObjectURL(url); cb(null); };
       img.src = url;
     }
-    /* ---------- Publicar desde el perfil (compositor en modal completa) ---------- */
+    /* ---------- Publicar: el compositor modal quedó reemplazado por el
+       ESTUDIO de pantalla completa (extras, al final). Este nombre se
+       conserva porque el perfil y la cuadrícula lo siguen llamando. ------- */
     function openPublishComposer(){
+      if(typeof openStudio === "function"){ openStudio("foto"); return; }
       if(!S.profile) return;
       if(isGuestUser()){ requireAccount("publicar en el feed"); return; }
-      openModal('<h2>Nueva publicación</h2><p class="sub">Se verá en tu perfil y en el feed.</p>' +
-        '<div style="display:flex;gap:8px"><button class="btn" id="pc-photos" type="button" style="flex:1">📷 Fotos</button><button class="btn" id="pc-video" type="button" style="flex:1">🎬 Video · máx 60 s</button></div>' +
-        '<div id="publish-box" style="margin-top:12px"></div>' +
-        '<div class="actions"><button class="btn" onclick="closeModal()" type="button">Cerrar</button></div>');
-      $("pc-photos").addEventListener("click", function(){ var f = $("file-post"); if(f) f.click(); });
-      $("pc-video").addEventListener("click", function(){ var f = $("file-post-video"); if(f) f.click(); });
-      renderPublishBox();
     }
     function renderPublishBox(){
       var box = $("publish-box"); if(!box) return;
+      if(typeof syncStudioToPending === "function") syncStudioToPending();
       if(!FEED.pendingImgs.length && !FEED.pendingVideo){ box.innerHTML = ""; return; }
       if(FEED.pendingVideo && !FEED.pendingImgs.length){
         var pv = FEED.pendingVideo;
         var vhtml = '<div style="background:var(--panel);border:1px solid var(--line2);border-radius:16px;padding:14px;margin-bottom:14px"><strong>Nuevo video</strong> <span style="color:var(--muted);font-size:.85rem">(' + Math.round(pv.duration) + ' s · ' + (pv.file.size/1048576).toFixed(1) + ' MB)</span>';
         vhtml += '<video class="publish-video-preview" src="' + esc(pv.previewUrl || "") + '" controls playsinline></video>';
         vhtml += '<div class="field" style="margin-bottom:10px"><label for="pub-caption">Descripción</label><textarea id="pub-caption" rows="2" maxlength="300" placeholder="Descripción… #etiquetas"></textarea></div>';
+        vhtml += '<div class="field" style="margin-bottom:6px"><label for="pub-overlay">Texto sobre el video (subtítulo)</label><input id="pub-overlay" type="text" maxlength="80" placeholder="Ej. ¡Miren esto! 🔥" value="' + esc(FEED.textOverlay || "") + '" /></div>';
+        vhtml += '<div class="ov-chips" id="pub-ov-chips">' + (typeof overlayChipsHtml === "function" ? overlayChipsHtml() : "") + '</div>';
+        vhtml += '<div id="pub-sound-line">' + (typeof publishSoundLineHtml === "function" ? publishSoundLineHtml() : "") + '</div>';
+        vhtml += (typeof donateToggleHtml === "function" ? donateToggleHtml() : "");
         vhtml += '<div class="up-progress hidden" id="pub-progress"><span></span></div><div id="pub-up-label" style="color:var(--muted);font-size:.85rem;margin-bottom:8px"></div>';
         vhtml += '<div style="display:flex;gap:8px"><button class="btn btn-green" id="pub-send-video" type="button" style="flex:1">Publicar video</button><button class="btn" id="pub-cancel-video" type="button">Cancelar</button></div>';
         vhtml += '<p style="color:var(--muted2);font-size:.8rem;margin:10px 0 0">Video máx. 60 s</p></div>';
         box.innerHTML = vhtml;
         $("pub-cancel-video").addEventListener("click", function(){ FEED.pendingVideo = null; renderPublishBox(); });
         $("pub-send-video").addEventListener("click", function(){ if(typeof publishVideoPost==="function") publishVideoPost(); });
+        if(typeof attachPublishExtras === "function") attachPublishExtras();
         return;
       }
       var html = '<div style="background:var(--panel);border:1px solid var(--line2);border-radius:16px;padding:14px;margin-bottom:14px"><strong>Nueva publicación</strong> <span style="color:var(--muted);font-size:.85rem">('+FEED.pendingImgs.length+' de 10 fotos)</span>';
       html += '<div class="publish-previews">' + FEED.pendingImgs.map(function(src,i){ return '<span class="pv"><img src="'+esc(src)+'" alt="Foto '+(i+1)+'" /><button type="button" data-pv-remove="'+i+'" aria-label="Quitar foto">✕</button></span>'; }).join("") + '</div>';
       html += '<div class="field" style="margin-bottom:10px"><label for="pub-caption">Descripción</label><textarea id="pub-caption" rows="2" maxlength="300" placeholder="Descripción… #etiquetas"></textarea></div>';
+      html += (typeof donateToggleHtml === "function" ? donateToggleHtml() : "");
       html += '<div style="display:flex;gap:8px"><button class="btn btn-green" id="pub-send" type="button" style="flex:1">Publicar</button><button class="btn" id="pub-cancel" type="button">Cancelar</button></div>';
       html += '</div>';
       box.innerHTML = html;
       $("pub-cancel").addEventListener("click", function(){ FEED.pendingImgs = []; renderPublishBox(); });
       $("pub-send").addEventListener("click", publishPost);
+      if(typeof attachPublishExtras === "function") attachPublishExtras();
     }
     /* Sube una imagen (data-URL) a Storage y devuelve su URL pública. */
     function uploadFeedImage(dataUrl){
@@ -2189,12 +2322,14 @@
       Promise.all(imgs.map(function(d){ return uploadFeedImage(d); })).then(function(urls){
         return db.collection("posts").add({
           uid:S.profile.uid, name:S.profile.name, num:S.profile.num, photo:S.profile.photo||null,
-          type:"photo", imgs:urls, caption:caption, tags:(typeof extractTags==="function" ? extractTags(caption) : []), likes:[], commentCount:0, createdAt:TS()
+          type:"photo", imgs:urls, caption:caption, tags:(typeof extractTags==="function" ? extractTags(caption) : []), likes:[], commentCount:0, createdAt:TS(),
+          donationsOn:(typeof readDonationsToggle==="function" ? readDonationsToggle() : true)
         });
       }).then(function(){
         FEED.pendingImgs = [];
         renderPublishBox();
         closeModal();
+        if(typeof closeStudio === "function") closeStudio();
         loadFeedPage(true);
         if(S.mainNav === "perfil" && typeof renderProfileView === "function") renderProfileView();
         toast("¡Publicado! 🎉 Ya está en tu perfil y en el feed.", "ok");
@@ -2230,6 +2365,7 @@
           return tb - ta;
         });
         arr.forEach(function(p){ FEED.extra[p.id] = p; });
+        var lk = $("ig-likes-count"); if(lk){ var tl2 = 0; arr.forEach(function(p){ tl2 += (p.likes||[]).length; }); lk.textContent = tl2; }
         var cnt = $("prof-posts-count"); if(cnt) cnt.textContent = arr.length ? "· " + arr.length : "";
         var ipc = $("ig-posts-count"); if(ipc) ipc.textContent = arr.length;
         var ownGrid = uid === S.profile.uid;
@@ -2241,8 +2377,9 @@
         grid.innerHTML = '<div class="posts-grid">' + plusTile + arr.map(function(p){
           var img = (p.imgs||[]).filter(isPostImg)[0] || (p.type==="video" && isPostImg(p.poster) ? p.poster : null);
           var badge = p.repostOf ? '<span class="multi">🔁</span>' : (p.type==="video" ? '<span class="multi">🎬</span>' : ((p.imgs||[]).length > 1 ? '<span class="multi">⧉ '+(p.imgs||[]).length+'</span>' : ""));
-          if(!img) return p.type==="video" ? '<button type="button" data-profile-post="'+esc(p.id)+'" aria-label="Abrir video"><span class="grid-video-ph">🎬</span>'+badge+'</button>' : "";
-          return '<button type="button" data-profile-post="'+esc(p.id)+'" aria-label="Abrir publicación"><img src="'+esc(img)+'" alt="Publicación de '+esc(p.name||"")+'" loading="lazy" />' + badge + '</button>';
+          var vb = p.views ? '<span class="grid-views">👁 '+p.views+'</span>' : "";
+          if(!img) return p.type==="video" ? '<button type="button" data-profile-post="'+esc(p.id)+'" aria-label="Abrir video"><span class="grid-video-ph">🎬</span>'+badge+vb+'</button>' : "";
+          return '<button type="button" data-profile-post="'+esc(p.id)+'" aria-label="Abrir publicación"><img src="'+esc(img)+'" alt="Publicación de '+esc(p.name||"")+'" loading="lazy" />' + badge + vb + '</button>';
         }).join("") + '</div>';
       }).catch(function(){ grid.innerHTML = '<div class="empty-note">No se pudieron cargar las publicaciones.</div>'; });
     }
@@ -2261,10 +2398,13 @@
       var svd = t.closest("[data-save]"); if(svd){ if(typeof toggleSave==="function") toggleSave(svd.getAttribute("data-save")); return; }
       var rpb = t.closest("[data-repost]"); if(rpb){ if(typeof repostPost==="function") repostPost(rpb.getAttribute("data-repost")); return; }
       var dnb = t.closest("[data-donate-post]"); if(dnb){ var dp = feedPostById(dnb.getAttribute("data-donate-post")); if(dp && typeof openDonate==="function") openDonate(dp.name, dp.uid); return; }
+      var sdb = t.closest("[data-sound]"); if(sdb){ if(typeof openSoundSheet==="function") openSoundSheet(sdb.getAttribute("data-sound")); return; }
       var pub = t.closest("[data-publish-open]"); if(pub){ if(typeof openPublishComposer==="function") openPublishComposer(); return; }
       var snd = t.closest("[data-vid-sound]"); if(snd){
         var wrap = snd.closest(".post-video-wrap"); var vv = wrap ? wrap.querySelector("video") : null;
-        if(vv){ vv.muted = !vv.muted; snd.textContent = vv.muted ? "🔇" : "🔊"; if(!vv.muted && vv.paused){ var pr0 = vv.play(); if(pr0 && pr0.catch) pr0.catch(function(){}); } }
+        var au = wrap ? wrap.querySelector("audio.post-audio") : null;
+        if(au){ au.muted = !au.muted; snd.textContent = au.muted ? "🔇" : "🔊"; if(!au.muted){ if(vv && vv.paused){ var pr0a = vv.play(); if(pr0a && pr0a.catch) pr0a.catch(function(){}); } try{ au.currentTime = vv ? (vv.currentTime || 0) : 0; }catch(e){} var pra = au.play(); if(pra && pra.catch) pra.catch(function(){}); } }
+        else if(vv){ vv.muted = !vv.muted; snd.textContent = vv.muted ? "🔇" : "🔊"; if(!vv.muted && vv.paused){ var pr0 = vv.play(); if(pr0 && pr0.catch) pr0.catch(function(){}); } }
         return;
       }
       var sp = t.closest("[data-search-person]"); if(sp){
@@ -2274,7 +2414,9 @@
       }
       if(t.closest && t.closest("video.post-video")){
         var vid = t.closest("video.post-video");
-        if(vid.paused){ var prp = vid.play(); if(prp && prp.catch) prp.catch(function(){}); } else vid.pause();
+        var vwrap = vid.closest(".post-video-wrap"); var vau = vwrap ? vwrap.querySelector("audio.post-audio") : null;
+        if(vid.paused){ var prp = vid.play(); if(prp && prp.catch) prp.catch(function(){}); if(vau){ try{ vau.currentTime = vid.currentTime || 0; }catch(e){} var pra2 = vau.play(); if(pra2 && pra2.catch) pra2.catch(function(){}); } }
+        else { vid.pause(); if(vau) vau.pause(); }
         return;
       }
       var like = t.closest("[data-like]"); if(like){ toggleLike(like.getAttribute("data-like")); return; }
@@ -2314,7 +2456,7 @@
       nav.addEventListener("click", function(e){
         var b=e.target.closest("[data-nav]"); if(!b) return;
         var k=b.getAttribute("data-nav");
-        if(k==="crear"){ openCreateRoom(); return; }
+        if(k==="crear"){ if(typeof openStudio==="function") openStudio("foto"); return; }
         closeModal();
         if(k==="salas"){ S.viewingProfileUid=null; showLobby(); return; }
         if(k==="feed"){ S.viewingProfileUid=null; showFeedView(); return; }
@@ -3409,8 +3551,9 @@
     function gridTileHtml(p){
       var img = (p.imgs || []).filter(isPostImg)[0] || (p.type === "video" && isPostImg(p.poster) ? p.poster : null);
       var badge = p.repostOf ? '<span class="multi">🔁</span>' : (p.type === "video" ? '<span class="multi">🎬</span>' : ((p.imgs || []).length > 1 ? '<span class="multi">⧉ ' + (p.imgs || []).length + '</span>' : ""));
-      if(!img) return p.type === "video" ? '<button type="button" data-profile-post="' + esc(p.id) + '" aria-label="Abrir video"><span class="grid-video-ph">🎬</span>' + badge + '</button>' : "";
-      return '<button type="button" data-profile-post="' + esc(p.id) + '" aria-label="Abrir publicación"><img src="' + esc(img) + '" alt="Publicación de ' + esc(p.name || "") + '" loading="lazy" />' + badge + '</button>';
+      var vb = p.views ? '<span class="grid-views">👁 ' + p.views + '</span>' : "";
+      if(!img) return p.type === "video" ? '<button type="button" data-profile-post="' + esc(p.id) + '" aria-label="Abrir video"><span class="grid-video-ph">🎬</span>' + badge + vb + '</button>' : "";
+      return '<button type="button" data-profile-post="' + esc(p.id) + '" aria-label="Abrir publicación"><img src="' + esc(img) + '" alt="Publicación de ' + esc(p.name || "") + '" loading="lazy" />' + badge + vb + '</button>';
     }
     function loadSavedGrid(){
       var grid = $("prof-saved-grid"); if(!grid || !S.profile) return;
@@ -3536,7 +3679,8 @@
           ab.disabled = true; ab.textContent = "Activando…";
           db.collection("profiles").doc(uid).set({payouts:"pendiente_stripe", updatedAt:TS()}, {merge:true}).then(function(){
             S.profile.payouts = "pendiente_stripe";
-            toast("Cobros en preparación 💰 Te avisamos para terminar el alta en Stripe.", "ok");
+            if(window.STRIPE_ONBOARD_URL){ window.open(window.STRIPE_ONBOARD_URL, "_blank"); toast("Te abrimos el alta de Stripe 💰 Termínala para recibir pagos.", "ok"); }
+            else toast("Cobros en preparación 💰 Te avisamos para terminar el alta en Stripe.", "ok");
             loadEarningsPanel();
           }).catch(function(){ toast("No se pudo activar. Inténtalo de nuevo.", "err"); ab.disabled = false; ab.textContent = "Activar cobros"; });
         });
@@ -3654,12 +3798,22 @@
         return db.collection("posts").add({
           uid:S.profile.uid, name:S.profile.name, num:S.profile.num, photo:S.profile.photo || null,
           type:"video", videoUrl:url, poster:pv.poster || null, imgs:[],
-          caption:caption, tags:extractTags(caption), likes:[], commentCount:0, createdAt:TS()
+          caption:caption, tags:extractTags(caption), likes:[], commentCount:0, createdAt:TS(),
+          duration:Math.round(pv.duration || 0), views:0,
+          donationsOn:(typeof readDonationsToggle==="function" ? readDonationsToggle() : true),
+          textOverlay:(FEED.textOverlay && FEED.textOverlay.trim()) ? {text:FEED.textOverlay.trim(), color:FEED.overlayColor || "#FFFFFF"} : null,
+          sound:(typeof STUDIO !== "undefined" && STUDIO.sound) ? STUDIO.sound : null, soundUses:0
         });
       }).then(function(){
+        if(typeof STUDIO !== "undefined" && STUDIO.sound && STUDIO.sound.fromPostId){
+          try{ db.collection("posts").doc(STUDIO.sound.fromPostId).update({soundUses:INC(1)}).catch(function(){}); }catch(e){}
+          STUDIO.sound = null;
+        }
+        FEED.textOverlay = "";
         FEED.pendingVideo = null;
         renderPublishBox();
         closeModal();
+        if(typeof closeStudio === "function") closeStudio();
         loadFeedPage(true);
         if(S.mainNav === "perfil" && typeof renderProfileView === "function") renderProfileView();
         toast("¡Video publicado! 🎬 Ya está en tu perfil y en el feed.", "ok");
@@ -3689,8 +3843,10 @@
     var vidObs = ("IntersectionObserver" in window) ? new IntersectionObserver(function(entries){
       entries.forEach(function(en){
         var v = en.target;
-        if(en.isIntersecting){ var pr = v.play(); if(pr && pr.catch) pr.catch(function(){}); }
-        else v.pause();
+        var w = v.closest ? v.closest(".post-video-wrap") : null;
+        var a = w ? w.querySelector("audio.post-audio") : null;
+        if(en.isIntersecting){ var pr = v.play(); if(pr && pr.catch) pr.catch(function(){}); if(a){ try{ a.currentTime = v.currentTime || 0; }catch(e){} var pa = a.play(); if(pa && pa.catch) pa.catch(function(){}); } }
+        else { v.pause(); if(a) a.pause(); }
       });
     }, {threshold:0.35}) : null;
     function observeFeedVideos(root){
@@ -3982,6 +4138,289 @@
     (function(){
       var inp = $("feed-q");
       if(inp) inp.addEventListener("input", function(){ feedSearch(this.value); });
+    })();
+    </script>
+    <script>
+    /* ================= ESTUDIO DE PUBLICACIÓN (tipo TikTok) =================
+       Pantalla completa con modos FOTO y VIDEO. VIDEO graba con
+       getUserMedia + MediaRecorder por SEGMENTOS que se concatenan
+       (grabar = iniciar segmento, pausar = cerrarlo, reanudar = otro
+       segmento), con límite 15/30/60 s, giro de cámara y audio reutilizado
+       opcional (el post guarda sound{} y su video va en silencio: la pista
+       es el audioUrl del post original). Sin soporte de grabación, el
+       estudio ofrece solo subir de galería. Todo falla suave. */
+    var STUDIO = { mode:"foto", sound:null, audioEl:null };
+    var OVERLAY_COLORS = ["#FFFFFF","#00E5FF","#3DFF4F","#FF4FD8","#FFE93D","#FF9F1C","#FF3B30","#4D7CFF"];
+    if(typeof FEED !== "undefined"){
+      if(FEED.donationsOn === undefined) FEED.donationsOn = null;
+      if(FEED.textOverlay === undefined) FEED.textOverlay = "";
+      if(FEED.overlayColor === undefined) FEED.overlayColor = "#FFFFFF";
+    }
+    function payoutsOn(){ var p = S.profile && S.profile.payouts; return !!p && p !== "ninguno"; }
+    function donateToggleHtml(){
+      var on = (typeof FEED !== "undefined" && FEED.donationsOn !== null && FEED.donationsOn !== undefined) ? !!FEED.donationsOn : payoutsOn();
+      return '<label class="switch-row"><input type="checkbox" id="pub-donations" ' + (on ? 'checked' : '') + ' /><span>💝 Permitir donaciones en esta publicación</span></label>';
+    }
+    function readDonationsToggle(){
+      var el = $("pub-donations"); if(el) return !!el.checked;
+      if(typeof FEED !== "undefined" && FEED.donationsOn !== null && FEED.donationsOn !== undefined) return !!FEED.donationsOn;
+      return payoutsOn();
+    }
+    function overlayChipsHtml(){
+      return OVERLAY_COLORS.map(function(c){ return '<button type="button" class="ov-chip' + (FEED.overlayColor === c ? " sel" : "") + '" data-ov-color="' + c + '" style="background:' + c + '" aria-label="Color del texto ' + c + '"></button>'; }).join("");
+    }
+    function publishSoundLineHtml(){
+      if(STUDIO.sound) return '<div class="pub-sound">🎵 ' + esc(STUDIO.sound.name || "Audio") + ' · ' + esc(STUDIO.sound.authorName || "") + ' <button class="btn btn-small" type="button" id="pub-sound-clear">Quitar</button></div>';
+      return '<div class="pub-sound">🎵 Sonido original (tu micrófono)</div>';
+    }
+    function attachPublishExtras(){
+      var dt = $("pub-donations"); if(dt) dt.addEventListener("change", function(){ FEED.donationsOn = this.checked; });
+      var ov = $("pub-overlay"); if(ov) ov.addEventListener("input", function(){ FEED.textOverlay = this.value; });
+      document.querySelectorAll("[data-ov-color]").forEach(function(b){
+        b.addEventListener("click", function(){
+          FEED.overlayColor = b.getAttribute("data-ov-color");
+          document.querySelectorAll("[data-ov-color]").forEach(function(x){ x.classList.toggle("sel", x === b); });
+        });
+      });
+      var sc = $("pub-sound-clear"); if(sc) sc.addEventListener("click", function(){ STUDIO.sound = null; syncStudioSoundChip(); renderPublishBox(); });
+    }
+    function syncStudioSoundChip(){
+      var c = $("studio-sound-chip");
+      if(c) c.textContent = STUDIO.sound ? ("🎵 " + (STUDIO.sound.name || "Audio")) : "";
+      var sl = $("rec-sound-line");
+      if(sl) sl.innerHTML = STUDIO.sound ? '<div class="pub-sound">🎵 Usando: ' + esc(STUDIO.sound.name || "Audio") + ' · ' + esc(STUDIO.sound.authorName || "") + ' — suena al grabar y tu micrófono va apagado</div>' : "";
+    }
+    function syncStudioToPending(){
+      var st = $("studio"); if(!st || st.classList.contains("hidden")) return;
+      studioSetMode(FEED.pendingVideo ? "video" : (FEED.pendingImgs.length ? "foto" : STUDIO.mode), true);
+      var ru = $("rec-ui"), hv = $("rec-has-video");
+      if(FEED.pendingVideo){ if(ru) ru.classList.add("hidden"); if(hv) hv.classList.remove("hidden"); }
+      else { if(hv) hv.classList.add("hidden"); if(ru && STUDIO.mode === "video") ru.classList.remove("hidden"); }
+    }
+    function openStudio(mode, sound){
+      if(!S.profile) return;
+      if(isGuestUser()){ requireAccount("publicar"); return; }
+      if(sound) STUDIO.sound = sound;
+      var st = $("studio"); if(!st) return;
+      st.classList.remove("hidden");
+      syncStudioSoundChip();
+      studioSetMode(mode || "foto");
+      renderPublishBox();
+    }
+    function closeStudio(){
+      stopRecStream();
+      stopStudioSound();
+      var st = $("studio"); if(st) st.classList.add("hidden");
+    }
+    function studioSetMode(mode, silent){
+      STUDIO.mode = mode;
+      document.querySelectorAll("[data-studio-tab]").forEach(function(b){ b.classList.toggle("active", b.getAttribute("data-studio-tab") === mode); });
+      var f = $("studio-foto"), v = $("studio-video");
+      if(f) f.classList.toggle("hidden", mode !== "foto");
+      if(v) v.classList.toggle("hidden", mode !== "video");
+      if(mode === "video"){ syncStudioSoundChip(); startRecPreview(); }
+      else stopRecStream();
+    }
+
+    /* ---------- Grabadora por segmentos ---------- */
+    var REC = { stream:null, mr:null, chunks:[], recordedMs:0, segStart:0, recording:false, timer:null, maxDur:15, facing:"user", mime:"", marks:[] };
+    var REC_OK = !!(navigator.mediaDevices && navigator.mediaDevices.getUserMedia && window.MediaRecorder);
+    function recSupportedUI(){
+      if(REC_OK) return;
+      var u = $("rec-unsupported"); if(u) u.classList.remove("hidden");
+      var r = $("rec-ui"); if(r) r.classList.add("hidden");
+    }
+    function pickRecMime(){
+      var cands = ["video/mp4", "video/webm;codecs=vp9,opus", "video/webm;codecs=vp8,opus", "video/webm"];
+      for(var i = 0; i < cands.length; i++){ try{ if(window.MediaRecorder && MediaRecorder.isTypeSupported(cands[i])) return cands[i]; }catch(e){} }
+      return "";
+    }
+    function startRecPreview(){
+      recSupportedUI();
+      if(!REC_OK) return;
+      if(FEED.pendingVideo) return; /* ya hay video listo: no se abre la cámara */
+      if(REC.stream){ var pv0 = $("rec-preview"); if(pv0 && pv0.srcObject !== REC.stream) pv0.srcObject = REC.stream; return; }
+      var useAudio = !STUDIO.sound;
+      function got(stream){ REC.stream = stream; var pv = $("rec-preview"); if(pv) pv.srcObject = stream; }
+      navigator.mediaDevices.getUserMedia({video:{facingMode:REC.facing}, audio:useAudio}).then(got).catch(function(){
+        navigator.mediaDevices.getUserMedia({video:{facingMode:REC.facing}, audio:false}).then(got).catch(function(){
+          toast("No se pudo abrir la cámara. Revisa el permiso.", "err");
+        });
+      });
+    }
+    function stopRecStream(){
+      if(REC.recording) recPauseSeg();
+      if(REC.timer){ clearInterval(REC.timer); REC.timer = null; }
+      if(REC.stream){ REC.stream.getTracks().forEach(function(t){ try{ t.stop(); }catch(e){} }); REC.stream = null; }
+      var pv = $("rec-preview"); if(pv) pv.srcObject = null;
+    }
+    function recElapsed(){ return REC.recordedMs + (REC.recording ? (Date.now() - REC.segStart) : 0); }
+    function fmtDur(ms){ var s = Math.floor(ms / 1000); return Math.floor(s / 60) + ":" + ("0" + (s % 60)).slice(-2); }
+    function recUiUpdate(){
+      var el = recElapsed(), max = REC.maxDur * 1000;
+      var fill = $("rec-fill"); if(fill) fill.style.width = Math.min(100, el / max * 100) + "%";
+      var tm = $("rec-time"); if(tm) tm.textContent = fmtDur(el) + " / " + fmtDur(max);
+      var btn = $("rec-btn"); if(btn) btn.classList.toggle("recording", REC.recording);
+      var has = REC.chunks.length > 0 && !REC.recording;
+      var dn = $("rec-done"); if(dn) dn.classList.toggle("hidden", !has);
+      var rt = $("rec-retake"); if(rt) rt.classList.toggle("hidden", !has);
+      var mk = $("rec-marks"); if(mk) mk.innerHTML = REC.marks.map(function(f){ return '<span class="rec-mark" style="left:' + (f * 100) + '%"></span>'; }).join("");
+    }
+    function playStudioSound(){
+      if(!STUDIO.sound || !STUDIO.sound.audioUrl) return;
+      stopStudioSound();
+      STUDIO.audioEl = new Audio(STUDIO.sound.audioUrl);
+      STUDIO.audioEl.loop = true;
+      var p = STUDIO.audioEl.play(); if(p && p.catch) p.catch(function(){});
+    }
+    function stopStudioSound(){
+      if(STUDIO.audioEl){ try{ STUDIO.audioEl.pause(); }catch(e){} STUDIO.audioEl = null; }
+    }
+    function recStartSeg(){
+      if(!REC_OK) return;
+      if(!REC.stream){ startRecPreview(); toast("Espera a que se vea la cámara y toca grabar otra vez.", "ok"); return; }
+      if(recElapsed() >= REC.maxDur * 1000) return;
+      REC.mime = pickRecMime();
+      try{ REC.mr = REC.mime ? new MediaRecorder(REC.stream, {mimeType:REC.mime}) : new MediaRecorder(REC.stream); }
+      catch(e){ try{ REC.mr = new MediaRecorder(REC.stream); }catch(e2){ toast("Tu navegador no pudo iniciar la grabación.", "err"); return; } }
+      REC.mr.ondataavailable = function(ev){ if(ev.data && ev.data.size) REC.chunks.push(ev.data); };
+      REC.mr.onstop = function(){ recUiUpdate(); };
+      try{ REC.mr.start(200); }catch(e){ toast("No se pudo grabar.", "err"); return; }
+      REC.recording = true; REC.segStart = Date.now();
+      playStudioSound();
+      if(REC.timer) clearInterval(REC.timer);
+      REC.timer = setInterval(function(){
+        recUiUpdate();
+        if(recElapsed() >= REC.maxDur * 1000){ recPauseSeg(); toast("Llegaste al límite de " + REC.maxDur + " s ⏱", "ok"); }
+      }, 100);
+      recUiUpdate();
+    }
+    function recPauseSeg(){
+      if(!REC.recording) return;
+      REC.recordedMs += Date.now() - REC.segStart;
+      REC.recording = false;
+      REC.marks.push(Math.min(1, REC.recordedMs / (REC.maxDur * 1000)));
+      if(REC.timer){ clearInterval(REC.timer); REC.timer = null; }
+      stopStudioSound();
+      try{ if(REC.mr && REC.mr.state !== "inactive") REC.mr.stop(); }catch(e){}
+      recUiUpdate();
+    }
+    function recReset(){
+      if(REC.recording) recPauseSeg();
+      REC.chunks = []; REC.recordedMs = 0; REC.marks = [];
+      recUiUpdate();
+    }
+    function recFlip(){
+      if(REC.recording) recPauseSeg();
+      REC.facing = REC.facing === "user" ? "environment" : "user";
+      if(REC.stream){ REC.stream.getTracks().forEach(function(t){ try{ t.stop(); }catch(e){} }); REC.stream = null; }
+      startRecPreview();
+    }
+    function recFinish(){
+      if(REC.recording) recPauseSeg();
+      if(!REC.chunks.length){ toast("Graba algo primero.", "err"); return; }
+      var type = REC.mime || (REC.chunks[0] && REC.chunks[0].type) || "video/webm";
+      var blob = new Blob(REC.chunks, {type:type});
+      var file;
+      try{ file = new File([blob], "grabacion." + (type.indexOf("mp4") >= 0 ? "mp4" : "webm"), {type:type}); }
+      catch(e){ toast("No se pudo preparar el video grabado.", "err"); return; }
+      stopRecStream();
+      validateVideoFile(file, function(meta){
+        if(!meta){ recReset(); startRecPreview(); return; }
+        FEED.pendingImgs = [];
+        FEED.pendingVideo = meta;
+        recReset();
+        renderPublishBox();
+        toast("Video grabado listo 🎬 Agrega texto y publica.", "ok");
+      });
+    }
+
+    /* ---------- Ficha de sonido reutilizable ---------- */
+    function openSoundSheet(postId){
+      var p = feedPostById(postId); if(!p) return;
+      var rootId = (p.sound && p.sound.fromPostId) ? p.sound.fromPostId : p.id;
+      function show(root){
+        var src = root || p;
+        var sName = (p.sound && p.sound.name) ? p.sound.name : "sonido original";
+        var sAuthor = (p.sound && p.sound.authorName) ? p.sound.authorName : (src.name || p.name || "");
+        var uses = Number(src.soundUses) || 0;
+        var poster = isPostImg(src.poster) ? src.poster : (isPostImg(p.poster) ? p.poster : null);
+        openModal('<h2>🎵 ' + esc(sName) + '</h2><p class="sub">de ' + esc(sAuthor) + '</p>' +
+          (poster ? '<img class="viewer-img" src="' + esc(poster) + '" alt="Portada del video del sonido" style="margin-bottom:10px" />' : '') +
+          '<div class="kv"><b>Publicaciones que lo usan</b><span>' + uses + '</span></div>' +
+          '<div class="actions"><button class="btn btn-green" id="snd-use" type="button">Usar este audio</button><button class="btn" onclick="closeModal()" type="button">Cerrar</button></div>');
+        $("snd-use").addEventListener("click", function(){
+          if(isGuestUser()){ requireAccount("usar audios"); return; }
+          var snd = { fromPostId:rootId, fromUid:src.uid || "", authorName:sAuthor, audioUrl:src.videoUrl || p.videoUrl || "", name:sName };
+          closeModal();
+          openStudio("video", snd);
+        });
+      }
+      if(rootId === p.id){ show(p); return; }
+      db.collection("posts").doc(rootId).get().then(function(s){ show(s.exists ? Object.assign({id:s.id}, s.data()) : p); }).catch(function(){ show(p); });
+    }
+
+    /* ---------- Ingresos / Monetización en hoja (desde el perfil) ---------- */
+    function openEarningsSheet(){
+      if(!S.profile) return;
+      openModal('<h2>💰 Ingresos</h2><div id="prof-earnings"><div class="empty-note">Cargando ingresos…</div></div><div class="sec-title">📈 Monetización</div><div id="prof-monet"><div class="empty-note">Cargando monetización…</div></div><div class="actions"><button class="btn" onclick="closeModal()" type="button">Cerrar</button></div>');
+      if(typeof loadEarningsPanel === "function") loadEarningsPanel();
+      if(typeof loadMonetPanel === "function") loadMonetPanel(S.profile.uid, true);
+    }
+
+    /* ---------- Menú ⋯ del perfil ---------- */
+    function openProfileMenu(uid, isOwn, name, num){
+      if(isOwn){
+        openModal('<h2>Mi cuenta</h2><div class="actions"><button class="btn" id="pm-account" type="button">⚙️ Mi cuenta y mis salas</button><button class="btn" onclick="closeModal()" type="button">Cerrar</button></div>');
+        $("pm-account").addEventListener("click", function(){ closeModal(); var b = $("btn-mis-salas"); if(b) b.click(); });
+        return;
+      }
+      var friend = isFriend(uid);
+      openModal('<h2>' + esc(name || "Usuario") + '</h2><div class="actions">' +
+        (friend ? '<button class="btn" id="pm-unfriend" type="button">Quitar de amigos</button>' : '<button class="btn" id="pm-friend" type="button">＋ Agregar a amigos</button>') +
+        '<button class="btn" id="pm-report" type="button">Reportar</button><button class="btn" id="pm-block" type="button">Bloquear</button><button class="btn" onclick="closeModal()" type="button">Cancelar</button></div>');
+      var fr = $("pm-friend"); if(fr) fr.addEventListener("click", function(){ closeModal(); addFriend({uid:uid, name:name, num:num}); setTimeout(renderProfileView, 600); });
+      var uf = $("pm-unfriend"); if(uf) uf.addEventListener("click", function(){ closeModal(); removeFriend(uid, name); setTimeout(renderProfileView, 600); });
+      var rp = $("pm-report"); if(rp) rp.addEventListener("click", function(){ reportProfile(uid, name, num); });
+      var bl = $("pm-block"); if(bl) bl.addEventListener("click", function(){ closeModal(); blockUser(uid, name); showLobby(); });
+    }
+
+    /* ---------- Wiring del estudio y del FAB ---------- */
+    (function(){
+      var fab = $("fab-room"); if(fab) fab.addEventListener("click", function(){ if(typeof openCreateRoom === "function") openCreateRoom(); });
+      var sc = $("studio-close"); if(sc) sc.addEventListener("click", function(){ closeStudio(); });
+      document.querySelectorAll("[data-studio-tab]").forEach(function(b){
+        b.addEventListener("click", function(){ studioSetMode(b.getAttribute("data-studio-tab")); });
+      });
+      var sg = $("st-gallery"); if(sg) sg.addEventListener("click", function(){ var f = $("file-post"); if(f) f.click(); });
+      var fc = $("file-photo-cam");
+      if(fc) fc.addEventListener("change", function(){
+        var file = this.files && this.files[0]; this.value = "";
+        if(!file) return;
+        if(FEED.pendingImgs.length >= 10){ toast("Máximo 10 fotos por publicación.", "err"); return; }
+        compressPostPhoto(file, function(d){ if(d){ FEED.pendingImgs.push(d); renderPublishBox(); } });
+      });
+      var ru = $("rec-upload"); if(ru) ru.addEventListener("click", function(){ var f = $("file-post-video"); if(f) f.click(); });
+      var rb = $("rec-btn"); if(rb) rb.addEventListener("click", function(){ if(REC.recording) recPauseSeg(); else recStartSeg(); });
+      var rf = $("rec-flip"); if(rf) rf.addEventListener("click", recFlip);
+      var rd = $("rec-done"); if(rd) rd.addEventListener("click", recFinish);
+      var rt = $("rec-retake"); if(rt) rt.addEventListener("click", function(){ recReset(); toast("Grabación descartada. Graba de nuevo.", "ok"); });
+      var rdc = $("rec-discard");
+      if(rdc) rdc.addEventListener("click", function(){
+        FEED.pendingVideo = null;
+        recReset();
+        renderPublishBox();
+        startRecPreview();
+      });
+      var drs = $("rec-durs");
+      if(drs) drs.addEventListener("click", function(e){
+        var b = e.target.closest("[data-dur]"); if(!b) return;
+        if(REC.chunks.length || REC.recording){ toast("La duración se elige antes de grabar.", "err"); return; }
+        REC.maxDur = parseInt(b.getAttribute("data-dur"), 10) || 15;
+        drs.querySelectorAll("[data-dur]").forEach(function(x){ x.classList.toggle("sel", x === b); });
+        recUiUpdate();
+      });
+      recUiUpdate();
     })();
     </script>
 </body>
