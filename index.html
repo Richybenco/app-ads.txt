@@ -776,7 +776,7 @@
     function colorFromUid(uid){ var h=0; for(var i=0;i<uid.length;i++){ h=((h*17)+uid.charCodeAt(i))>>>0; } return NICK_COLORS[h % NICK_COLORS.length]; }
     function initials(name){ return (name||"?").trim().charAt(0).toUpperCase() || "?"; }
     function slugify(s){ return (s||"sala").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9]+/g,"-").replace(/^-+|-+$/g,"").slice(0,28) || "sala"; }
-    function fmtTime(ts){ if(!ts) return ""; var d = ts.toDate ? ts.toDate() : new Date(ts); return d.toLocaleTimeString("es-MX",{hour:"2-digit",minute:"2-digit"}); }
+    function fmtTime(ts){ if(!ts) return ""; var d = ts.toDate ? ts.toDate() : new Date(ts); return d.toLocaleTimeString("es-MX",{hour:"2-digit",minute:"2-digit",hour12:false,hourCycle:"h23"}); }
     function toast(msg, kind){
       var t=document.createElement("div"); t.className="toast"+(kind==="err"?" err-t":kind==="ok"?" ok-t":""); t.textContent=msg;
       $("toasts").appendChild(t); setTimeout(function(){ t.remove(); }, 4600);
