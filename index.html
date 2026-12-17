@@ -71,6 +71,9 @@
       .btn-small{min-height:38px; padding:8px 13px; font-size:.88rem; border-radius:10px}
       .btn-pink{background:var(--pink); border-color:var(--pink); color:#2b0a1c}
       .entry-fine{color:var(--muted2); font-size:.82rem; line-height:1.55; text-align:center; margin-top:16px}
+      .entry-fine a{color:var(--muted); text-decoration:underline; text-underline-offset:2px}
+      .legal-links{color:var(--muted2); font-size:.82rem; line-height:1.55; text-align:center; margin:24px 0 2px}
+      .legal-links a{color:var(--muted); text-decoration:underline; text-underline-offset:2px}
       .google-wrap{margin-top:18px; border-top:1px solid var(--line); padding-top:16px; text-align:center}
       .google-wrap p{color:var(--muted); font-size:.86rem; line-height:1.5; margin:0 0 10px}
       .err{background:rgba(251,113,133,.12); border:1px solid rgba(251,113,133,.45); color:#fecdd3; border-radius:12px; padding:12px 14px; font-size:.92rem; line-height:1.5; margin-bottom:14px}
@@ -431,7 +434,7 @@
 
         <button class="guest-link" id="link-guest" type="button">Entrar como invitado (solo salas)</button>
 
-        <p class="entry-fine">Solo 18+ · Al entrar aceptas las reglas.</p>
+        <p class="entry-fine">Solo 18+ · Al entrar aceptas las reglas.<br/><a href="privacidad.html">Privacidad</a> · <a href="terminos.html">Términos</a></p>
       </div>
     </section>
 
@@ -1550,6 +1553,7 @@
         }else{
           html+='<div class="empty-note">No se pudo cargar.</div>';
         }
+        if(isOwn) html+='<p class="legal-links"><a href="privacidad.html">Privacidad</a> · <a href="terminos.html">Términos</a></p>';
         box.innerHTML=html;
         if(typeof loadProfileGrid==="function") loadProfileGrid(uid);
         if(isOwn && typeof loadSavedGrid==="function") loadSavedGrid();
