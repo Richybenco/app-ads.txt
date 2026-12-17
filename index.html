@@ -4,7 +4,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="color-scheme" content="dark" />
-    <meta name="theme-color" content="#070d1a" />
+    <meta name="theme-color" content="#000000" />
     <meta name="description" content="PlazaChat: salas públicas de chat en español, estilo mIRC moderno. Entra con solo un nombre, crea tu comunidad y modérala tú." />
     <link rel="icon" href="data:," />
     <title>PlazaChat — Salas públicas de chat</title>
@@ -14,11 +14,11 @@
     <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
     <style>
       :root{
-        --bg:#070d1a; --bg2:#0a1322; --panel:#0d1830; --panel2:#111f3a; --panel3:#16294a;
-        --line:#1e2f4d; --line2:#2a4066;
-        --text:#e9eff9; --muted:#94a7c4; --muted2:#6d82a3;
-        --green:#a3e635; --green-ink:#16240a; --green-d:#65a30d;
-        --pink:#f472b6; --amber:#fbbf24; --red:#fb7185; --cyan:#38bdf8; --violet:#a78bfa;
+        --bg:#000000; --bg2:#0a0a0a; --panel:#0a0a0a; --panel2:#111111; --panel3:#1a1a1a;
+        --line:rgba(255,255,255,.08); --line2:rgba(255,255,255,.16);
+        --text:#f5f5f5; --muted:#9b9b9b; --muted2:#666666;
+        --green:#00E5FF; --green-ink:#00222a; --green-d:#00b8cc;
+        --pink:#FF4FD8; --amber:#FFE93D; --red:#FF3B30; --cyan:#00E5FF; --violet:#4D7CFF;
         --tab-h:52px;
         --bottom-pad:max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px));
       }
@@ -36,9 +36,7 @@
       .hidden{display:none !important}
 
       /* ---------- Entrada ---------- */
-      #entry{min-height:100dvh; display:flex; flex-direction:column; align-items:center; justify-content:center; padding:28px 18px calc(28px + var(--bottom-pad)); background:
-        radial-gradient(700px 380px at 85% -80px, rgba(163,230,53,.10), transparent 60%),
-        radial-gradient(600px 340px at -10% 110%, rgba(244,114,182,.08), transparent 60%), var(--bg);}
+      #entry{min-height:100dvh; display:flex; flex-direction:column; align-items:center; justify-content:center; padding:28px 18px calc(28px + var(--bottom-pad)); background:var(--bg);}
       .entry-card{width:100%; max-width:430px}
       .logo{font-family:"IBM Plex Mono",monospace; font-weight:700; font-size:clamp(2.3rem,9vw,3.1rem); letter-spacing:-.02em; line-height:1}
       .logo .chat{color:var(--green)}
@@ -350,6 +348,89 @@
       #main-nav .main-nav-btn .ic{font-size:1.12rem}
       #main-nav .main-nav-create{font-size:.6rem;letter-spacing:0}
       #main-nav .main-nav-create .plus{width:42px;height:42px;font-size:1.5rem;margin-top:-14px}
+
+      /* ============ REDISEÑO: minimal TikTok × mIRC ============ */
+      body{background:#000}
+      header.topbar{background:#000;border-bottom:1px solid var(--line);padding:12px 14px}
+      .me-chip{background:transparent;border-color:var(--line)}
+      .icon-btn{background:transparent;border-color:var(--line);border-radius:50%}
+      .view{padding:20px 16px 28px}
+      .lobby-head h1{font-size:1.7rem;font-weight:800;letter-spacing:-.01em;margin:4px 0 10px}
+      .sec-title{font-family:Inter,system-ui,sans-serif;font-size:.98rem;font-weight:700;letter-spacing:0;text-transform:none;color:var(--text);margin:26px 0 6px}
+      .sec-title::after{background:var(--line)}
+      /* Filas planas: sin tarjetas, separadas por línea fina */
+      .room-card,.friend-card,.friend-row,.chat-row,.person,.req-card,.notif-row{
+        background:transparent;border:none;border-bottom:1px solid var(--line);border-radius:0;
+        padding:15px 2px;margin-bottom:0;box-shadow:none}
+      .room-card:active,.friend-card:active{border-color:var(--line)}
+      .room-tile{border-radius:50%;background:#161616 !important}
+      .empty-note{background:transparent;border:none;border-bottom:1px solid var(--line);border-radius:0;padding:16px 2px;color:var(--muted)}
+      .conn-note{background:transparent;border:1px solid rgba(255,233,61,.45);color:var(--amber)}
+      .plans-teaser{background:transparent;border:none;border-bottom:1px solid var(--line);border-radius:0;padding:16px 2px}
+      .post-card{background:transparent;border:none;border-bottom:1px solid var(--line);border-radius:0;margin-bottom:6px}
+      .ad-card{background:transparent;border:1px dashed rgba(255,255,255,.22);border-radius:14px}
+      .plan-card{background:transparent;border:none;border-bottom:1px solid var(--line);border-radius:0;padding:16px 2px}
+      .rules-box{background:#0a0a0a;border:1px solid var(--line)}
+      .sheet{background:#0a0a0a}
+      .check{background:transparent}
+      .field input,.field select,.field textarea,.searchbar input,.feed-search input,.comment-form input,.composer textarea{background:#111;border-color:var(--line2)}
+      .search-hero{background:#000;top:-20px}
+      .searchbar-hero input{border:1px solid var(--line2);background:#111;box-shadow:none;border-radius:999px;min-height:52px}
+      .searchbar-hero input:focus{border-color:var(--cyan)}
+      .search-clear{background:#1a1a1a;border-color:var(--line)}
+      /* Botones: primario sólido redondeado, secundario como texto/plano */
+      .btn{border-radius:999px;background:#161616;border-color:transparent}
+      .btn-ghost{background:transparent}
+      .btn-green{background:var(--cyan);border-color:var(--cyan);color:#00222a}
+      .btn-pink{background:var(--pink);border-color:var(--pink);color:#2b0a24}
+      .send-btn{background:var(--cyan);color:#00222a;border-radius:50%}
+      .tool-btn{background:transparent;border-color:var(--line)}
+      .auth-tab{background:#111;border-color:transparent;border-radius:999px}
+      .auth-tab.active{background:var(--cyan);border-color:var(--cyan);color:#00222a}
+      .like-btn{background:transparent;border-color:var(--line2)}
+      .like-btn.liked{border-color:rgba(255,79,216,.6);color:var(--pink);background:transparent}
+      .like-btn.saved{border-color:rgba(255,233,61,.55);color:var(--amber);background:transparent}
+      .post-menu-btn{background:transparent;border-color:var(--line)}
+      /* Mensajes estilo mIRC: timestamp tenue [HH:MM], nick con su color */
+      .msg{padding:6px 4px;border-radius:0;font-size:1rem}
+      .msg:hover,.msg:active{background:rgba(255,255,255,.04)}
+      .msg .time{color:#5c5c5c}
+      .msg .num{color:rgba(255,255,255,.35)}
+      .msg-thumb{border-color:var(--line)}
+      .composer{background:#000;border-top:1px solid var(--line)}
+      .composer textarea{border-radius:999px}
+      .room-head{background:#000;border-bottom:1px solid var(--line)}
+      .ttl-chip{color:var(--amber);border-color:rgba(255,233,61,.35);background:transparent}
+      .emoji-panel{background:#0a0a0a}
+      .emoji-grid button{background:#111;border-color:var(--line)}
+      /* Menú inferior plano */
+      #main-nav{background:#000;border-top:1px solid var(--line);padding-top:8px}
+      .main-nav-btn{color:#8a8a8a;border-radius:0}
+      .main-nav-btn.active{color:var(--cyan);background:transparent}
+      .main-nav-btn .nav-badge,.main-nav-btn .inbox-badge{background:var(--pink);color:#fff}
+      .inbox-badge{position:absolute;top:2px;right:calc(50% - 24px);background:var(--pink);color:#fff;font-size:.64rem;font-weight:800;min-width:18px;height:18px;border-radius:999px;display:flex;align-items:center;justify-content:center;padding:0 5px}
+      #main-nav .main-nav-create .plus{background:linear-gradient(135deg,var(--cyan),var(--pink));color:#fff;border-color:#000;box-shadow:none}
+      .ig-avatar{border-color:rgba(0,229,255,.55)}
+      .story-ring.unseen{background:linear-gradient(135deg,var(--cyan),var(--pink))}
+      .story-plus{background:var(--cyan);color:#00222a}
+      .tag-link{color:var(--cyan)}
+      .feed-filter-chip{background:rgba(0,229,255,.08);border-color:rgba(0,229,255,.35)}
+      .badge-oficial{background:transparent;color:var(--green);border-color:rgba(0,229,255,.4)}
+      .badge-adult{background:transparent;color:var(--pink);border-color:rgba(255,79,216,.4)}
+      .badge-invitado{background:transparent;color:var(--amber);border-color:rgba(255,233,61,.4)}
+      .badge-mod{background:transparent;color:var(--cyan);border-color:rgba(0,229,255,.4)}
+      .online-dot{background:var(--green)}
+      .online-txt.on{color:var(--green)}
+      .presence-n{color:var(--cyan)}
+      .toast{background:#1a1a1a;border-color:var(--line2);box-shadow:none}
+      .toast.ok-t{border-color:rgba(0,229,255,.55)}
+      /* Bandeja Amigos: actividad */
+      .act-row{display:flex;gap:12px;align-items:flex-start;width:100%;text-align:left;background:transparent;border:none;border-bottom:1px solid var(--line);padding:14px 2px;color:var(--text);font-size:.95rem;line-height:1.45;cursor:pointer}
+      .act-row .at{flex:1;min-width:0;word-break:break-word}
+      .act-row .atime{color:var(--muted2);font-size:.76rem;white-space:nowrap}
+      .act-dot{width:8px;height:8px;border-radius:50%;background:var(--cyan);flex:none;margin-top:7px}
+      .chat-time{color:var(--muted2);font-size:.74rem;white-space:nowrap}
+      .unread-dot{min-width:20px;height:20px;border-radius:999px;background:var(--cyan);color:#00222a;font-size:.7rem;font-weight:800;display:inline-flex;align-items:center;justify-content:center;padding:0 6px}
       ins.adsbygoogle{display:block;min-height:60px}
       /* toast */
       #toasts{position:fixed; left:50%; transform:translateX(-50%); bottom:calc(86px + var(--bottom-pad)); z-index:90; display:flex; flex-direction:column; gap:8px; width:min(92vw,430px)}
@@ -448,7 +529,6 @@
           <span class="num" id="me-num"></span>
           <span class="badge badge-invitado hidden" id="me-guest">INVITADO</span>
         </div>
-        <button class="icon-btn" id="btn-notifs" type="button" title="Notificaciones" aria-label="Notificaciones" style="position:relative">🔔<span class="hidden" id="notif-badge" style="position:absolute;top:-5px;right:-5px;background:var(--pink);color:#2b0a1c;font-size:.62rem;font-weight:800;min-width:18px;height:18px;border-radius:999px;display:flex;align-items:center;justify-content:center;padding:0 5px">0</span></button>
         <button class="icon-btn" id="btn-mis-salas" type="button" title="Mis salas y mi cuenta" aria-label="Mis salas y mi cuenta">☰</button>
       </header>
 
@@ -538,15 +618,6 @@
           </div>
         </div>
 
-        <!-- CHATS (lista 1 a 1) -->
-        <div id="view-chats" class="view hidden">
-          <div class="lobby-head"><h1>Chats</h1></div>
-          <div id="chats-requests"></div>
-          <div class="sec-title">Conversaciones</div>
-          <div id="chats-list"></div>
-          
-        </div>
-
         <!-- FEED -->
         <div id="view-feed" class="view hidden">
           <div class="lobby-head"><h1>Feed</h1></div>
@@ -557,8 +628,8 @@
             <div id="feed-q-results"></div>
           </div>
           <div style="display:flex;gap:8px;margin-bottom:12px">
-            <button class="btn btn-green" id="btn-publish" type="button" style="flex:1">📷 Publicar fotos</button>
-            <button class="btn" id="btn-publish-video" type="button" style="flex:1">🎬 Video · máx 60 s</button>
+            <button class="btn btn-green" id="btn-publish" type="button" style="flex:1">Publicar fotos</button>
+            <button class="btn" id="btn-publish-video" type="button" style="flex:1">Video · máx 60 s</button>
           </div>
           <input type="file" id="file-post" accept="image/*" multiple class="hidden" />
           <input type="file" id="file-post-video" accept="video/mp4,video/webm,video/quicktime,.mp4,.webm,.mov" class="hidden" />
@@ -568,9 +639,15 @@
           <button class="btn hidden" id="btn-feed-more" type="button" style="width:100%;margin-bottom:8px">Cargar más</button>
         </div>
 
-        <!-- AMIGOS -->
+        <!-- AMIGOS: bandeja única (actividad + chats + amigos) -->
         <div id="view-friends" class="view hidden">
           <div class="lobby-head"><h1>Amigos</h1></div>
+          <div class="sec-title">Actividad</div>
+          <div id="inbox-activity"><div class="empty-note">Sin actividad hoy.</div></div>
+          <div class="sec-title">Chats</div>
+          <div id="chats-requests"></div>
+          <div id="chats-list"><div class="empty-note">Sin conversaciones todavía.</div></div>
+          <div class="sec-title">Amigos</div>
           <div id="friends-list-full"></div>
         </div>
 
@@ -583,7 +660,7 @@
         <div id="view-dm" class="hidden" style="height:100%">
           <div class="chat-wrap">
             <div class="room-head">
-              <button class="icon-btn" id="btn-dm-back" type="button" title="Volver a Chats" aria-label="Volver a Chats">←</button>
+              <button class="icon-btn" id="btn-dm-back" type="button" title="Volver a Amigos" aria-label="Volver a Amigos">←</button>
               <div style="flex:1;min-width:0">
                 <div class="rn" id="dm-title">Chat 1 a 1</div>
                 <div class="rs">se borra en 48 h</div>
@@ -608,8 +685,7 @@
         <button class="main-nav-btn active" type="button" data-nav="salas"><span class="ic">🏠</span><span>Salas</span></button>
         <button class="main-nav-btn" type="button" data-nav="feed"><span class="ic">🎬</span><span>Feed</span></button>
         <button class="main-nav-create" type="button" data-nav="crear" aria-label="Crear sala nueva"><span class="plus">＋</span><span>Crear sala</span></button>
-        <button class="main-nav-btn" type="button" data-nav="chats"><span class="ic">💬</span><span>Chats</span><span class="nav-badge hidden" id="nav-chats-badge">0</span></button>
-        <button class="main-nav-btn" type="button" data-nav="amigos"><span class="ic">👥</span><span>Amigos</span></button>
+        <button class="main-nav-btn" type="button" data-nav="amigos"><span class="ic">💬</span><span>Amigos</span><span class="inbox-badge hidden" id="nav-amigos-badge">0</span></button>
         <button class="main-nav-btn" type="button" data-nav="perfil"><span class="ic">👤</span><span>Perfil</span></button>
       </nav>
     </section>
@@ -676,7 +752,7 @@
     var PIRATE_DOMAINS = ["cuevana","pelisplus","gnula","repelis","pelisflix","cuevana3","descargas","torrent","pirlo","cliver","pelisgratis","seriespapaya","gnula.nu","megadede","plusdede"];
     var EMOJIS = ["😀","😁","😂","🤣","😊","😍","😘","😎","🤩","😏","😌","🤗","🤔","🤨","😐","🙄","😴","🤤","😜","🤪","😝","😇","🙂","😉","😌","😋","😛","🤠","🥳","😺","👍","👎","👏","🙏","💪","🔥","✨","🎉","❤️","💔","💯","🎮","⚽","🎵","🍕","🍻","☕","🚗","🏍️","💸","📱"];
     var STICKERS = ["😂","🤣","😍","🥰","😎","🤠","🥳","🤪","😜","👀","🙌","👏","🔥","💥","✨","🎉","❤️","💯","🎮","🏆","⚽","🍕","🍻","🐶","🐱","🦊","🐸","🚀","🌮","🇲🇽"];
-    var NICK_COLORS = ["#a3e635","#38bdf8","#f472b6","#fbbf24","#a78bfa","#34d399","#fb923c","#facc15","#7dd3fc","#fda4af"];
+    var NICK_COLORS = ["#00E5FF","#3DFF4F","#FF4FD8","#FFE93D","#FF9F1C","#FF3B30","#4D7CFF"];
 
     var S = {
       user:null, profile:null,
@@ -1118,7 +1194,7 @@
           arr.forEach(function(f){
             var st=S.friendStatus.get(f.uid); var photo=(st&&st.photo)||f.photo||null;
             var on = st ? st.online : false; var last = st ? (st.lastSeen?fmtTime(st.lastSeen):"") : "";
-            h2+='<div class="friend-row"><button class="friend-main" type="button" data-friend="'+esc(f.uid)+'">'+avatarSpan(f.name,f.uid,photo)+'<span class="who"><span class="nm">'+esc(f.name)+' <span class="mono" style="color:var(--muted);font-size:.76rem">#'+esc(f.num||"")+'</span></span><span class="sub" style="display:flex;align-items:center;gap:6px"><span class="online-dot'+(on?"":" off")+'"></span>'+(on?"En línea":("Últ. vez "+(last||"hace rato")))+'</span></span></button><button class="btn btn-small btn-green friend-dm-btn" type="button" data-friend-dm="'+esc(f.uid)+'" data-friend-dm-name="'+esc(f.name||"")+'">💬 1 a 1</button></div>';
+            h2+='<div class="friend-row"><button class="friend-main" type="button" data-friend="'+esc(f.uid)+'">'+avatarSpan(f.name,f.uid,photo)+'<span class="who"><span class="nm">'+esc(f.name)+' <span class="mono" style="color:var(--muted);font-size:.76rem">#'+esc(f.num||"")+'</span></span><span class="sub" style="display:flex;align-items:center;gap:6px"><span class="online-dot'+(on?"":" off")+'"></span>'+(on?"En línea":("Últ. vez "+(last||"hace rato")))+'</span></span></button><button class="btn btn-small btn-green friend-dm-btn" type="button" data-friend-dm="'+esc(f.uid)+'" data-friend-dm-name="'+esc(f.name||"")+'">Chat</button></div>';
           });
           full.innerHTML=h2;
         }
@@ -1236,9 +1312,9 @@
       if(r.official){
         var off = OFFICIAL_ROOMS.filter(function(o){ return o.id===r.id; })[0];
         var col = off ? off.color : "#a3e635", gl = off ? off.glyph : "#";
-        return '<span class="room-tile" style="background:'+col+'">'+esc(gl)+'</span>';
+        return '<span class="room-tile" style="color:'+col+'">'+esc(gl)+'</span>';
       }
-      return '<span class="room-tile" style="background:'+colorFromUid(r.ownerUid||r.id)+'">'+esc(initials(r.name))+'</span>';
+      return '<span class="room-tile" style="color:'+colorFromUid(r.ownerUid||r.id)+'">'+esc(initials(r.name))+'</span>';
     }
     function roomCard(r){
       var sub = esc(r.topic || "General");
@@ -1416,7 +1492,8 @@
       var total=0;
       S.tabs.forEach(function(t){ if(t.type==="dm") total+=t.unread||0; });
       Array.from(S.dmChats.values()).forEach(function(c){ if(c.status==="pending" && c.to===S.profile.uid) total++; });
-      var b=$("nav-chats-badge"); if(!b) return;
+      if(typeof NOTIFS!=="undefined" && NOTIFS && NOTIFS.items) total += NOTIFS.items.filter(function(x){ return !x.read; }).length;
+      var b=$("nav-amigos-badge") || $("nav-chats-badge"); if(!b) return;
       b.textContent=total>99?"99+":String(total);
       b.classList.toggle("hidden", total===0);
     }
@@ -1430,8 +1507,9 @@
       S.activeTab = k;
       var t = S.tabs.filter(function(x){ return tabKey(x)===k; })[0];
       if(t){ t.unread = 0; t.lastRead = Date.now(); }
+      if(k==="chats") k="friends";
       if(k==="lobby" || k.indexOf("room:")===0) S.mainNav="salas";
-      else if(k.indexOf("dm:")===0 || k==="chats") S.mainNav="chats";
+      else if(k.indexOf("dm:")===0) S.mainNav="amigos";
       else if(k==="feed") S.mainNav="feed";
       else if(k==="friends") S.mainNav="amigos";
       else if(k==="profile") S.mainNav="perfil";
@@ -1445,8 +1523,7 @@
       var views=$("views"); if(views) views.scrollTop=0;
       updateMainNavUI();
       renderTabs();
-      if(k==="chats") renderChatsView();
-      if(k==="friends") renderFriends();
+      if(k==="friends"){ renderFriends(); if(typeof renderChatsView==="function") renderChatsView(); if(typeof renderActivity==="function") renderActivity(); if(typeof markInboxRead==="function") markInboxRead(); }
       if(k==="feed" && typeof startFeed==="function") startFeed();
     }
     function showLobby(){
@@ -1457,7 +1534,7 @@
     function showChatsList(){
       if(S.currentRoomId) leaveRoom();
       if(S.currentDmId){ leaveDm(); }
-      setActiveTab("chats");
+      setActiveTab("friends");
     }
     function showFriendsView(){
       if(S.currentRoomId) leaveRoom();
@@ -1499,7 +1576,8 @@
           var tab=S.tabs.filter(function(t){ return t.type==="dm" && t.id===c.id; })[0];
           var un=tab?(tab.unread||0):0;
           var info=onlineInfoFor(otherUid); var onTxt=info?(info.online?"En línea":"Últ. vez "+(info.lastSeen?fmtTime(info.lastSeen):"hace rato")):"Toca para abrir el chat";
-          return '<div class="chat-row"><button type="button" data-open-dm-chip="'+esc(c.id)+'" style="display:flex;align-items:center;gap:11px;flex:1;min-width:0;background:none;border:none;color:var(--text);text-align:left;padding:0">'+avatarSpan(other,otherUid,photoForUid(otherUid))+'<span class="who"><span class="nm">'+esc(other)+'</span><span class="sub" style="display:block">'+esc(onTxt)+' · se borra en 48 h</span></span>'+(un?'<span class="unread" style="background:var(--pink);color:#2b0a1c;border-radius:999px;padding:2px 8px;font-weight:800;font-size:.75rem">'+un+'</span>':"")+'<span style="color:var(--muted)">›</span></button></div>';
+          var tHtml=c.lastMsgAt?'<span class="chat-time">'+esc(fmtTime(c.lastMsgAt))+'</span>':"";
+          return '<div class="chat-row"><button type="button" data-open-dm-chip="'+esc(c.id)+'" style="display:flex;align-items:center;gap:12px;flex:1;min-width:0;background:none;border:none;color:var(--text);text-align:left;padding:0">'+avatarSpan(other,otherUid,photoForUid(otherUid))+'<span class="who"><span class="nm">'+esc(other)+'</span><span class="sub" style="display:block">'+esc(onTxt)+'</span></span><span style="display:flex;flex-direction:column;align-items:flex-end;gap:5px;flex:none">'+tHtml+(un?'<span class="unread-dot">'+un+'</span>':"")+'</span></button></div>';
         }).join("");
       }
       updateMainNavBadge();
@@ -1541,7 +1619,7 @@
           '<div class="ig-actions"><button class="btn" id="prof-report-btn" type="button">Reportar</button><button class="btn" id="prof-block-btn" type="button">Bloquear</button></div>';
         }
         html+='<div class="sec-title">Publicaciones <span id="prof-posts-count" style="letter-spacing:0;text-transform:none"></span></div><div id="prof-posts-grid"><div class="empty-note">Cargando publicaciones…</div></div>';
-        if(isOwn) html+='<div class="sec-title">Guardados 🔖</div><div id="prof-saved-grid"><div class="empty-note">Cargando guardados…</div></div>';
+        if(isOwn) html+='<div class="sec-title">Guardados</div><div id="prof-saved-grid"><div class="empty-note">Cargando guardados…</div></div>';
         html+='<div class="sec-title">Salas que creó</div>';
         html+= myRooms.length? myRooms.map(roomCard).join("") : '<div class="empty-note">'+(isOwn?"Sin salas todavía.":"Sin salas todavía.")+'</div>';
         html+='<div class="sec-title">Amigos</div>';
@@ -2074,8 +2152,7 @@
         if(k==="crear"){ openCreateRoom(); return; }
         if(k==="salas"){ S.viewingProfileUid=null; showLobby(); return; }
         if(k==="feed"){ S.viewingProfileUid=null; showFeedView(); return; }
-        if(k==="chats"){ S.viewingProfileUid=null; if(S.currentDmId){ setActiveTab("dm:"+S.currentDmId); } else showChatsList(); return; }
-        if(k==="amigos"){ S.viewingProfileUid=null; showFriendsView(); return; }
+        if(k==="amigos"){ S.viewingProfileUid=null; if(S.currentDmId){ setActiveTab("dm:"+S.currentDmId); } else showFriendsView(); return; }
         if(k==="perfil"){ openMyProfile(); return; }
       });
       var chip=document.querySelector(".me-chip"); if(chip){ chip.style.cursor="pointer"; chip.addEventListener("click", function(){ openMyProfile(); }); }
@@ -2203,11 +2280,11 @@
         if(oldest === null || exp < oldest) oldest = exp;
         var col = colorFromUid(m.uid); var av = msgAvatar(m.name,m.uid,photoForUid(m.uid));
         if(m.type === "image" && isValidImg(m.img)){
-          html += '<div class="msg" data-msg="'+esc(m.id)+'">'+av+'<span class="time">'+esc(fmtTime(m.createdAt))+'</span><span class="nick" style="color:'+col+'">'+esc(m.name)+' <span class="num">#'+esc(m.num)+'</span></span><br/><span class="msg-thumb" data-view-img="'+esc(m.id)+'" role="button" tabindex="0" aria-label="Ampliar foto de '+esc(m.name)+'"><img class="msg-img" src="'+esc(m.img)+'" alt="Foto compartida por '+esc(m.name)+'" loading="lazy" /><span class="msg-thumb-hint">⤢ Ampliar</span></span><span class="left">se borra en '+leftMin+' min</span></div>';
+          html += '<div class="msg" data-msg="'+esc(m.id)+'">'+av+'<span class="time">['+esc(fmtTime(m.createdAt))+']</span><span class="nick" style="color:'+col+'">'+esc(m.name)+' <span class="num">#'+esc(m.num)+'</span></span><br/><span class="msg-thumb" data-view-img="'+esc(m.id)+'" role="button" tabindex="0" aria-label="Ampliar foto de '+esc(m.name)+'"><img class="msg-img" src="'+esc(m.img)+'" alt="Foto compartida por '+esc(m.name)+'" loading="lazy" /><span class="msg-thumb-hint">⤢ Ampliar</span></span><span class="left">se borra en '+leftMin+' min</span></div>';
         } else if(m.type === "sticker"){
-          html += '<div class="msg sticker-msg" data-msg="'+esc(m.id)+'">'+av+'<span class="time">'+esc(fmtTime(m.createdAt))+'</span><span class="nick" style="color:'+col+'">'+esc(m.name)+' <span class="num">#'+esc(m.num)+'</span></span><br/><span class="sticker">'+esc(m.text)+'</span><span class="left">se borra en '+leftMin+' min</span></div>';
+          html += '<div class="msg sticker-msg" data-msg="'+esc(m.id)+'">'+av+'<span class="time">['+esc(fmtTime(m.createdAt))+']</span><span class="nick" style="color:'+col+'">'+esc(m.name)+' <span class="num">#'+esc(m.num)+'</span></span><br/><span class="sticker">'+esc(m.text)+'</span><span class="left">se borra en '+leftMin+' min</span></div>';
         } else {
-          html += '<div class="msg" data-msg="'+esc(m.id)+'">'+av+'<span class="time">'+esc(fmtTime(m.createdAt))+'</span><span class="nick" style="color:'+col+'">'+esc(m.name)+' <span class="num">#'+esc(m.num)+'</span></span>: '+esc(m.text)+'<span class="left">'+leftMin+' min</span></div>';
+          html += '<div class="msg" data-msg="'+esc(m.id)+'">'+av+'<span class="time">['+esc(fmtTime(m.createdAt))+']</span><span class="nick" style="color:'+col+'">'+esc(m.name)+' <span class="num">#'+esc(m.num)+'</span></span>: '+esc(m.text)+'<span class="left">'+leftMin+' min</span></div>';
         }
       });
       box.innerHTML = html || '<div class="msg system">Sala tranquila por ahora. Escribe el primer mensaje: se borrará solo en 40 minutos.</div>';
@@ -2448,7 +2525,7 @@
         if(room.ownerUid === p.uid) badges += ' <span class="badge badge-oficial">CREADOR</span>';
         else if((room.moderators||[]).indexOf(p.uid) >= 0) badges += ' <span class="badge badge-mod">MOD</span>';
         if(p.isGuest) badges += ' <span class="badge badge-invitado">INVITADO</span>';
-        html += '<button class="person" type="button" data-person="' + esc(p.uid) + '" data-pname="' + esc(p.name||"") + '">' + avatarSpan(p.name,p.uid,p.photo) + '<span class="who"><span class="pn">' + esc(p.name) + badges + '</span><br/><span class="ps">#' + esc(p.num) + ' · En línea</span></span><span class="dot"></span></button>';
+        html += '<button class="person" type="button" data-person="' + esc(p.uid) + '" data-pname="' + esc(p.name||"") + '">' + avatarSpan(p.name,p.uid,p.photo) + '<span class="who"><span class="pn" style="color:' + colorFromUid(p.uid) + '">' + esc(p.name) + badges + '</span><br/><span class="ps">#' + esc(p.num) + ' · En línea</span></span><span class="dot"></span></button>';
       });
       html += '</div>';
       if(iMod){
@@ -2629,7 +2706,7 @@
       S.currentDmId = id;
       addTab("dm", id, otherName);
       setActiveTab("dm:" + id);
-      $("dm-title").textContent = "💬 " + otherName;
+      $("dm-title").textContent = otherName;
       $("dm-msgs").innerHTML = '<div class="msg system">Chat con ' + esc(otherName) + ' · se borra en 48 h</div>';
       if(S.dmMsgUnsub) S.dmMsgUnsub();
       S.dmMsgUnsub = db.collection("chats").doc(id).collection("messages")
@@ -2653,11 +2730,11 @@
       S.dmMsgs.forEach(function(m){
         var col = colorFromUid(m.uid); var av = msgAvatar(m.name,m.uid,photoForUid(m.uid));
         if(m.type === "image" && isValidImg(m.img)){
-          html += '<div class="msg" data-dm-msg="'+esc(m.id)+'">'+av+'<span class="time">' + esc(fmtTime(m.createdAt)) + '</span><span class="nick" style="color:' + col + '">' + esc(m.name) + ' <span class="num">#' + esc(m.num) + '</span></span><br/><span class="msg-thumb" data-view-dm-img="'+esc(m.id)+'" role="button" tabindex="0" aria-label="Ampliar foto de '+esc(m.name)+'"><img class="msg-img" src="'+esc(m.img)+'" alt="Foto compartida por '+esc(m.name)+'" loading="lazy" /><span class="msg-thumb-hint">⤢ Ampliar</span></span></div>';
+          html += '<div class="msg" data-dm-msg="'+esc(m.id)+'">'+av+'<span class="time">[' + esc(fmtTime(m.createdAt)) + ']</span><span class="nick" style="color:' + col + '">' + esc(m.name) + ' <span class="num">#' + esc(m.num) + '</span></span><br/><span class="msg-thumb" data-view-dm-img="'+esc(m.id)+'" role="button" tabindex="0" aria-label="Ampliar foto de '+esc(m.name)+'"><img class="msg-img" src="'+esc(m.img)+'" alt="Foto compartida por '+esc(m.name)+'" loading="lazy" /><span class="msg-thumb-hint">⤢ Ampliar</span></span></div>';
         } else if(m.type === "sticker"){
-          html += '<div class="msg" data-dm-msg="'+esc(m.id)+'">'+av+'<span class="time">' + esc(fmtTime(m.createdAt)) + '</span><span class="nick" style="color:' + col + '">' + esc(m.name) + ' <span class="num">#' + esc(m.num) + '</span></span><br/><span class="sticker">' + esc(m.text) + '</span></div>';
+          html += '<div class="msg" data-dm-msg="'+esc(m.id)+'">'+av+'<span class="time">[' + esc(fmtTime(m.createdAt)) + ']</span><span class="nick" style="color:' + col + '">' + esc(m.name) + ' <span class="num">#' + esc(m.num) + '</span></span><br/><span class="sticker">' + esc(m.text) + '</span></div>';
         } else {
-          html += '<div class="msg" data-dm-msg="'+esc(m.id)+'">'+av+'<span class="time">' + esc(fmtTime(m.createdAt)) + '</span><span class="nick" style="color:' + col + '">' + esc(m.name) + ' <span class="num">#' + esc(m.num) + '</span></span>: ' + esc(m.text) + '</div>';
+          html += '<div class="msg" data-dm-msg="'+esc(m.id)+'">'+av+'<span class="time">[' + esc(fmtTime(m.createdAt)) + ']</span><span class="nick" style="color:' + col + '">' + esc(m.name) + ' <span class="num">#' + esc(m.num) + '</span></span>: ' + esc(m.text) + '</div>';
         }
       });
       box.innerHTML = html || '<div class="msg system">Sin mensajes todavía.</div>';
@@ -2850,10 +2927,11 @@
       }catch(e){}
     }
     function updateNotifBadge(){
-      var b = $("notif-badge"); if(!b) return;
       var n = NOTIFS.items.filter(function(x){ return !x.read; }).length;
-      b.textContent = n > 99 ? "99+" : String(n);
-      b.classList.toggle("hidden", n === 0);
+      var b = $("notif-badge");
+      if(b){ b.textContent = n > 99 ? "99+" : String(n); b.classList.toggle("hidden", n === 0); }
+      if(typeof updateMainNavBadge==="function") updateMainNavBadge();
+      if(typeof renderActivity==="function") renderActivity();
     }
     function notifIcon(t){ return t === "like" ? "❤️" : t === "comment" ? "💬" : t === "friend" ? "👥" : t === "follow" ? "⭐" : t === "dm" ? "✉️" : "🔔"; }
     function notifText(n){
@@ -2890,6 +2968,38 @@
         });
       });
     }
+    /* ---------- Bandeja Amigos: seccion Actividad ---------- */
+    function renderActivity(){
+      var box = $("inbox-activity"); if(!box || !S.profile) return;
+      var items = (typeof NOTIFS!=="undefined" && NOTIFS && NOTIFS.items) ? NOTIFS.items : [];
+      var start = new Date(); start.setHours(0,0,0,0);
+      var today = items.filter(function(n){
+        var t = n.createdAt && n.createdAt.toDate ? n.createdAt.toDate().getTime() : 0;
+        return t >= start.getTime();
+      });
+      if(!today.length){ box.innerHTML = '<div class="empty-note">Sin actividad hoy.</div>'; return; }
+      box.innerHTML = today.map(function(n){
+        var idx = items.indexOf(n);
+        return '<button class="act-row" type="button" data-act="' + idx + '">' + avatarSpan(n.fromName || "Alguien", n.fromUid || "", photoForUid(n.fromUid)) + '<span class="at"><b>' + esc(n.fromName || "Alguien") + '</b> ' + esc(notifText(n)) + '</span><span class="atime">' + esc(timeAgoTs(n.createdAt)) + '</span>' + (n.read ? "" : '<span class="act-dot"></span>') + '</button>';
+      }).join("");
+    }
+    function markInboxRead(){
+      if(!S.profile || typeof NOTIFS==="undefined" || !NOTIFS || !NOTIFS.items) return;
+      var had = false;
+      try{
+        NOTIFS.items.forEach(function(n){
+          if(!n.read){ had = true; n.read = true; db.collection("notifications").doc(S.profile.uid).collection("items").doc(n.id).update({read:true}).catch(function(){}); }
+        });
+      }catch(e){}
+      if(had && typeof updateMainNavBadge==="function") updateMainNavBadge();
+    }
+    document.addEventListener("click", function(e){
+      var b = e.target.closest("[data-act]"); if(!b) return;
+      var n = NOTIFS.items[parseInt(b.getAttribute("data-act"), 10)]; if(!n) return;
+      if((n.type === "like" || n.type === "comment") && n.refId) openPostById(n.refId);
+      else if(n.type === "dm"){ var cl = $("chats-list"); if(cl) cl.scrollIntoView({behavior:"smooth", block:"start"}); }
+      else if(n.fromUid) openUserProfile(n.fromUid, n.fromName, n.fromNum, null);
+    });
     function openPostById(postId){
       if(feedPostById(postId)){ openPostViewer(postId); return; }
       db.collection("posts").doc(postId).get().then(function(s){
