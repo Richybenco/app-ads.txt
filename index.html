@@ -207,6 +207,10 @@
         width:100%; max-width:560px; max-height:88dvh; overflow-y:auto; padding:20px 18px calc(20px + var(--bottom-pad));
       }
       @media(min-width:640px){ .overlay{align-items:center} .sheet{border-radius:18px; border-bottom:1px solid var(--line2)} }
+      /* Modal que convive con el menú inferior (Crear sala): la hoja termina
+         arriba del nav de 5 pestañas, que queda visible y tocable. */
+      .overlay-nav{bottom:calc(76px + var(--bottom-pad))}
+      .overlay-nav .sheet{max-height:calc(100dvh - 92px - var(--bottom-pad))}
       .sheet h2{margin:0 0 6px; font-size:1.25rem}
       .sheet .sub{color:var(--muted); font-size:.92rem; line-height:1.55; margin:0 0 16px}
       .sheet .actions{display:flex; flex-direction:column; gap:9px; margin-top:14px}
@@ -772,16 +776,16 @@
     }
 
     var OFFICIAL_ROOMS = [
-      { id:"amistad",     name:"Amistad",      topic:"Amistad",      glyph:"A", color:"#a3e635" },
-      { id:"deportes",    name:"Deportes",     topic:"Deportes",     glyph:"D", color:"#38bdf8" },
-      { id:"gaming",      name:"Gaming",       topic:"Gaming",       glyph:"G", color:"#a78bfa" },
-      { id:"musica",      name:"Música",       topic:"Música",       glyph:"M", color:"#f472b6" },
-      { id:"cine-series", name:"Cine y series",topic:"Cine y series",glyph:"C", color:"#fbbf24" },
-      { id:"tecnologia",  name:"Tecnología",   topic:"Tecnología",   glyph:"T", color:"#34d399" },
-      { id:"cocina",      name:"Cocina",       topic:"Cocina",       glyph:"C", color:"#fb923c" },
-      { id:"memes",       name:"Memes",        topic:"Memes",        glyph:"M", color:"#facc15" },
-      { id:"anime",       name:"Anime",        topic:"Anime",        glyph:"A", color:"#f472b6" },
-      { id:"romance",     name:"Romance 18+",  topic:"Romance",      glyph:"R", color:"#fb7185", adult:true }
+      { id:"amistad",     name:"Conocer gente",    topic:"Conocer gente", glyph:"C", color:"#a3e635" },
+      { id:"gaming",      name:"Gaming",           topic:"Gaming",        glyph:"G", color:"#a78bfa" },
+      { id:"romance",     name:"Encuentra el amor",topic:"Romance",       glyph:"♥", color:"#fb7185", adult:true },
+      { id:"deportes",    name:"Deportes",         topic:"Deportes",      glyph:"D", color:"#38bdf8" },
+      { id:"musica",      name:"Música",           topic:"Música",        glyph:"M", color:"#f472b6" },
+      { id:"cine-series", name:"Cine y series",    topic:"Cine y series", glyph:"C", color:"#fbbf24" },
+      { id:"tecnologia",  name:"Tecnología",       topic:"Tecnología",    glyph:"T", color:"#34d399" },
+      { id:"cocina",      name:"Cocina",           topic:"Cocina",        glyph:"C", color:"#fb923c" },
+      { id:"memes",       name:"Memes",            topic:"Memes",         glyph:"M", color:"#facc15" },
+      { id:"anime",       name:"Anime",            topic:"Anime",         glyph:"A", color:"#f472b6" }
     ];
     var TOPICS = ["Amistad","Deportes","Gaming","Música","Cine y series","Tecnología","Cocina","Memes","Anime","Romance","Negocios y dinero","Autos y motos","Fiesta","Otro"];
     var RULES_TEMPLATE = "1. Respeto ante todo: nada de insultos ni acoso.\n2. Nada de spam, estafas ni links de descargas.\n3. Solo mayores de 18 años.\n4. Lo que no cumpla las reglas se reporta y se expulsa.\n5. Los mensajes se borran solos a los 40 minutos.";
@@ -828,8 +832,9 @@
         showConnNote("Sin conexión con el servidor de chat por ahora. Revisa tu internet y recarga la página.");
       }
     }
-    function openModal(html){
-      $("modal-root").innerHTML = '<div class="overlay" id="ovl"><div class="sheet">'+html+'</div></div>';
+    function openModal(html, opts){
+      var extra = (opts && opts.keepNav) ? " overlay-nav" : "";
+      $("modal-root").innerHTML = '<div class="overlay'+extra+'" id="ovl"><div class="sheet">'+html+'</div></div>';
       $("ovl").addEventListener("click", function(e){ if(e.target.id==="ovl") closeModal(); });
     }
     function closeModal(){ $("modal-root").innerHTML=""; }
@@ -1262,7 +1267,15 @@
       db.collection("rooms").onSnapshot(function(q){
         hideConnNote();
         S.rooms.clear();
-        q.forEach(function(d){ S.rooms.set(d.id, Object.assign({id:d.id}, d.data())); });
+        q.forEach(function(d){
+          var rd = Object.assign({id:d.id}, d.data());
+          /* Las salas oficiales toman nombre/tema de la definición local:
+             así un renombre (Conocer gente, Encuentra el amor) se ve al
+             instante sin reescribir los documentos ya creados. */
+          var off = OFFICIAL_ROOMS.filter(function(o){ return o.id===rd.id; })[0];
+          if(rd.official && off){ rd.name = off.name; rd.topic = off.topic; rd.adult = !!off.adult; }
+          S.rooms.set(d.id, rd);
+        });
         S.roomsLoaded = true;
         if(!hasOfficial() && !S.seedTried){ S.seedTried = true; seedOfficialRooms(); }
         syncPresenceWatchers();
@@ -1400,6 +1413,12 @@
       }
       var all = Array.from(S.rooms.values()).filter(match);
       var officials = all.filter(function(r){ return r.official; });
+      /* Orden de vitrina: primero Conocer gente, Gaming, Encuentra el amor, Deportes… */
+      officials.sort(function(a,b){
+        var ia = OFFICIAL_ROOMS.findIndex(function(o){ return o.id===a.id; });
+        var ib = OFFICIAL_ROOMS.findIndex(function(o){ return o.id===b.id; });
+        return (ia<0?99:ia) - (ib<0?99:ib);
+      });
       var community = all.filter(function(r){ return !r.official; });
       var searching = qn.length > 0;
       var clearBtn = $("q-clear");
@@ -1686,6 +1705,7 @@
         html+='<div class="ig-name">'+esc(name)+' <span class="mono" style="color:var(--muted);font-size:.85rem">#'+esc(num)+'</span>'+(prof&&prof.isGuest?' <span class="badge badge-invitado">INVITADO</span>':"")+'</div>';
         html+='<div class="ig-meta" style="display:flex;align-items:center;gap:6px"><span class="online-dot'+(online?"":" off")+'"></span><span class="online-txt'+(online?" on":"")+'">'+(online?"En línea":("Últ. vez "+(last||"hace rato")))+'</span>'+(loc?' · '+esc(loc):"")+'</div>';
         html+='<div class="ig-bio">'+(bio?esc(bio):(isOwn?'<span style="color:var(--muted)">Sin frase todavía.</span>':'<span style="color:var(--muted)">Sin frase en su perfil.</span>'))+'</div>';
+        html+='<div id="prof-raised" style="margin-top:8px"><div class="earn-row"><b>💝 Recaudado</b><span>…</span></div></div>';
         if(isOwn){
           html+='<div class="ig-actions"><button class="btn btn-green" id="prof-publish-btn" type="button">＋ Publicar</button><button class="btn" id="prof-edit-btn" type="button">Editar perfil</button><button class="btn" id="prof-account-btn" type="button">Mi cuenta</button></div><div id="prof-edit-box"></div>';
         }else{
@@ -1712,6 +1732,7 @@
         box.innerHTML=html;
         if(typeof loadProfileGrid==="function") loadProfileGrid(uid);
         if(typeof loadFollowCounts==="function") loadFollowCounts(uid);
+        if(typeof loadRaisedInto==="function") loadRaisedInto(uid, "prof-raised");
         if(isOwn && typeof loadEarningsPanel==="function") loadEarningsPanel();
         if(typeof loadMonetPanel==="function") loadMonetPanel(uid, isOwn);
         var flb=$("ig-followers-btn"); if(flb) flb.addEventListener("click", function(){ if(typeof openFollowList==="function") openFollowList(uid, "followers"); });
@@ -1944,6 +1965,7 @@
         '<button class="like-btn" type="button" data-comments-toggle="'+esc(p.id)+'">💬 <span>'+(p.commentCount||0)+' comentarios</span></button>' +
         '<button class="like-btn'+(isSaved?" saved":"")+'" type="button" data-save="'+esc(p.id)+'">🔖 <span>'+(isSaved?"Guardado":"Guardar")+'</span></button>' +
         (!mine && !origGone ? '<button class="like-btn" type="button" data-repost="'+esc(p.id)+'">🔁 <span>Reenviar</span></button>' : "") +
+        (!mine && !origGone ? '<button class="like-btn" type="button" data-donate-post="'+esc(p.id)+'">💝 <span>Donar</span></button>' : "") +
         (mine ? '<span class="badge badge-oficial">TUYA</span>' : "") + '</div>';
       html += '<div class="post-time">'+esc(postTimeLabel(p))+' · 👁 '+((p.views||0))+' vistas · Publicación guardada, no se borra</div>';
       html += '<div class="post-comments hidden" data-comments-box="'+esc(p.id)+'"></div>';
@@ -2238,6 +2260,7 @@
       var cf = t.closest("[data-clear-tag]"); if(cf){ FEED.tagFilter = null; renderFeed(); return; }
       var svd = t.closest("[data-save]"); if(svd){ if(typeof toggleSave==="function") toggleSave(svd.getAttribute("data-save")); return; }
       var rpb = t.closest("[data-repost]"); if(rpb){ if(typeof repostPost==="function") repostPost(rpb.getAttribute("data-repost")); return; }
+      var dnb = t.closest("[data-donate-post]"); if(dnb){ var dp = feedPostById(dnb.getAttribute("data-donate-post")); if(dp && typeof openDonate==="function") openDonate(dp.name, dp.uid); return; }
       var pub = t.closest("[data-publish-open]"); if(pub){ if(typeof openPublishComposer==="function") openPublishComposer(); return; }
       var snd = t.closest("[data-vid-sound]"); if(snd){
         var wrap = snd.closest(".post-video-wrap"); var vv = wrap ? wrap.querySelector("video") : null;
@@ -2292,6 +2315,7 @@
         var b=e.target.closest("[data-nav]"); if(!b) return;
         var k=b.getAttribute("data-nav");
         if(k==="crear"){ openCreateRoom(); return; }
+        closeModal();
         if(k==="salas"){ S.viewingProfileUid=null; showLobby(); return; }
         if(k==="feed"){ S.viewingProfileUid=null; showFeedView(); return; }
         if(k==="amigos"){ S.viewingProfileUid=null; if(S.currentDmId){ setActiveTab("dm:"+S.currentDmId); } else showFriendsView(); return; }
@@ -2813,7 +2837,7 @@
 
     /* ================= CREAR SALA (solo desde el botón central ＋ del menú principal) ================= */
     function openCreateRoom(){
-      if(isGuestUser()){ requireAccount("crear salas"); return; }
+      if(isGuestUser()){ requireAccount("crear salas"); var ov0=$("ovl"); if(ov0) ov0.classList.add("overlay-nav"); return; }
       var topicOpts = TOPICS.map(function(t){ return '<option>' + esc(t) + '</option>'; }).join("");
       openModal(
         '<h2>Crear sala</h2>' +
@@ -2824,7 +2848,8 @@
         '<div class="field"><label for="c-city">Ciudad (etiqueta)</label><input id="c-city" type="text" maxlength="30" placeholder="Guadalajara" /></div></div>' +
         '<div class="field"><label for="c-rules">Reglas de tu sala</label><textarea id="c-rules" rows="6">' + esc(RULES_TEMPLATE) + '</textarea></div>' +
         '<label class="check"><input id="c-accept" type="checkbox" /><span>Acepto moderar mi sala.</span></label>' +
-        '<div class="actions"><button class="btn btn-green" id="c-create" type="button">Crear mi sala pública</button><button class="btn" onclick="closeModal()" type="button">Cancelar</button></div>'
+        '<div class="actions"><button class="btn btn-green" id="c-create" type="button">Crear mi sala pública</button><button class="btn" onclick="closeModal()" type="button">Cancelar</button></div>',
+        {keepNav:true}
       );
       $("c-create").addEventListener("click", function(){
         var name = $("c-name").value.trim();
@@ -2843,7 +2868,7 @@
           closeModal();
           openModal('<h2>¡Tu sala ya existe! 🎉</h2><p class="sub">#'+esc(name)+' </p>' +
             '<div class="rules-box mono" style="font-size:.82rem">' + esc(shareLink(id)) + '</div>' +
-            '<div class="actions"><button class="btn btn-green" id="c-share" type="button">Copiar link de mi sala</button><button class="btn" id="c-go" type="button">Entrar a mi sala</button></div>');
+            '<div class="actions"><button class="btn btn-green" id="c-share" type="button">Copiar link de mi sala</button><button class="btn" id="c-go" type="button">Entrar a mi sala</button></div>', {keepNav:true});
           $("c-share").addEventListener("click", function(){ copyText(shareLink(id), "Link de tu sala copiado."); });
           $("c-go").addEventListener("click", function(){ closeModal(); openRoom(id); });
           renderLobby();
@@ -3447,6 +3472,10 @@
           }
           var url = base + (base.indexOf("?") >= 0 ? "&" : "?") + "creator=" + encodeURIComponent(uid) + "&amount=" + encodeURIComponent(amount) + "&from=" + encodeURIComponent(S.profile.uid);
           try{ db.collection("donations").add({fromUid:S.profile.uid, fromName:S.profile.name, toUid:uid, toName:name || "", amount:amount, currency:"MXN", status:"iniciado", at:TS()}).catch(function(){}); }catch(e){}
+          /* Recaudado público del creador: solo con la donación ya iniciada
+             (cobros activos + enlace). Incremento atómico, falla suave:
+             si las reglas de raised/ aún no están, la donación sigue. */
+          try{ db.collection("raised").doc(uid).set({total:INC(amount), count:INC(1), updatedAt:TS()}, {merge:true}).catch(function(){}); }catch(e){}
           closeModal();
           window.open(url, "_blank");
           toast("Te abrimos el pago seguro de Stripe 💝", "ok");
@@ -3456,6 +3485,27 @@
       });
     }
     window.openDonate = openDonate;
+
+    /* ---------- Monto recaudado público (raised/{uid}: total y count) ----------
+       Lo incrementa el cliente del donante SOLO cuando la donación quedó
+       registrada con status "iniciado" (creador con cobros activos y enlace
+       de pago). Si el documento no existe, el perfil muestra $0. */
+    function raisedHtml(d){
+      var total = d ? (Number(d.total) || 0) : 0;
+      var count = d ? (Number(d.count) || 0) : 0;
+      return '<div class="earn-row"><b>💝 Recaudado</b><span>' + money(total) + ' MXN' + (count ? ' · ' + count + (count === 1 ? ' donación' : ' donaciones') : '') + '</span></div>';
+    }
+    function loadRaisedInto(uid, elId){
+      var el = $(elId); if(!el || !uid) return;
+      el.innerHTML = raisedHtml(null);
+      try{
+        db.collection("raised").doc(uid).get().then(function(s){
+          var b = $(elId); if(!b || S.viewingProfileUid !== uid) return;
+          b.innerHTML = raisedHtml(s.exists ? s.data() : null);
+        }).catch(function(){});
+      }catch(e){}
+    }
+    window.loadRaisedInto = loadRaisedInto;
 
     /* ---------- Ingresos y monetización del perfil propio ---------- */
     function money(n){ return "$" + (Math.round((Number(n) || 0) * 100) / 100).toFixed(2); }
@@ -3468,6 +3518,7 @@
         if(S.viewingProfileUid !== uid) return;
         var b = $("prof-earnings"); if(!b) return;
         var h = '<div class="earn-row"><b>Saldo</b><span>' + money(total) + ' MXN</span></div>';
+        h += '<div id="earn-raised">' + raisedHtml(null) + '</div>';
         h += '<div class="earn-row"><b>Cobros</b><span>' + (payoutsOn ? "En preparación (Stripe)" : "Sin activar") + '</span></div>';
         if(entries && entries.length){
           entries.slice(0, 10).forEach(function(e){
@@ -3479,6 +3530,7 @@
         if(!payoutsOn) h += '<button class="btn btn-green" id="earn-activate" type="button" style="width:100%;margin-top:12px">Activar cobros</button><p style="color:var(--muted2);font-size:.8rem;margin:8px 0 0">Sin mínimo de seguidores. El alta en Stripe Connect se completa fuera de la app.</p>';
         h += '<button class="btn" type="button" disabled style="width:100%;margin-top:10px;opacity:.55">Retirar</button><p style="color:var(--muted2);font-size:.8rem;margin:6px 0 0">Retiros al activar Stripe.</p>';
         b.innerHTML = h;
+        if(typeof loadRaisedInto==="function") loadRaisedInto(uid, "earn-raised");
         var ab = $("earn-activate");
         if(ab) ab.addEventListener("click", function(){
           ab.disabled = true; ab.textContent = "Activando…";
