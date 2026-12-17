@@ -3493,7 +3493,7 @@
     function raisedHtml(d){
       var total = d ? (Number(d.total) || 0) : 0;
       var count = d ? (Number(d.count) || 0) : 0;
-      return '<div class="earn-row"><b>💝 Recaudado</b><span>' + money(total) + ' MXN' + (count ? ' · ' + count + (count === 1 ? ' donación' : ' donaciones') : '') + '</span></div>';
+      return '<div class="earn-row"><b>💝 Recaudado</b><span>' + money(total) + ' MXN · ' + count + (count === 1 ? ' donación' : ' donaciones') + '</span></div>';
     }
     function loadRaisedInto(uid, elId){
       var el = $(elId); if(!el || !uid) return;
