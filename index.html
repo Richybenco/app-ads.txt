@@ -138,9 +138,6 @@
       .conn-note{background:rgba(251,191,36,.1); border:1px solid rgba(251,191,36,.4); color:#fde68a; border-radius:12px; padding:12px 14px; font-size:.9rem; line-height:1.5; margin-bottom:14px}
       .req-card{display:flex; align-items:center; gap:10px; background:var(--panel); border:1px solid rgba(244,114,182,.4); border-radius:14px; padding:12px 14px; margin-bottom:10px}
       .req-card .who{flex:1; min-width:0}
-      .plans-teaser{background:var(--panel); border:1px solid var(--line); border-radius:14px; padding:16px; line-height:1.6; color:var(--muted); font-size:.93rem}
-      .plans-teaser strong{color:var(--text)}
-      .plans-teaser .price{color:var(--green); font-weight:800}
 
       /* ---------- Sala / chat ---------- */
       .room-head{flex:none; background:var(--bg2); border-bottom:1px solid var(--line); padding:10px 14px; display:flex; align-items:center; gap:10px}
@@ -158,8 +155,8 @@
       .msg.system{color:var(--muted); font-style:italic; cursor:default; font-size:.9rem}
       .msg.sticker-msg{background:transparent; cursor:pointer}
       .msg .sticker{font-size:2.6rem; line-height:1.2; display:inline-block}
-      .msg-img{display:block; width:132px; height:132px; max-width:42vw; aspect-ratio:1/1; border-radius:12px; margin-top:0; border:none; object-fit:cover; background:var(--panel2)}
-      .msg-thumb{position:relative; display:inline-block; width:132px; height:132px; max-width:42vw; aspect-ratio:1/1; margin-top:6px; border-radius:12px; overflow:hidden; border:1px solid var(--line2); background:var(--panel2); cursor:pointer; vertical-align:top; flex:none}
+      .msg-img{display:block; width:100px; height:100px; max-width:32vw; aspect-ratio:1/1; border-radius:12px; margin-top:0; border:none; object-fit:cover; background:var(--panel2)}
+      .msg-thumb{position:relative; display:inline-block; width:100px; height:100px; max-width:32vw; aspect-ratio:1/1; margin-top:6px; border-radius:12px; overflow:hidden; border:1px solid var(--line2); background:var(--panel2); cursor:pointer; vertical-align:top; flex:none}
       .msg-thumb:active{opacity:.92}
       .msg-thumb .msg-img{width:100%; height:100%}
       .msg-thumb-hint{position:absolute; right:6px; bottom:6px; background:rgba(3,6,12,.74); color:#fff; font-size:.68rem; line-height:1; padding:5px 7px; border-radius:999px; display:inline-flex; align-items:center; gap:4px; pointer-events:none; border:1px solid rgba(255,255,255,.18); font-weight:600; letter-spacing:.01em; white-space:nowrap}
@@ -366,7 +363,6 @@
       .room-tile{border-radius:50%;background:#161616 !important}
       .empty-note{background:transparent;border:none;border-bottom:1px solid var(--line);border-radius:0;padding:16px 2px;color:var(--muted)}
       .conn-note{background:transparent;border:1px solid rgba(255,233,61,.45);color:var(--amber)}
-      .plans-teaser{background:transparent;border:none;border-bottom:1px solid var(--line);border-radius:0;padding:16px 2px}
       .post-card{background:transparent;border:none;border-bottom:1px solid var(--line);border-radius:0;margin-bottom:6px}
       .ad-card{background:transparent;border:1px dashed rgba(255,255,255,.22);border-radius:14px}
       .plan-card{background:transparent;border:none;border-bottom:1px solid var(--line);border-radius:0;padding:16px 2px}
@@ -438,9 +434,28 @@
       .ticker-dots{display:flex;gap:4px;flex:none}
       .ticker-dots span{width:5px;height:5px;border-radius:50%;background:#2b2b2b}
       .ticker-dots span.on{background:var(--cyan)}
-      /* Franja de abiertos: fija justo encima del menú inferior */
-      .open-tabs{display:flex;gap:8px;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;background:#000;border-top:1px solid var(--line);padding:8px 10px;flex:none}
-      .open-tabs::-webkit-scrollbar{display:none}
+      /* Franja de abiertos en DOS filas: arriba salas, abajo chats 1 a 1 */
+      .open-tabs{display:flex;flex-direction:column;gap:6px;background:#000;border-top:1px solid var(--line);padding:8px 10px;flex:none}
+      .open-row{display:flex;gap:8px;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;align-items:center}
+      .open-row::-webkit-scrollbar{display:none}
+      .open-row-label{flex:none;font-family:"IBM Plex Mono",monospace;font-size:.62rem;letter-spacing:.1em;color:var(--muted2);text-transform:uppercase;min-width:44px}
+      /* Anuncio fino en salas y chats 1 a 1 */
+      .chat-ad-strip{flex:none;background:#0a0a0a;border-bottom:1px solid var(--line);padding:6px 12px;display:flex;align-items:center;gap:10px;min-height:38px}
+      .chat-ad-strip .ad-tag{margin:0;flex:none}
+      .chat-ad-strip .chat-ad-body{flex:1;min-width:0;font-size:.82rem;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+      .chat-ad-strip .chat-ad-body strong{color:var(--text)}
+      .chat-ad-strip ins.adsbygoogle{min-height:28px;flex:1}
+      /* Video-anuncio del feed */
+      .ad-video-thumb{position:relative;width:100%;aspect-ratio:16/9;background:linear-gradient(135deg,#0d1b22,#1a0d1e);border-radius:12px;display:flex;align-items:center;justify-content:center;margin-bottom:10px;overflow:hidden}
+      .ad-video-thumb .play{width:58px;height:58px;border-radius:50%;background:var(--cyan);color:#00222a;display:flex;align-items:center;justify-content:center;font-size:1.5rem;border:none}
+      .ad-video-thumb .dur{position:absolute;right:8px;bottom:8px;background:rgba(0,0,0,.75);color:#fff;font-size:.7rem;border-radius:6px;padding:2px 7px}
+      .ad-count{font-family:"IBM Plex Mono",monospace;font-size:1.6rem;color:var(--cyan);text-align:center;padding:10px 0}
+      .donate-amounts{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:12px 0}
+      .donate-amounts button{background:#111;border:1px solid var(--line2);color:var(--text);border-radius:12px;padding:12px 4px;font-weight:800;font-size:1rem;min-height:48px}
+      .donate-amounts button.sel{border-color:var(--cyan);color:var(--cyan);background:rgba(0,229,255,.08)}
+      .earn-row{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-bottom:1px solid var(--line);font-size:.93rem}
+      .earn-row b{font-weight:700}
+      .earn-row span{color:var(--muted);text-align:right}
       .open-chip{display:inline-flex;align-items:center;gap:7px;flex:none;background:#111;border:1px solid var(--line2);border-radius:999px;padding:4px 5px 4px 11px;color:var(--text);font-size:.85rem;font-weight:600;max-width:210px;min-height:34px;cursor:pointer}
       .open-chip.active{border-color:var(--cyan)}
       .open-chip .lbl{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -590,19 +605,6 @@
             <div id="community-rooms" class="room-list"></div>
           </div>
 
-          <div class="sec-title">Amigos</div>
-          <div id="friends-box"><div class="empty-note">Sin amigos todavía.</div></div>
-
-          
-
-          <div class="sec-title">Planes</div>
-          <div class="plans-teaser">
-            <strong>Premium — <span class="price">MXN 59/mes</span></strong><br/>
-            <strong>Comunidad destacada — <span class="price">MXN 299–999/mes</span></strong><br/>
-            <strong>Packs de stickers</strong> · pago único
-            <div style="margin-top:12px"><button class="btn btn-small" id="btn-plans" type="button">Ver planes</button></div>
-          </div>
-
           
           <button class="btn btn-ghost btn-small" id="btn-share-app" type="button">Compartir PlazaChat</button>
         </div>
@@ -620,6 +622,7 @@
               <button class="icon-btn" id="btn-room-share" type="button" title="Compartir esta sala" aria-label="Compartir esta sala">↗</button>
             </div>
             <div class="ticker" id="room-ticker"><span class="ticker-txt" id="ticker-txt">⏱️ Los mensajes se borran en 40 minutos</span><span class="ticker-dots" id="ticker-dots"></span></div>
+            <div class="chat-ad-strip" id="room-ad-strip"></div>
             <div class="msgs" id="room-msgs"></div>
             <div id="room-muted" class="muted-note hidden"></div>
             <div class="emoji-panel hidden" id="emoji-panel">
@@ -687,6 +690,7 @@
               </div>
               <span class="ttl-chip">se borra en 48 h</span>
             </div>
+            <div class="chat-ad-strip" id="dm-ad-strip"></div>
             <div class="msgs" id="dm-msgs"></div>
             <div class="composer">
               <div class="composer-row">
@@ -723,6 +727,12 @@
     /* ============ Configuración de anuncios (AdSense) ============ */
     window.PLZ_ADSENSE_CLIENT = "ca-pub-8887980314186674";
     window.PLZ_AD_SLOT = "";
+    /* Donaciones con Stripe: URL base del enlace de pago (vacía = aún sin enlace).
+       Cuando exista, se abre como STRIPE_DONATE_BASE + ?creator=<uid>&amount=<mxn> */
+    window.STRIPE_DONATE_BASE = "";
+    /* Fondo de Creadores: total mensual en MXN (50% de ingresos por anuncios).
+       Hoy $0: se actualiza cuando AdSense pague; nunca se inventan cifras. */
+    window.CREATOR_POOL_MXN = 0;
     /* ============ PlazaChat — cliente real con Firebase ============ */
     var firebaseConfig = {
       apiKey: "AIzaSyD85AsZAsoWfQTIlABJuhQ4jZRoKQMBYHY",
@@ -1445,25 +1455,14 @@
     }
     $("btn-share-app").addEventListener("click", function(){ copyText(shareLink(null), "Link de PlazaChat copiado. Compártelo para invitar a tu grupo."); });
     // La creación de salas vive SOLO en el botón central ＋ del menú principal (ver wiring en el segundo script).
-    $("btn-plans").addEventListener("click", openPlans);
-    function openPlans(){
-      openModal(
-        '<h2>Planes</h2><p class="sub">Sin cobros todavía.</p>' +
-        '<div class="plan-card"><h3>Premium</h3><div class="p">MXN 59 / mes</div><p>• Insignia Premium<br/>• Perfil destacado<br/>• Más salas<br/>• Más stickers</p><button class="btn btn-small" data-interest="Premium MXN 59/mes" type="button">Me interesa</button></div>' +
-        '<div class="plan-card"><h3>Comunidad destacada</h3><div class="p">MXN 299–999 / mes</div><p>• Sala arriba en su tema<br/>• Insignia de creador<br/>• Moderación extra</p><button class="btn btn-small" data-interest="Comunidad destacada" type="button">Me interesa</button></div>' +
-        '<div class="plan-card"><h3>Packs de stickers</h3><div class="p">Pago único</div><p>Packs temáticos para salas y chats.</p><button class="btn btn-small" data-interest="Packs de stickers" type="button">Me interesa</button></div>' +
-        '<div class="plan-card"><h3>LIVE · Próximamente</h3></div>' +
-        '<div class="actions"><button class="btn" onclick="closeModal()" type="button">Cerrar</button></div>'
-      );
+    /* Sin planes: la monetización es anuncios + donaciones + Fondo de Creadores. */
+    function openCreatorFund(){
+      openModal('<h2>📈 Fondo de Creadores</h2><p class="sub">Sin planes ni suscripciones. Ganas por lo que la gente ve.</p>' +
+        '<div class="rules-box">El fondo mensual es el 50% de los ingresos por anuncios.\n\nTus puntos:\n• 1 vista = 1 punto\n• 1 like = 5 puntos\n• 1 comentario recibido = 10 puntos\n• 1 seguidor nuevo = 20 puntos\n\nTu parte = tus puntos ÷ puntos de toda la red × fondo.\nSin mínimo de seguidores.</div>' +
+        '<div class="actions"><button class="btn btn-green" id="cf-goprofile" type="button">Ver mi monetización</button><button class="btn" onclick="closeModal()" type="button">Cerrar</button></div>');
+      var g=$("cf-goprofile"); if(g) g.addEventListener("click", function(){ closeModal(); openMyProfile(); });
     }
-    document.addEventListener("click", function(e){
-      var b = e.target.closest("[data-interest]");
-      if(!b) return;
-      var plan = b.getAttribute("data-interest");
-      db.collection("planInterests").add({plan:plan, uid:S.profile.uid, name:S.profile.name, num:S.profile.num, at:TS()})
-        .then(function(){ toast("¡Anotado! Te avisaremos cuando «" + plan + "» esté disponible.", "ok"); closeModal(); })
-        .catch(function(){ toast("Anotado en este teléfono. Gracias por el interés.", "ok"); closeModal(); });
-    });
+    window.openCreatorFund = openCreatorFund;
     </script>
     <script>
     /* ================= REGISTRO INTERNO DE ABIERTOS / NO LEÍDOS ================= */
@@ -1514,20 +1513,26 @@
     }
     function renderOpenStrip(){
       var strip = $("open-tabs"); if(!strip) return;
-      var html = "";
+      /* DOS FILAS: arriba salas abiertas, abajo chats 1 a 1 abiertos.
+         Cada fila se oculta si no tiene elementos. */
+      var roomsHtml = "";
       S.tabs.filter(function(t){ return t.type === "room"; }).forEach(function(t){
         var r = S.rooms.get(t.id);
         if(r && r.closed) return;
         var active = S.activeTab === tabKey(t);
-        html += '<span class="open-chip' + (active ? " active" : "") + '" data-chip="room:' + esc(t.id) + '" role="button" tabindex="0" aria-label="Ir a la sala ' + esc(r ? r.name : t.label) + '"><span style="color:var(--cyan);font-weight:800">#</span><span class="lbl">' + esc(r ? r.name : t.label) + '</span>' + (t.unread ? '<span class="udot" title="Mensajes sin leer"></span>' : "") + '<button class="x" type="button" data-chip-close="room:' + esc(t.id) + '" aria-label="Cerrar esta sala">✕</button></span>';
+        roomsHtml += '<span class="open-chip' + (active ? " active" : "") + '" data-chip="room:' + esc(t.id) + '" role="button" tabindex="0" aria-label="Ir a la sala ' + esc(r ? r.name : t.label) + '"><span style="color:var(--cyan);font-weight:800">#</span><span class="lbl">' + esc(r ? r.name : t.label) + '</span>' + (t.unread ? '<span class="udot" title="Mensajes sin leer"></span>' : "") + '<button class="x" type="button" data-chip-close="room:' + esc(t.id) + '" aria-label="Cerrar esta sala">✕</button></span>';
       });
+      var dmsHtml = "";
       S.tabs.filter(function(t){ return t.type === "dm"; }).forEach(function(t){
         var c = S.dmChats.get(t.id); if(!c) return;
         var otherUid = c.members.filter(function(u){ return u !== S.profile.uid; })[0];
         var otherName = c.from === S.profile.uid ? c.toName : c.fromName;
         var active = S.activeTab === tabKey(t);
-        html += '<span class="open-chip' + (active ? " active" : "") + '" data-chip="dm:' + esc(t.id) + '" role="button" tabindex="0" aria-label="Ir al chat con ' + esc(otherName || "") + '">' + avatarSpan(otherName || "Usuario", otherUid, photoForUid(otherUid)) + '<span class="lbl">' + esc(otherName || "Chat") + '</span>' + (t.unread ? '<span class="udot" title="Mensajes sin leer"></span>' : "") + '<button class="x" type="button" data-chip-close="dm:' + esc(t.id) + '" aria-label="Cerrar este chat">✕</button></span>';
+        dmsHtml += '<span class="open-chip' + (active ? " active" : "") + '" data-chip="dm:' + esc(t.id) + '" role="button" tabindex="0" aria-label="Ir al chat con ' + esc(otherName || "") + '">' + avatarSpan(otherName || "Usuario", otherUid, photoForUid(otherUid)) + '<span class="lbl">' + esc(otherName || "Chat") + '</span>' + (t.unread ? '<span class="udot" title="Mensajes sin leer"></span>' : "") + '<button class="x" type="button" data-chip-close="dm:' + esc(t.id) + '" aria-label="Cerrar este chat">✕</button></span>';
       });
+      var html = "";
+      if(roomsHtml) html += '<div class="open-row"><span class="open-row-label">Salas</span>' + roomsHtml + '</div>';
+      if(dmsHtml) html += '<div class="open-row"><span class="open-row-label">Chats</span>' + dmsHtml + '</div>';
       strip.innerHTML = html;
       strip.classList.toggle("hidden", !html);
     }
@@ -1680,11 +1685,13 @@
           html+='<div class="ig-actions"><button class="btn btn-green" id="prof-publish-btn" type="button">＋ Publicar</button><button class="btn" id="prof-edit-btn" type="button">Editar perfil</button><button class="btn" id="prof-account-btn" type="button">Mi cuenta</button></div><div id="prof-edit-box"></div>';
         }else{
           html+='<div class="ig-actions"><button class="btn btn-green" id="prof-dm-btn" type="button">💬 Pedir chat 1 a 1</button>'+(isFriend(uid)?'<button class="btn" id="prof-unfriend-btn" type="button">Quitar de amigos</button>':'<button class="btn" id="prof-friend-btn" type="button">＋ Agregar a amigos</button>')+'</div>' +
-          '<div class="ig-actions">'+((S.following && S.following.has(uid))?'<button class="btn" id="prof-unfollow-btn" type="button">✓ Siguiendo</button>':'<button class="btn" id="prof-follow-btn" type="button">⭐ Seguir</button>')+'<button class="btn" id="prof-donate-btn" type="button">💝 Apoyar</button></div>' +
+          '<div class="ig-actions">'+((S.following && S.following.has(uid))?'<button class="btn" id="prof-unfollow-btn" type="button">✓ Siguiendo</button>':'<button class="btn" id="prof-follow-btn" type="button">⭐ Seguir</button>')+'<button class="btn" id="prof-donate-btn" type="button">💝 Donar</button></div>' +
           '<div class="ig-actions"><button class="btn" id="prof-report-btn" type="button">Reportar</button><button class="btn" id="prof-block-btn" type="button">Bloquear</button></div>';
         }
         html+='<div class="sec-title">Publicaciones <span id="prof-posts-count" style="letter-spacing:0;text-transform:none"></span></div><div id="prof-posts-grid"><div class="empty-note">Cargando publicaciones…</div></div>';
         if(isOwn) html+='<div class="sec-title">Guardados</div><div id="prof-saved-grid"><div class="empty-note">Cargando guardados…</div></div>';
+        if(isOwn) html+='<div class="sec-title">💰 Ingresos</div><div id="prof-earnings"><div class="empty-note">Cargando ingresos…</div></div><div class="sec-title">📈 Monetización</div><div id="prof-monet"><div class="empty-note">Cargando monetización…</div></div>';
+        else html+='<div class="sec-title">📈 Monetización</div><div id="prof-monet"><div class="empty-note">Cargando…</div></div>';
         html+='<div class="sec-title">Salas que creó</div>';
         html+= myRooms.length? myRooms.map(roomCard).join("") : '<div class="empty-note">'+(isOwn?"Sin salas todavía.":"Sin salas todavía.")+'</div>';
         html+='<div class="sec-title">Amigos</div>';
@@ -1700,6 +1707,8 @@
         box.innerHTML=html;
         if(typeof loadProfileGrid==="function") loadProfileGrid(uid);
         if(typeof loadFollowCounts==="function") loadFollowCounts(uid);
+        if(isOwn && typeof loadEarningsPanel==="function") loadEarningsPanel();
+        if(typeof loadMonetPanel==="function") loadMonetPanel(uid, isOwn);
         var flb=$("ig-followers-btn"); if(flb) flb.addEventListener("click", function(){ if(typeof openFollowList==="function") openFollowList(uid, "followers"); });
         var fgb=$("ig-following-btn"); if(fgb) fgb.addEventListener("click", function(){ if(typeof openFollowList==="function") openFollowList(uid, "following"); });
         var ppb=$("prof-publish-btn"); if(ppb) ppb.addEventListener("click", function(){ if(typeof openPublishComposer==="function") openPublishComposer(); });
@@ -1842,22 +1851,51 @@
       b.classList.toggle("hidden", !FEED.hasMore);
       b.textContent = FEED.loading ? "Cargando…" : "Cargar más";
     }
-    /* Anuncios reales: AdSense in-feed (window.PLZ_ADSENSE_CLIENT).
-       Sin slot configurado, la tarjeta propia queda de respaldo visible. */
+    /* Anuncios reales: AdSense (window.PLZ_ADSENSE_CLIENT). En el feed van
+       como VIDEO-ANUNCIO; el respaldo propio promueve el Fondo de Creadores.
+       Pensado también para marcas: formato 16:9 con ▶, como en otras redes. */
+    function adsenseInsHtml(format){
+      var client = window.PLZ_ADSENSE_CLIENT || "";
+      if(!client) return "";
+      var slot = window.PLZ_AD_SLOT || "";
+      return '<ins class="adsbygoogle" style="display:block" data-ad-client="' + esc(client) + '" data-ad-format="' + esc(format || "fluid") + '"' + (slot ? ' data-ad-slot="' + esc(slot) + '"' : '') + '></ins>';
+    }
     function houseAdHtml(n){
-      if(n % 2 === 0){
-        return '<div class="ad-card"><span class="ad-tag">PUBLICIDAD</span><h3>⭐ PlazaChat Premium</h3><p>Insignia Premium, perfil destacado y más salas para ti. Muy pronto por <strong style="color:var(--text)">MXN 59/mes</strong> — sin cobros todavía.</p><button class="btn btn-small btn-green" type="button" data-ad-plans>Me interesa Premium</button></div>';
-      }
-      return '<div class="ad-card"><span class="ad-tag">PUBLICIDAD</span><h3>💎 Tu sala, hasta arriba</h3><p>Comunidad destacada · <strong style="color:var(--text)">MXN 299–999/mes</strong></p><button class="btn btn-small btn-green" type="button" data-ad-plans>Quiero destacar mi sala</button></div>';
+      return '<div class="ad-card"><span class="ad-tag">PUBLICIDAD · VIDEO</span>' +
+        '<div class="ad-video-thumb"><button class="play" type="button" data-ad-fund aria-label="Ver cómo funciona el Fondo de Creadores">▶</button><span class="dur">0:15</span></div>' +
+        '<h3>📈 Fondo de Creadores</h3><p>Tus vistas y seguidores se convierten en dinero: el 50% de los anuncios se reparte entre creadores. Sin planes, sin mínimo de seguidores.</p>' +
+        '<button class="btn btn-small btn-green" type="button" data-ad-fund>Cómo gano</button></div>';
     }
     function renderAdCard(n){
       var client = window.PLZ_ADSENSE_CLIENT || "";
       if(!client) return houseAdHtml(n);
       var slot = window.PLZ_AD_SLOT || "";
-      var ins = '<ins class="adsbygoogle" style="display:block" data-ad-client="' + esc(client) + '" data-ad-format="fluid"' + (slot ? ' data-ad-slot="' + esc(slot) + '"' : '') + '></ins>';
-      if(!slot) return '<div class="ad-card"><span class="ad-tag">PUBLICIDAD</span>' + ins + '</div>' + houseAdHtml(n);
-      return '<div class="ad-card"><span class="ad-tag">PUBLICIDAD</span>' + ins + '</div>';
+      var ins = adsenseInsHtml("fluid");
+      if(!slot) return '<div class="ad-card"><span class="ad-tag">PUBLICIDAD · VIDEO</span>' + ins + '</div>' + houseAdHtml(n);
+      return '<div class="ad-card"><span class="ad-tag">PUBLICIDAD · VIDEO</span>' + ins + '</div>';
     }
+    /* Franja fina de anuncio para salas y chats 1 a 1 (no tapa la escritura). */
+    function renderChatAdStrip(elId){
+      var el = $(elId); if(!el) return;
+      var client = window.PLZ_ADSENSE_CLIENT || "";
+      if(client && window.PLZ_AD_SLOT){
+        el.innerHTML = '<span class="ad-tag">AD</span>' + adsenseInsHtml("fluid");
+        pushAdsense();
+        return;
+      }
+      el.innerHTML = '<span class="ad-tag">AD</span><span class="chat-ad-body"><strong>Fondo de Creadores</strong> · gana por vistas y seguidores</span><button class="btn btn-small" type="button" data-ad-fund style="flex:none;min-height:32px;padding:5px 12px">Ver</button>' + (client ? adsenseInsHtml("fluid") : "");
+      if(client) pushAdsense();
+    }
+    window.renderChatAdStrip = renderChatAdStrip;
+    /* Bloque de anuncio reutilizable para el visor de fotos (intersticial). */
+    function interstitialAdHtml(){
+      var client = window.PLZ_ADSENSE_CLIENT || "";
+      var inner = client ? adsenseInsHtml("fluid") : "";
+      return '<div class="ad-card" style="margin:0"><span class="ad-tag">PUBLICIDAD</span>' + inner +
+        '<div class="ad-video-thumb" style="margin-top:8px"><span style="font-size:2rem">📈</span><span class="dur">AD</span></div>' +
+        '<h3>Fondo de Creadores</h3><p>Los anuncios mantienen PlazaChat gratis y llenan el fondo que se reparte por vistas y seguidores.</p></div>';
+    }
+    window.interstitialAdHtml = interstitialAdHtml;
     function pushAdsense(){
       if(!window.PLZ_ADSENSE_CLIENT) return;
       try{
@@ -1902,7 +1940,7 @@
         '<button class="like-btn'+(isSaved?" saved":"")+'" type="button" data-save="'+esc(p.id)+'">🔖 <span>'+(isSaved?"Guardado":"Guardar")+'</span></button>' +
         (!mine && !origGone ? '<button class="like-btn" type="button" data-repost="'+esc(p.id)+'">🔁 <span>Reenviar</span></button>' : "") +
         (mine ? '<span class="badge badge-oficial">TUYA</span>' : "") + '</div>';
-      html += '<div class="post-time">'+esc(postTimeLabel(p))+' · Publicación guardada, no se borra</div>';
+      html += '<div class="post-time">'+esc(postTimeLabel(p))+' · 👁 '+((p.views||0))+' vistas · Publicación guardada, no se borra</div>';
       html += '<div class="post-comments hidden" data-comments-box="'+esc(p.id)+'"></div>';
       html += '</article>';
       return html;
@@ -1933,6 +1971,7 @@
       });
       box.innerHTML = html;
       if(typeof observeFeedVideos==="function") observeFeedVideos(box);
+      if(typeof observePostViews==="function") observePostViews(box);
       Object.keys(FEED.openComments).forEach(function(id){ if(FEED.openComments[id]) showCommentsBox(id); });
       if(draftId){
         var inp = box.querySelector('[data-comment-input="'+draftId+'"]');
@@ -2226,7 +2265,7 @@
         return;
       }
       var mn = t.closest("[data-post-menu]"); if(mn){ openPostMenu(mn.getAttribute("data-post-menu")); return; }
-      var ad = t.closest("[data-ad-plans]"); if(ad){ if(typeof openPlans==="function") openPlans(); return; }
+      var ad = t.closest("[data-ad-fund]"); if(ad){ if(typeof openCreatorFund==="function") openCreatorFund(); return; }
       var pg = t.closest("[data-profile-post]"); if(pg){ openPostViewer(pg.getAttribute("data-profile-post")); return; }
       var rm = t.closest("[data-pv-remove]"); if(rm){ FEED.pendingImgs.splice(parseInt(rm.getAttribute("data-pv-remove"),10), 1); renderPublishBox(); return; }
     });
@@ -2296,6 +2335,7 @@
       S.roomTtlMsg = null;
       renderRoomHead();
       startTicker();
+      if(typeof renderChatAdStrip==="function") renderChatAdStrip("room-ad-strip");
       $("room-msgs").innerHTML = '<div class="msg system">Entraste a #'+esc(room.name)+'. Los mensajes se borran solos a los 40 minutos.</div>';
       joinPresence(room.id);
       // listeners de la sala
@@ -2442,7 +2482,29 @@
     });
     function openImageViewer(m){
       if(!isValidImg(m.img)) return;
-      openModal('<h2 style="font-size:1.05rem">Foto de '+esc(m.name)+' <span class="mono" style="color:var(--muted);font-size:.85rem">#'+esc(m.num)+'</span></h2><img class="viewer-img" src="'+esc(m.img)+'" alt="Foto en grande de '+esc(m.name)+'" /><div class="actions"><button class="btn btn-green" onclick="closeModal()" type="button">Cerrar</button></div>');
+      /* Primero anuncio corto con cuenta regresiva; luego la foto en grande.
+         Solo en salas y chats 1 a 1: en el feed las fotos se ven directo. */
+      openModal('<h2 style="font-size:1.05rem">Foto de '+esc(m.name)+' <span class="mono" style="color:var(--muted);font-size:.85rem">#'+esc(m.num)+'</span></h2>' +
+        '<div id="ad-gate">' + (typeof interstitialAdHtml==="function" ? interstitialAdHtml() : "") +
+        '<div class="ad-count" id="ad-count">Tu foto en 3…</div>' +
+        '<div class="actions"><button class="btn btn-green" id="ad-see-photo" type="button" disabled>Ver foto</button><button class="btn" onclick="closeModal()" type="button">Cancelar</button></div></div>' +
+        '<div id="ad-photo" class="hidden"><img class="viewer-img" src="'+esc(m.img)+'" alt="Foto en grande de '+esc(m.name)+'" /><div class="actions"><button class="btn btn-green" onclick="closeModal()" type="button">Cerrar</button></div></div>');
+      if(typeof pushAdsense==="function") pushAdsense();
+      var left = 3;
+      var cnt = $("ad-count"), btn = $("ad-see-photo");
+      var iv = setInterval(function(){
+        if(!document.body.contains(cnt)){ clearInterval(iv); return; }
+        left--;
+        if(left > 0){ cnt.textContent = "Tu foto en " + left + "…"; return; }
+        clearInterval(iv);
+        cnt.textContent = "Listo ✓";
+        if(btn){ btn.disabled = false; btn.textContent = "Ver foto →"; }
+      }, 1000);
+      if(btn) btn.addEventListener("click", function(){
+        var g = $("ad-gate"), p = $("ad-photo");
+        if(g) g.classList.add("hidden");
+        if(p) p.classList.remove("hidden");
+      });
     }
     function checkFilter(text){
       var low = " " + text.toLowerCase() + " ";
@@ -2846,6 +2908,7 @@
       addTab("dm", id, otherName);
       setActiveTab("dm:" + id);
       $("dm-title").textContent = otherName;
+      if(typeof renderChatAdStrip==="function") renderChatAdStrip("dm-ad-strip");
       $("dm-msgs").innerHTML = '<div class="msg system">Chat con ' + esc(otherName) + ' · se borra en 48 h</div>';
       if(S.dmMsgUnsub) S.dmMsgUnsub();
       S.dmMsgUnsub = db.collection("chats").doc(id).collection("messages")
@@ -3330,17 +3393,142 @@
       });
     }
 
-    /* ---------- Donaciones (preparación: sin cobros, solo interés) ---------- */
+    /* ---------- Donar con Stripe (microtransacciones, sin mínimo de seguidores) ----------
+       70% para el creador / 30% plataforma. Si el creador no activó cobros,
+       se registra el interés; si activó y hay enlace de pago, se abre Stripe
+       y se registra la donación como "iniciado". Todo falla suave. */
     function openDonate(name, uid){
-      openModal('<h2>💝 Apoyar a ' + esc(name || "este creador") + '</h2>' +
-        '<p class="sub">Donaciones pronto · 70% creador / 30% plataforma</p>' +
-        '<div class="actions"><button class="btn btn-green" id="dn-interest" type="button">Me interesa — avísenme</button><button class="btn" onclick="closeModal()" type="button">Cerrar</button></div>');
-      $("dn-interest").addEventListener("click", function(){
-        try{ db.collection("planInterests").add({type:"donations", plan:"Donaciones 70/30", uid:S.profile.uid, name:S.profile.name, num:S.profile.num, toUid:uid || "", toName:name || "", at:TS()}).catch(function(){}); }catch(e){}
-        closeModal();
-        toast("¡Anotado! Te avisamos cuando las donaciones estén activas 💝", "ok");
+      if(!S.profile || !uid) return;
+      if(isGuestUser()){ requireAccount("donar"); return; }
+      var amounts = [10, 20, 50, 100], sel = 20;
+      openModal('<h2>💝 Donar a ' + esc(name || "este creador") + '</h2>' +
+        '<p class="sub">70% para el creador · pago seguro con Stripe</p>' +
+        '<div class="donate-amounts">' + amounts.map(function(a){ return '<button type="button" data-dn-amt="' + a + '"' + (a === sel ? ' class="sel"' : '') + '>$' + a + '</button>'; }).join("") + '</div>' +
+        '<div class="field"><label for="dn-custom">Otro monto (MXN, mín. $10)</label><input id="dn-custom" type="number" min="10" inputmode="numeric" placeholder="Ej. 35" /></div>' +
+        '<div class="actions"><button class="btn btn-green" id="dn-go" type="button">Donar $20 MXN</button><button class="btn" onclick="closeModal()" type="button">Cancelar</button></div>');
+      function currentAmount(){
+        var c = $("dn-custom") ? parseInt($("dn-custom").value, 10) : NaN;
+        return (!isNaN(c) && c > 0) ? c : sel;
+      }
+      function syncBtn(){ var b = $("dn-go"); if(b) b.textContent = "Donar $" + currentAmount() + " MXN"; }
+      document.querySelectorAll("[data-dn-amt]").forEach(function(b){
+        b.addEventListener("click", function(){
+          sel = parseInt(b.getAttribute("data-dn-amt"), 10);
+          var ci = $("dn-custom"); if(ci) ci.value = "";
+          document.querySelectorAll("[data-dn-amt]").forEach(function(x){ x.classList.toggle("sel", x === b); });
+          syncBtn();
+        });
+      });
+      var ci2 = $("dn-custom"); if(ci2) ci2.addEventListener("input", syncBtn);
+      $("dn-go").addEventListener("click", function(){
+        var amount = currentAmount();
+        if(!amount || amount < 10){ toast("El mínimo es $10 MXN.", "err"); return; }
+        var btn = this; btn.disabled = true; btn.textContent = "Revisando…";
+        function registerInterest(msg){
+          try{ db.collection("planInterests").add({type:"donations", plan:"Donaciones 70/30", uid:S.profile.uid, name:S.profile.name, num:S.profile.num, toUid:uid, toName:name || "", amount:amount, at:TS()}).catch(function(){}); }catch(e){}
+          closeModal(); toast(msg, "ok");
+        }
+        db.collection("profiles").doc(uid).get().then(function(snap){
+          var prof = snap.exists ? snap.data() : {};
+          var payoutsOn = !!prof.payouts && prof.payouts !== "ninguno";
+          var base = window.STRIPE_DONATE_BASE || "";
+          if(!payoutsOn || !base){
+            registerInterest("Este creador aún no activa sus cobros. Quedó registrado tu apoyo 💝");
+            return;
+          }
+          var url = base + (base.indexOf("?") >= 0 ? "&" : "?") + "creator=" + encodeURIComponent(uid) + "&amount=" + encodeURIComponent(amount) + "&from=" + encodeURIComponent(S.profile.uid);
+          try{ db.collection("donations").add({fromUid:S.profile.uid, fromName:S.profile.name, toUid:uid, toName:name || "", amount:amount, currency:"MXN", status:"iniciado", at:TS()}).catch(function(){}); }catch(e){}
+          closeModal();
+          window.open(url, "_blank");
+          toast("Te abrimos el pago seguro de Stripe 💝", "ok");
+        }).catch(function(){
+          registerInterest("Este creador aún no activa sus cobros. Quedó registrado tu apoyo 💝");
+        });
       });
     }
+    window.openDonate = openDonate;
+
+    /* ---------- Ingresos y monetización del perfil propio ---------- */
+    function money(n){ return "$" + (Math.round((Number(n) || 0) * 100) / 100).toFixed(2); }
+    function loadEarningsPanel(){
+      var box = $("prof-earnings"); if(!box || !S.profile) return;
+      var uid = S.profile.uid;
+      var payouts = S.profile.payouts || "";
+      var payoutsOn = !!payouts && payouts !== "ninguno";
+      function paintEntries(entries, total){
+        if(S.viewingProfileUid !== uid) return;
+        var b = $("prof-earnings"); if(!b) return;
+        var h = '<div class="earn-row"><b>Saldo</b><span>' + money(total) + ' MXN</span></div>';
+        h += '<div class="earn-row"><b>Cobros</b><span>' + (payoutsOn ? "En preparación (Stripe)" : "Sin activar") + '</span></div>';
+        if(entries && entries.length){
+          entries.slice(0, 10).forEach(function(e){
+            h += '<div class="earn-row"><b>' + esc(e.label || e.type || "Movimiento") + '</b><span>' + money(e.amount) + ' MXN</span></div>';
+          });
+        } else {
+          h += '<div class="empty-note">Sin movimientos todavía.</div>';
+        }
+        if(!payoutsOn) h += '<button class="btn btn-green" id="earn-activate" type="button" style="width:100%;margin-top:12px">Activar cobros</button><p style="color:var(--muted2);font-size:.8rem;margin:8px 0 0">Sin mínimo de seguidores. El alta en Stripe Connect se completa fuera de la app.</p>';
+        h += '<button class="btn" type="button" disabled style="width:100%;margin-top:10px;opacity:.55">Retirar</button><p style="color:var(--muted2);font-size:.8rem;margin:6px 0 0">Retiros al activar Stripe.</p>';
+        b.innerHTML = h;
+        var ab = $("earn-activate");
+        if(ab) ab.addEventListener("click", function(){
+          ab.disabled = true; ab.textContent = "Activando…";
+          db.collection("profiles").doc(uid).set({payouts:"pendiente_stripe", updatedAt:TS()}, {merge:true}).then(function(){
+            S.profile.payouts = "pendiente_stripe";
+            toast("Cobros en preparación 💰 Te avisamos para terminar el alta en Stripe.", "ok");
+            loadEarningsPanel();
+          }).catch(function(){ toast("No se pudo activar. Inténtalo de nuevo.", "err"); ab.disabled = false; ab.textContent = "Activar cobros"; });
+        });
+      }
+      paintEntries([], 0);
+      try{
+        db.collection("earnings").doc(uid).collection("entries").orderBy("at", "desc").limit(20).get().then(function(q){
+          var arr = [], total = 0;
+          q.forEach(function(d){ var e = d.data(); arr.push(e); total += Number(e.amount) || 0; });
+          paintEntries(arr, total);
+        }).catch(function(){ /* colección aún sin reglas: queda el $0.00 */ });
+      }catch(e){}
+    }
+    function creatorPoints(posts, newFollowers){
+      var views = 0, likes = 0, comments = 0;
+      (posts || []).forEach(function(p){ views += Number(p.views) || 0; likes += (p.likes || []).length; comments += Number(p.commentCount) || 0; });
+      var pts = views * 1 + likes * 5 + comments * 10 + (newFollowers || 0) * 20;
+      return {views:views, likes:likes, comments:comments, newFollowers:newFollowers || 0, points:pts};
+    }
+    function loadMonetPanel(uid, isOwn){
+      var box = $("prof-monet"); if(!box || !S.profile) return;
+      if(isOwn && typeof FOLLOWLISTS !== "undefined" && FOLLOWLISTS.uid !== uid && !box.getAttribute("data-monet-retry")){
+        box.setAttribute("data-monet-retry", "1");
+        if(typeof loadFollowCounts === "function") loadFollowCounts(uid);
+        setTimeout(function(){ loadMonetPanel(uid, isOwn); }, 1300);
+      }
+      db.collection("posts").where("uid", "==", uid).limit(60).get().then(function(q){
+        var arr = []; q.forEach(function(d){ arr.push(Object.assign({id:d.id}, d.data())); });
+        var b = $("prof-monet"); if(!b || S.viewingProfileUid !== uid) return;
+        if(!isOwn){
+          var tv = 0; arr.forEach(function(p){ tv += Number(p.views) || 0; });
+          b.innerHTML = '<div class="earn-row"><b>👁 Vistas en sus publicaciones</b><span>' + tv + '</span></div>';
+          return;
+        }
+        var followers = (typeof FOLLOWLISTS !== "undefined" && FOLLOWLISTS.uid === uid && FOLLOWLISTS.followers) ? FOLLOWLISTS.followers : [];
+        var monthStart = new Date(); monthStart.setDate(1); monthStart.setHours(0, 0, 0, 0);
+        var newF = followers.filter(function(f){ var t = f.at && f.at.toDate ? f.at.toDate().getTime() : 0; return t >= monthStart.getTime(); }).length;
+        var st = creatorPoints(arr, newF);
+        var pool = Number(window.CREATOR_POOL_MXN) || 0;
+        var share = pool > 0 ? 0 : 0; /* con fondo en $0 la parte es $0.00, sin inventar red total */
+        var h = '<div class="earn-row"><b>👁 Vistas totales</b><span>' + st.views + '</span></div>';
+        h += '<div class="earn-row"><b>⭐ Seguidores</b><span>' + followers.length + '</span></div>';
+        h += '<div class="earn-row"><b>Tus puntos</b><span>' + st.points + '</span></div>';
+        h += '<div class="rules-box" style="margin-top:10px">Cómo se calculan:\n• Vista × 1 = ' + st.views + ' pts\n• Likes × 5 = ' + (st.likes * 5) + ' pts (' + st.likes + ' likes)\n• Comentarios recibidos × 10 = ' + (st.comments * 10) + ' pts (' + st.comments + ')\n• Seguidores nuevos × 20 = ' + (st.newFollowers * 20) + ' pts (' + st.newFollowers + ' este mes)\n\nTu parte = tus puntos ÷ puntos de la red × fondo mensual.\nFondo mensual = 50% de los anuncios.</div>';
+        h += '<div class="earn-row" style="margin-top:8px"><b>Tu parte estimada</b><span>' + money(share) + ' MXN</span></div>';
+        if(pool <= 0) h += '<p style="color:var(--muted);font-size:.86rem;margin:8px 0 0">$0.00 — el fondo se llena con los anuncios.</p>';
+        b.innerHTML = h;
+      }).catch(function(){
+        var b2 = $("prof-monet"); if(b2) b2.innerHTML = '<div class="empty-note">No se pudo cargar.</div>';
+      });
+    }
+    window.loadEarningsPanel = loadEarningsPanel;
+    window.loadMonetPanel = loadMonetPanel;
 
     /* ---------- Video: validación (60 s / 25 MB), póster y subida a Storage ---------- */
     function validateVideoFile(file, cb){
@@ -3448,6 +3636,32 @@
       if(!vidObs || !root || !root.querySelectorAll) return;
       root.querySelectorAll("video.post-video").forEach(function(v){ vidObs.observe(v); });
     }
+    /* Vistas del feed: cada publicación suma 1 vista al entrar en pantalla,
+       una sola vez por sesión y usuario (Set en memoria). Incremento atómico
+       con try/catch: si las reglas de views aún no están, el feed sigue igual. */
+    var VIEWED_POSTS = new Set();
+    var viewObs = ("IntersectionObserver" in window) ? new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if(!en.isIntersecting) return;
+        var card = en.target;
+        var pid = card.getAttribute("data-post-card");
+        viewObs.unobserve(card);
+        if(!pid || !S.profile || VIEWED_POSTS.has(pid)) return;
+        var p = (typeof feedPostById === "function") ? feedPostById(pid) : null;
+        if(p && p.uid === S.profile.uid) { VIEWED_POSTS.add(pid); return; } /* no cuentes tus propias vistas */
+        VIEWED_POSTS.add(pid);
+        try{
+          db.collection("posts").doc(pid).update({views: INC(1)}).then(function(){
+            if(p) p.views = (Number(p.views) || 0) + 1;
+          }).catch(function(){});
+        }catch(e){}
+      });
+    }, {threshold:0.5}) : null;
+    function observePostViews(root){
+      if(!viewObs || !root || !root.querySelectorAll) return;
+      root.querySelectorAll("[data-post-card]").forEach(function(c){ viewObs.observe(c); });
+    }
+    window.observePostViews = observePostViews;
 
     /* ---------- Estados de 24 h (colección stories) ---------- */
     var STORIES = { byUser:{}, order:[], unsub:null, started:false, seq:[], seqIdx:0, idx:0, timer:null };
