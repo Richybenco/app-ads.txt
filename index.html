@@ -278,7 +278,7 @@
       .post-dots span{width:7px;height:7px;border-radius:50%;background:var(--line2)}
       .post-dots span.on{background:var(--green)}
       .post-caption{padding:10px 14px 0;font-size:.95rem;line-height:1.55;white-space:pre-wrap;word-break:break-word}
-      .post-actions{display:flex;gap:8px;align-items:center;padding:10px 14px 0}
+      .post-actions{display:flex;gap:8px;align-items:center;padding:10px 14px 0;flex-wrap:wrap}
       .like-btn{display:inline-flex;align-items:center;gap:7px;border:1px solid var(--line2);background:var(--panel2);color:var(--text);border-radius:999px;padding:8px 14px;font-weight:700;font-size:.92rem;min-height:40px}
       .like-btn.liked{border-color:rgba(244,114,182,.6);color:var(--pink);background:rgba(244,114,182,.1)}
       .post-time{color:var(--muted2);font-size:.76rem;padding:8px 14px 0}
@@ -451,6 +451,30 @@
       .ticker-dots{display:flex;gap:4px;flex:none}
       .ticker-dots span{width:5px;height:5px;border-radius:50%;background:#2b2b2b}
       .ticker-dots span.on{background:var(--cyan)}
+      /* ---------- Audio en vivo (solo salas de comunidad) ---------- */
+      .room-audio{flex:none;background:#050505;border-bottom:1px solid var(--line);padding:10px 14px 12px}
+      .aud-btn{width:100%;display:flex;align-items:center;justify-content:center;gap:8px;border-radius:999px;padding:12px 16px;font-weight:700;font-size:.98rem;min-height:48px;border:1px solid var(--line2);background:#161616;color:var(--text)}
+      .aud-btn:active{transform:translateY(1px)}
+      .aud-btn-start{border-color:rgba(0,229,255,.5);color:var(--cyan);background:rgba(0,229,255,.07)}
+      .aud-btn-live{border-color:rgba(255,59,48,.55);color:#ff9d97;background:rgba(255,59,48,.1)}
+      .aud-note{font-size:.76rem;color:var(--muted2);line-height:1.45;margin:0 0 9px}
+      .aud-count{font-size:.78rem;color:var(--muted);margin:0 0 8px;font-family:"IBM Plex Mono",monospace}
+      .aud-row{display:flex;gap:12px;overflow-x:auto;padding:2px 2px 10px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+      .aud-row::-webkit-scrollbar{display:none}
+      .aud-person{display:flex;flex-direction:column;align-items:center;gap:4px;min-width:60px;max-width:76px;background:none;border:none;color:var(--text);padding:0;cursor:pointer;min-height:0}
+      .aud-person.me{cursor:default}
+      .aud-av{width:46px;height:46px;font-size:1.05rem;transition:box-shadow .15s ease}
+      .aud-av.speaking{box-shadow:0 0 0 3px #22c55e,0 0 0 6px rgba(34,197,94,.22)}
+      .aud-pname{font-size:.72rem;font-weight:600;max-width:76px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+      .aud-prole{font-size:.68rem;color:var(--muted)}
+      .aud-controls{display:flex;gap:8px;flex-wrap:wrap}
+      .aud-controls .btn{flex:1 1 100px;min-height:46px}
+      .aud-controls .btn.on{border-color:rgba(255,233,61,.6);color:var(--amber);background:rgba(255,233,61,.08)}
+      .aud-hands{border-top:1px solid var(--line);margin-top:10px;padding-top:9px}
+      .aud-hands-t{font-size:.8rem;font-weight:700;margin-bottom:7px}
+      .aud-hand-row{display:flex;align-items:center;gap:9px;padding:5px 0}
+      .aud-hand-row .who{flex:1;min-width:0;font-size:.9rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+      .aud-hand-row .btn{flex:none}
       /* Franja de abiertos en DOS filas: arriba salas, abajo chats 1 a 1 */
       .open-tabs{display:flex;flex-direction:column;gap:6px;background:#000;border-top:1px solid var(--line);padding:8px 10px;flex:none}
       .open-row{display:flex;gap:8px;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;align-items:center}
@@ -832,6 +856,8 @@
               <button class="icon-btn" id="btn-room-share" type="button" title="Compartir esta sala" aria-label="Compartir esta sala">↗</button>
             </div>
             <div class="ticker" id="room-ticker"><span class="ticker-txt" id="ticker-txt">⏱️ Los mensajes se borran en 40 minutos</span><span class="ticker-dots" id="ticker-dots"></span></div>
+            <div id="room-audio" class="room-audio hidden"></div>
+            <div id="audio-sinks" class="hidden" aria-hidden="true"></div>
             <div class="msgs" id="room-msgs"></div>
             <div id="room-muted" class="muted-note hidden"></div>
             <div class="emoji-panel hidden" id="emoji-panel">
@@ -2103,6 +2129,21 @@
       var t = p.createdAt.toDate ? p.createdAt.toDate().getTime() : new Date(p.createdAt).getTime();
       return Math.max(0, (Date.now()-t)/3600000);
     }
+    /* FASE BETA: las publicaciones del feed duran solo unos días.
+       BETA_POST_TTL_DAYS = 5 → los posts con createdAt mayor a 5 días no se
+       muestran en el feed ni en las cuadrículas de perfil (solo se ocultan;
+       los documentos NO se borran). Poner null o 0 = publicaciones
+       permanentes, como antes. Las historias siguen a 24 h sin cambio. */
+    var BETA_POST_TTL_DAYS = 5;
+    function postExpired(p){
+      if(!BETA_POST_TTL_DAYS || BETA_POST_TTL_DAYS <= 0) return false;
+      if(!p || !p.createdAt) return false;
+      return postAgeHours(p) > BETA_POST_TTL_DAYS * 24;
+    }
+    function betaTtlNoteHtml(){
+      if(!BETA_POST_TTL_DAYS || BETA_POST_TTL_DAYS <= 0) return "";
+      return '<p style="color:var(--muted2);font-size:.8rem;margin:10px 0 0">⏳ En beta, las publicaciones duran ' + BETA_POST_TTL_DAYS + ' días</p>';
+    }
     function postTimeLabel(p){
       var h = postAgeHours(p);
       if(h < 1) return "hace minutos";
@@ -2250,7 +2291,7 @@
         (!mine && !origGone ? '<button class="like-btn" type="button" data-repost="'+esc(p.id)+'">🔁 <span>Reenviar</span></button>' : "") +
         (!mine && !origGone && p.donationsOn !== false ? '<button class="like-btn" type="button" data-donate-post="'+esc(p.id)+'">💝 <span>Donar</span></button>' : "") +
         (mine ? '<span class="badge badge-oficial">TUYA</span>' : "") + '</div>';
-      html += '<div class="post-time">'+esc(postTimeLabel(p))+' · 👁 '+((p.views||0))+' vistas · Publicación guardada, no se borra</div>';
+      html += '<div class="post-time">'+esc(postTimeLabel(p))+' · 👁 '+((p.views||0))+' vistas · ' + ((typeof BETA_POST_TTL_DAYS !== "undefined" && BETA_POST_TTL_DAYS > 0) ? 'En beta dura ' + BETA_POST_TTL_DAYS + ' días' : 'Publicación guardada, no se borra') + '</div>';
       html += '<div class="post-comments hidden" data-comments-box="'+esc(p.id)+'"></div>';
       html += '</article>';
       return html;
@@ -2265,7 +2306,7 @@
       }
       var ff = $("feed-filter");
       if(ff) ff.innerHTML = FEED.tagFilter ? '<div class="feed-filter-chip"><span>Filtrando por <b>#'+esc(FEED.tagFilter)+'</b></span><button class="btn btn-small" type="button" data-clear-tag style="margin-left:auto">✕ Quitar filtro</button></div>' : "";
-      var posts = sortedFeedPosts();
+      var posts = sortedFeedPosts().filter(function(p){ return !postExpired(p); });
       if(FEED.tagFilter) posts = posts.filter(function(p){ return (p.tags||[]).indexOf(FEED.tagFilter) >= 0; });
       if(!posts.length){
         box.innerHTML = (FEED.tagFilter
@@ -2442,7 +2483,7 @@
         vhtml += (typeof donateToggleHtml === "function" ? donateToggleHtml() : "");
         vhtml += '<div class="up-progress hidden" id="pub-progress"><span></span></div><div id="pub-up-label" style="color:var(--muted);font-size:.85rem;margin-bottom:8px"></div>';
         vhtml += '<div style="display:flex;gap:8px"><button class="btn btn-green" id="pub-send-video" type="button" style="flex:1">Publicar video</button><button class="btn" id="pub-cancel-video" type="button">Cancelar</button></div>';
-        vhtml += '<p style="color:var(--muted2);font-size:.8rem;margin:10px 0 0">Video máx. 60 s</p></div>';
+        vhtml += '<p style="color:var(--muted2);font-size:.8rem;margin:10px 0 0">Video máx. 60 s</p>' + (typeof betaTtlNoteHtml === "function" ? betaTtlNoteHtml() : "") + '</div>';
         box.innerHTML = vhtml;
         var bk1 = $("pub-sheet-back"); if(bk1) bk1.addEventListener("click", function(){ if(typeof closePublishSheet === "function") closePublishSheet(); });
         $("pub-cancel-video").addEventListener("click", function(){ FEED.pendingVideo = null; renderPublishBox(); });
@@ -2456,6 +2497,7 @@
       html += '<div class="field" style="margin-bottom:10px"><label for="pub-caption">Descripción</label><textarea id="pub-caption" rows="2" maxlength="300" placeholder="Descripción… #etiquetas"></textarea></div>';
       html += (typeof donateToggleHtml === "function" ? donateToggleHtml() : "");
       html += '<div style="display:flex;gap:8px"><button class="btn btn-green" id="pub-send" type="button" style="flex:1">Publicar</button><button class="btn" id="pub-cancel" type="button">Cancelar</button></div>';
+      html += (typeof betaTtlNoteHtml === "function" ? betaTtlNoteHtml() : "");
       html += '</div>';
       box.innerHTML = html;
       var bk2 = $("pub-sheet-back"); if(bk2) bk2.addEventListener("click", function(){ if(typeof closePublishSheet === "function") closePublishSheet(); });
@@ -2523,6 +2565,7 @@
           var tb = b.createdAt && b.createdAt.toDate ? b.createdAt.toDate().getTime() : 0;
           return tb - ta;
         });
+        arr = arr.filter(function(p){ return !postExpired(p); });
         arr.forEach(function(p){ FEED.extra[p.id] = p; });
         var lk = $("ig-likes-count"); if(lk){ var tl2 = 0; arr.forEach(function(p){ tl2 += (p.likes||[]).length; }); lk.textContent = tl2; }
         var cnt = $("prof-posts-count"); if(cnt) cnt.textContent = arr.length ? "· " + arr.length : "";
@@ -2699,6 +2742,7 @@
       S.roomUnsubs.push(db.collection("rooms").doc(rid).collection("mutes").doc(S.profile.uid).onSnapshot(function(d){
         S.myRoomMute = d.exists ? d.data() : null; renderComposerState();
       }, function(){}));
+      audioWatchStart(rid);
       S.tickTimer = setInterval(function(){ renderRoomMsgs(true); }, 30000);
     }
     function renderRoomHead(){
@@ -2766,6 +2810,7 @@
     }
     function leaveRoom(){
       var rid = S.currentRoomId; if(!rid) return;
+      audioTeardown();
       stopTicker();
       S.roomUnsubs.forEach(function(u){ try{u();}catch(e){} }); S.roomUnsubs = [];
       if(S.presenceTimer){ clearInterval(S.presenceTimer); S.presenceTimer = null; }
@@ -2778,6 +2823,434 @@
       if(S.currentRoomId){
         db.collection("rooms").doc(S.currentRoomId).collection("presence").doc(S.profile.uid).delete().catch(function(){});
       }
+    });
+
+    /* ================= AUDIO EN VIVO (solo salas de comunidad) =================
+       Fase 1: WebRTC en malla, SOLO audio, señalización por Firestore.
+       Esquema exacto:
+       · rooms/{rid}/audio/{uid} = { uid, name, num, role:"host"|"speaker"|"listener",
+         hand, muted, ts:serverTimestamp } — latido cada ~20 s; ts > 45 s = caído.
+       · rooms/{rid}/calls/{pairKey} con pairKey = uidMenor + "__" + uidMayor:
+         { a, b, offer, answer } y subcolecciones oc/ (candidatos del que ofrece)
+         y ac/ (candidatos del que responde) con { c: string }. El uid menor ofrece.
+       Sin TURN (solo STUN de Google): en redes muy cerradas algún par puede
+       no conectar; un fallo de par se reintenta una vez y no rompe la sesión. */
+    var AUD = {
+      rid:null, unsub:null, parts:[], joined:false,
+      myRole:null, myMuted:false, myHand:false,
+      beatTimer:null, levelTimer:null, sig:"",
+      localStream:null, ctx:null, localAnalyser:null, localSrc:null,
+      peers:{}, retries:{}, dead:{}
+    };
+    var AUD_MAX_MICS = 8, AUD_MAX_PARTS = 30, AUD_FRESH_MS = 45000;
+    function audRoomOk(){ return !!(S.currentRoomId && S.roomDoc && !S.roomDoc.official && db && S.profile); }
+    function audCol(){ return db.collection("rooms").doc(AUD.rid).collection("audio"); }
+    function audMyRef(){ return audCol().doc(S.profile.uid); }
+    function audTsMs(p){ return p.ts && p.ts.toDate ? p.ts.toDate().getTime() : Date.now(); }
+    function audPart(uid){ for(var i=0;i<AUD.parts.length;i++) if(AUD.parts[i].uid===uid) return AUD.parts[i]; return null; }
+    function audHost(){ for(var i=0;i<AUD.parts.length;i++) if(AUD.parts[i].role==="host") return AUD.parts[i]; return null; }
+    function audMicCount(){ return AUD.parts.filter(function(p){ return p.role==="host"||p.role==="speaker"; }).length; }
+    function audAmMod(){ return isModOf(S.roomDoc); }
+
+    function audioWatchStart(rid){
+      audioTeardown();
+      if(!db || !S.profile) return;
+      AUD.rid = rid;
+      if(S.roomDoc && S.roomDoc.official){ renderAudioBar(); return; }
+      AUD.unsub = db.collection("rooms").doc(rid).collection("audio").onSnapshot(function(q){
+        var now = Date.now(), arr = [];
+        q.forEach(function(d){
+          var p = Object.assign({uid:d.id}, d.data());
+          if(now - audTsMs(p) <= AUD_FRESH_MS) arr.push(p);
+          else if(AUD.joined && AUD.myRole === "host"){ try{ audCol().doc(d.id).delete().catch(function(){}); }catch(e){} }
+        });
+        AUD.parts = arr;
+        audOnSnapshot();
+      }, function(){});
+      renderAudioBar();
+    }
+    function audioTeardown(){
+      if(AUD.joined) audLeave();
+      if(AUD.unsub){ try{ AUD.unsub(); }catch(e){} AUD.unsub = null; }
+      audStopBeat(); audStopLevels();
+      if(AUD.ctx){ try{ AUD.ctx.close(); }catch(e){} AUD.ctx = null; }
+      AUD.rid = null; AUD.parts = []; AUD.sig = "";
+      var bar = $("room-audio"); if(bar){ bar.classList.add("hidden"); bar.innerHTML = ""; }
+      var sk = $("audio-sinks"); if(sk) sk.innerHTML = "";
+    }
+    function audOnSnapshot(){
+      if(AUD.joined && S.profile){
+        var host = audHost(), me = audPart(S.profile.uid);
+        if(!host && AUD.myRole !== "host"){ audLeave(); toast("El audio terminó"); return; }
+        if(!me){ audLeave(); toast("Saliste del audio"); return; }
+        var wasSpeaking = AUD.myRole === "host" || AUD.myRole === "speaker";
+        var nowSpeaking = me.role === "host" || me.role === "speaker";
+        var mutedChanged = AUD.myMuted !== !!me.muted;
+        AUD.myRole = me.role; AUD.myHand = !!me.hand; AUD.myMuted = !!me.muted;
+        if(nowSpeaking && !wasSpeaking){
+          if(isGuestUser()){
+            audMyRef().update({role:"listener", hand:false}).catch(function(){});
+            AUD.myRole = "listener";
+            requireAccount("hablar en el audio en vivo");
+          } else {
+            audGetMic().then(function(){
+              Object.keys(AUD.peers).forEach(function(u){ audApplyTrack(AUD.peers[u]); });
+              audSyncPeers();
+            }).catch(function(){ toast("No se pudo activar tu micrófono.", "err"); });
+          }
+        } else if(!nowSpeaking && wasSpeaking){
+          audReleaseMic();
+        } else if(mutedChanged && AUD.localStream){
+          var t = AUD.localStream.getAudioTracks()[0]; if(t) t.enabled = !AUD.myMuted;
+        }
+        audSyncPeers();
+      }
+      renderAudioBar();
+    }
+    function audEnsureCtx(){
+      if(!AUD.ctx){ try{ AUD.ctx = new (window.AudioContext || window.webkitAudioContext)(); }catch(e){ AUD.ctx = null; } }
+      if(AUD.ctx && AUD.ctx.state === "suspended"){ var p = AUD.ctx.resume(); if(p && p.catch) p.catch(function(){}); }
+    }
+    function audGetMic(){
+      if(AUD.localStream) return Promise.resolve(AUD.localStream);
+      if(!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) return Promise.reject(new Error("sin getUserMedia"));
+      return navigator.mediaDevices.getUserMedia({audio:true}).then(function(st){
+        AUD.localStream = st;
+        audSetupAnalyser("me", st);
+        return st;
+      });
+    }
+    function audReleaseMic(){
+      if(AUD.localStream){ AUD.localStream.getTracks().forEach(function(t){ try{ t.stop(); }catch(e){} }); AUD.localStream = null; }
+      if(AUD.localSrc){ try{ AUD.localSrc.disconnect(); }catch(e){} AUD.localSrc = null; AUD.localAnalyser = null; }
+      Object.keys(AUD.peers).forEach(function(u){ audApplyTrack(AUD.peers[u]); });
+    }
+    function audStartBeat(){
+      audStopBeat();
+      AUD.beatTimer = setInterval(function(){
+        if(!AUD.joined || !AUD.rid) return;
+        audMyRef().update({ts:TS()}).catch(function(){});
+      }, 20000);
+    }
+    function audStopBeat(){ if(AUD.beatTimer){ clearInterval(AUD.beatTimer); AUD.beatTimer = null; } }
+    function audStartHost(){
+      if(!audRoomOk() || AUD.joined) return;
+      if(AUD.parts.length >= AUD_MAX_PARTS){ toast("El audio está lleno (30 participantes).", "err"); return; }
+      audEnsureCtx();
+      audGetMic().then(function(){
+        return audMyRef().set({uid:S.profile.uid, name:S.profile.name, num:S.profile.num, role:"host", hand:false, muted:false, ts:TS()});
+      }).then(function(){
+        AUD.joined = true; AUD.myRole = "host"; AUD.myMuted = false; AUD.myHand = false;
+        audStartBeat(); audStartLevels(); AUD.sig = ""; renderAudioBar(); audSyncPeers();
+      }).catch(function(){ toast("Sin acceso al micrófono no puedes iniciar el audio.", "err"); });
+    }
+    function audJoin(){
+      if(!audRoomOk() || AUD.joined) return;
+      if(AUD.parts.length >= AUD_MAX_PARTS){ toast("El audio está lleno (30 participantes).", "err"); return; }
+      audEnsureCtx();
+      audMyRef().set({uid:S.profile.uid, name:S.profile.name, num:S.profile.num, role:"listener", hand:false, muted:false, ts:TS()}).then(function(){
+        AUD.joined = true; AUD.myRole = "listener"; AUD.myMuted = false; AUD.myHand = false;
+        audStartBeat(); audStartLevels(); AUD.sig = ""; renderAudioBar(); audSyncPeers();
+      }).catch(function(){ toast("No se pudo entrar al audio. Revisa tu conexión.", "err"); });
+    }
+    function audLeave(){
+      if(!AUD.joined) return;
+      AUD.joined = false;
+      audStopBeat(); audStopLevels();
+      Object.keys(AUD.peers).forEach(function(uid){ audClosePeer(uid, true); });
+      AUD.peers = {}; AUD.retries = {}; AUD.dead = {};
+      audReleaseMic();
+      if(AUD.rid && db && S.profile){ try{ audMyRef().delete().catch(function(){}); }catch(e){} }
+      AUD.myRole = null; AUD.myHand = false; AUD.myMuted = false;
+      AUD.sig = ""; renderAudioBar();
+    }
+    function audToggleMute(){
+      if(!AUD.joined) return;
+      var nm = !AUD.myMuted;
+      audMyRef().update({muted:nm}).catch(function(){});
+      AUD.myMuted = nm;
+      if(AUD.localStream){ var t = AUD.localStream.getAudioTracks()[0]; if(t) t.enabled = !nm; }
+      AUD.sig = ""; renderAudioBar();
+    }
+    function audToggleHand(){
+      if(!AUD.joined) return;
+      if(!AUD.myHand && isGuestUser()){ requireAccount("pedir la palabra en el audio"); return; }
+      var nh = !AUD.myHand;
+      audMyRef().update({hand:nh}).catch(function(){});
+      AUD.myHand = nh; AUD.sig = ""; renderAudioBar();
+    }
+    function audGiveMic(uid){
+      if(audMicCount() >= AUD_MAX_MICS){ toast("Micrófonos llenos (8)", "err"); return; }
+      audCol().doc(uid).update({role:"speaker", hand:false, muted:false}).then(function(){ toast("Micrófono dado 🎤", "ok"); }).catch(function(){});
+    }
+    function audUserActions(uid){
+      if(!AUD.joined || !audAmMod()) return;
+      var p = audPart(uid); if(!p || uid === S.profile.uid || p.role === "host") return;
+      var isSpk = p.role === "speaker";
+      var html = '<h2>' + esc(p.name || "Usuario") + '</h2><p class="sub">' + (isSpk ? "🎤 Con micrófono" : "👂 Oyente") + '</p><div class="actions">';
+      if(isSpk) html += '<button class="btn" id="au-mute" type="button">🔇 Silenciar</button><button class="btn" id="au-unmic" type="button">Quitar micrófono</button>';
+      else html += '<button class="btn btn-green" id="au-give" type="button">🎤 Dar micrófono</button>';
+      html += '<button class="btn" id="au-kick" type="button">Sacar del audio</button><button class="btn btn-ghost" onclick="closeModal()" type="button">Cancelar</button></div>';
+      openModal(html);
+      var gv = $("au-give"); if(gv) gv.addEventListener("click", function(){ closeModal(); audGiveMic(uid); });
+      var mt = $("au-mute"); if(mt) mt.addEventListener("click", function(){ closeModal(); audCol().doc(uid).update({muted:true}).catch(function(){}); });
+      var um = $("au-unmic"); if(um) um.addEventListener("click", function(){ closeModal(); audCol().doc(uid).update({role:"listener", hand:false, muted:false}).catch(function(){}); });
+      var kk = $("au-kick"); if(kk) kk.addEventListener("click", function(){ closeModal(); audCol().doc(uid).delete().catch(function(){}); });
+    }
+    /* ---------- Malla WebRTC ---------- */
+    function audCallRef(peerUid){
+      var s = [S.profile.uid, peerUid].sort();
+      return db.collection("rooms").doc(AUD.rid).collection("calls").doc(s[0] + "__" + s[1]);
+    }
+    function audSyncPeers(){
+      if(!AUD.joined) return;
+      var iSpeak = AUD.myRole === "host" || AUD.myRole === "speaker";
+      var seen = {};
+      AUD.parts.forEach(function(p){
+        if(p.uid === S.profile.uid) return;
+        if(iSpeak || p.role === "host" || p.role === "speaker"){ seen[p.uid] = true; audEnsurePeer(p); }
+      });
+      Object.keys(AUD.peers).forEach(function(uid){ if(!seen[uid]) audClosePeer(uid, true); });
+    }
+    function audEnsurePeer(p){
+      if(AUD.dead[p.uid]) return;
+      var ex = AUD.peers[p.uid];
+      if(ex){ audApplyTrack(ex); return; }
+      audCreatePeer(p);
+    }
+    function audCreatePeer(p){
+      var peerUid = p.uid, myUid = S.profile.uid;
+      var iOffer = myUid < peerUid;
+      var pc = null;
+      try{ pc = new RTCPeerConnection({iceServers:[{urls:"stun:stun.l.google.com:19302"},{urls:"stun:stun1.l.google.com:19302"}]}); }
+      catch(e){ AUD.dead[peerUid] = true; return; }
+      var rec = { uid:peerUid, pc:pc, sender:null, unsubs:[], handledOffer:"", gotAnswer:false, pendingIce:[], stream:null, el:null, analyser:null, src:null };
+      AUD.peers[peerUid] = rec;
+      var callRef = audCallRef(peerUid);
+      if(iOffer){
+        try{ rec.sender = pc.addTransceiver("audio", {direction:"sendrecv"}).sender; }catch(e){}
+        audApplyTrack(rec);
+      }
+      pc.onicecandidate = function(ev){
+        if(!ev.candidate) return;
+        try{ callRef.collection(iOffer ? "oc" : "ac").add({c:JSON.stringify(ev.candidate.toJSON())}).catch(function(){}); }catch(e){}
+      };
+      pc.ontrack = function(ev){
+        var st = (ev.streams && ev.streams[0]) || null;
+        if(!st){ st = new MediaStream(); st.addTrack(ev.track); }
+        rec.stream = st; audAttachRemote(rec); audSetupAnalyser(peerUid, st);
+      };
+      pc.onconnectionstatechange = function(){
+        if(pc.connectionState !== "failed") return;
+        if((AUD.retries[peerUid] || 0) < 1){
+          AUD.retries[peerUid] = (AUD.retries[peerUid] || 0) + 1;
+          audClosePeer(peerUid, false);
+          setTimeout(function(){
+            if(!AUD.joined || AUD.dead[peerUid]) return;
+            var pp = audPart(peerUid); if(pp) audEnsurePeer(pp);
+          }, 700);
+        } else { AUD.dead[peerUid] = true; audClosePeer(peerUid, false); }
+      };
+      rec.unsubs.push(callRef.onSnapshot(function(snap){
+        if(!snap.exists) return;
+        var d = snap.data() || {};
+        if(iOffer){
+          if(d.answer && !rec.gotAnswer){
+            rec.gotAnswer = true;
+            pc.setRemoteDescription(new RTCSessionDescription(d.answer)).then(function(){ audFlushIce(rec); }).catch(function(){});
+          }
+        } else if(d.offer && d.offer.sdp && d.offer.sdp !== rec.handledOffer){
+          rec.handledOffer = d.offer.sdp;
+          pc.setRemoteDescription(new RTCSessionDescription(d.offer)).then(function(){
+            audFlushIce(rec);
+            try{ var trs = pc.getTransceivers(); if(trs.length) rec.sender = trs[0].sender; }catch(e){}
+            audApplyTrack(rec);
+            return pc.createAnswer();
+          }).then(function(ans){
+            if(!ans) return;
+            return pc.setLocalDescription(ans).then(function(){
+              return callRef.update({answer:{type:ans.type, sdp:ans.sdp}});
+            });
+          }).catch(function(){});
+        }
+      }, function(){}));
+      rec.unsubs.push(callRef.collection(iOffer ? "ac" : "oc").onSnapshot(function(q){
+        q.docChanges().forEach(function(ch){
+          if(ch.type !== "added") return;
+          var cd = ch.doc.data() || {}; if(!cd.c) return;
+          var cand = null;
+          try{ cand = new RTCIceCandidate(JSON.parse(cd.c)); }catch(e){ return; }
+          if(pc.remoteDescription) pc.addIceCandidate(cand).catch(function(){});
+          else rec.pendingIce.push(cand);
+        });
+      }, function(){}));
+      if(iOffer){
+        pc.createOffer().then(function(off){
+          return pc.setLocalDescription(off).then(function(){
+            var s = [myUid, peerUid].sort();
+            return callRef.set({a:s[0], b:s[1], offer:{type:off.type, sdp:off.sdp}});
+          });
+        }).catch(function(){});
+      }
+    }
+    function audFlushIce(rec){
+      var pend = rec.pendingIce.splice(0);
+      pend.forEach(function(c){ rec.pc.addIceCandidate(c).catch(function(){}); });
+    }
+    function audApplyTrack(rec){
+      if(!rec || !rec.sender) return;
+      var track = null;
+      if((AUD.myRole === "host" || AUD.myRole === "speaker") && AUD.localStream){
+        track = AUD.localStream.getAudioTracks()[0] || null;
+        if(track) track.enabled = !AUD.myMuted;
+      }
+      try{ var pr = rec.sender.replaceTrack(track); if(pr && pr.catch) pr.catch(function(){}); }catch(e){}
+    }
+    function audAttachRemote(rec){
+      var host = $("audio-sinks"); if(!host) return;
+      if(!rec.el){
+        var el = document.createElement("audio");
+        el.autoplay = true; el.setAttribute("autoplay", ""); el.setAttribute("playsinline", "");
+        host.appendChild(el); rec.el = el;
+      }
+      rec.el.srcObject = rec.stream;
+      var pr = rec.el.play(); if(pr && pr.catch) pr.catch(function(){});
+    }
+    function audClosePeer(uid, cleanDoc){
+      var rec = AUD.peers[uid]; if(!rec) return;
+      delete AUD.peers[uid];
+      rec.unsubs.forEach(function(u){ try{ u(); }catch(e){} });
+      if(rec.el){ try{ rec.el.pause(); rec.el.srcObject = null; rec.el.remove(); }catch(e){} }
+      if(rec.src){ try{ rec.src.disconnect(); }catch(e){} }
+      try{ rec.pc.close(); }catch(e){}
+      if(cleanDoc && AUD.rid && db && S.profile){
+        try{
+          var ref = audCallRef(uid);
+          ["oc","ac"].forEach(function(sub){
+            ref.collection(sub).get().then(function(q){ q.forEach(function(d){ d.ref.delete().catch(function(){}); }); }).catch(function(){});
+          });
+          ref.delete().catch(function(){});
+        }catch(e){}
+      }
+    }
+    /* ---------- Indicador de quién habla (AnalyserNode) ---------- */
+    function audSetupAnalyser(key, stream){
+      if(!AUD.ctx) return;
+      try{
+        var src = AUD.ctx.createMediaStreamSource(stream);
+        var an = AUD.ctx.createAnalyser(); an.fftSize = 256;
+        src.connect(an);
+        if(key === "me"){ AUD.localSrc = src; AUD.localAnalyser = an; }
+        else { var rec = AUD.peers[key]; if(rec){ rec.src = src; rec.analyser = an; } }
+      }catch(e){}
+    }
+    function audLevelOf(an){
+      if(!an) return 0;
+      var buf = new Uint8Array(an.fftSize);
+      an.getByteTimeDomainData(buf);
+      var sum = 0;
+      for(var i=0;i<buf.length;i++){ var v = (buf[i]-128)/128; sum += v*v; }
+      return Math.sqrt(sum/buf.length);
+    }
+    function audStartLevels(){
+      audStopLevels();
+      AUD.levelTimer = setInterval(function(){
+        if(!AUD.joined || !S.profile) return;
+        var upd = function(uid, an, muted){
+          var el = document.querySelector('[data-aud-av="' + uid + '"]');
+          if(!el) return;
+          el.classList.toggle("speaking", !muted && audLevelOf(an) > 0.05);
+        };
+        upd(S.profile.uid, AUD.localAnalyser, AUD.myMuted);
+        Object.keys(AUD.peers).forEach(function(uid){
+          var rec = AUD.peers[uid], p = audPart(uid);
+          upd(uid, rec.analyser, !!(p && p.muted));
+        });
+      }, 250);
+    }
+    function audStopLevels(){ if(AUD.levelTimer){ clearInterval(AUD.levelTimer); AUD.levelTimer = null; } }
+    /* iOS: cualquier toque posterior reintenta reproducir los flujos remotos
+       y despierta el AudioContext si quedó suspendido. */
+    document.addEventListener("pointerdown", function(){
+      if(AUD.ctx && AUD.ctx.state === "suspended"){ var p = AUD.ctx.resume(); if(p && p.catch) p.catch(function(){}); }
+      Object.keys(AUD.peers).forEach(function(uid){
+        var rec = AUD.peers[uid];
+        if(rec && rec.el && rec.el.paused){ var pr = rec.el.play(); if(pr && pr.catch) pr.catch(function(){}); }
+      });
+    });
+    window.addEventListener("beforeunload", function(){
+      if(AUD.joined && AUD.rid && db && S.profile){
+        try{ db.collection("rooms").doc(AUD.rid).collection("audio").doc(S.profile.uid).delete().catch(function(){}); }catch(e){}
+      }
+    });
+    /* ---------- UI del audio ---------- */
+    function audRowHtml(){
+      if(!AUD.parts.length) return "";
+      var w = function(r){ return r === "host" ? 0 : (r === "speaker" ? 1 : 2); };
+      var sorted = AUD.parts.slice().sort(function(a,b){ return w(a.role) - w(b.role) || (a.name || "").localeCompare(b.name || ""); });
+      return '<div class="aud-row">' + sorted.map(function(p){
+        var photo = photoForUid(p.uid);
+        var ic = p.role === "listener" ? "👂" : "🎤";
+        var extra = (p.hand ? " ✋" : "") + (p.muted && p.role !== "listener" ? " 🔇" : "");
+        var mine = S.profile && p.uid === S.profile.uid;
+        return '<button class="aud-person' + (mine ? " me" : "") + '" type="button" data-aud-user="' + esc(p.uid) + '"' + (mine ? " disabled" : "") + '>' +
+          '<span class="avatar aud-av" data-aud-av="' + esc(p.uid) + '" style="background:' + (isValidPhoto(photo) ? "transparent" : colorFromUid(p.uid)) + '">' + avatarInner(p.name || "?", p.uid, photo) + '</span>' +
+          '<span class="aud-pname">' + esc(p.name || "Usuario") + '</span>' +
+          '<span class="aud-prole">' + ic + extra + '</span></button>';
+      }).join("") + '</div>';
+    }
+    function renderAudioBar(){
+      var bar = $("room-audio"); if(!bar) return;
+      if(!audRoomOk()){ bar.classList.add("hidden"); bar.innerHTML = ""; AUD.sig = "off"; return; }
+      var host = audHost();
+      var amOwner = S.roomDoc.ownerUid === S.profile.uid;
+      if(!AUD.joined && !host && !amOwner){ bar.classList.add("hidden"); bar.innerHTML = ""; AUD.sig = "off"; return; }
+      var sig = (AUD.joined ? "J" : "-") + "|" + (host ? host.uid : "-") + "|" +
+        AUD.parts.map(function(p){ return p.uid + ":" + p.role + ":" + (p.hand ? 1 : 0) + ":" + (p.muted ? 1 : 0); }).join(",") +
+        "|" + (amOwner ? 1 : 0) + "|" + (audAmMod() ? 1 : 0);
+      if(sig === AUD.sig) return;
+      AUD.sig = sig;
+      bar.classList.remove("hidden");
+      if(!AUD.joined){
+        bar.innerHTML = !host
+          ? '<button class="aud-btn aud-btn-start" type="button" data-aud-act="start">🎙️ Iniciar audio en vivo</button>'
+          : audRowHtml() + '<button class="aud-btn aud-btn-live" type="button" data-aud-act="join">🔴 Audio en vivo · Unirme a escuchar</button>';
+        return;
+      }
+      var html = '<p class="aud-note">El audio es en vivo y no se graba · El anfitrión modera los micrófonos</p>';
+      html += '<p class="aud-count">🔴 En el audio: ' + AUD.parts.length + ' · 🎤 ' + audMicCount() + '/' + AUD_MAX_MICS + '</p>';
+      html += audRowHtml();
+      if(audAmMod()){
+        var hands = AUD.parts.filter(function(p){ return p.hand && p.role === "listener"; });
+        if(hands.length){
+          html += '<div class="aud-hands"><div class="aud-hands-t">✋ Manos levantadas</div>' + hands.map(function(p){
+            return '<div class="aud-hand-row">' + avatarSpan(p.name || "Usuario", p.uid, photoForUid(p.uid)) + '<span class="who">' + esc(p.name || "Usuario") + '</span><button class="btn btn-small btn-green" type="button" data-aud-give="' + esc(p.uid) + '">Dar micrófono</button></div>';
+          }).join("") + '</div>';
+        }
+      }
+      var iSpeak = AUD.myRole === "host" || AUD.myRole === "speaker";
+      html += '<div class="aud-controls">';
+      if(iSpeak) html += '<button class="btn' + (AUD.myMuted ? " on" : "") + '" type="button" data-aud-act="mute">' + (AUD.myMuted ? "🔇 Micrófono apagado" : "🎤 Silenciarme") + '</button>';
+      else if(AUD.myHand) html += '<button class="btn on" type="button" data-aud-act="hand">✋ Mano levantada · bajar</button>';
+      else html += '<button class="btn" type="button" data-aud-act="hand">✋ Pedir la palabra</button>';
+      html += '<button class="btn" type="button" data-aud-act="leave">👋 Salir</button></div>';
+      bar.innerHTML = html;
+    }
+    $("room-audio").addEventListener("click", function(e){
+      var g = e.target.closest("[data-aud-give]");
+      if(g){ audGiveMic(g.getAttribute("data-aud-give")); return; }
+      var b = e.target.closest("[data-aud-act]");
+      if(b){
+        var act = b.getAttribute("data-aud-act");
+        if(act === "start") audStartHost();
+        else if(act === "join") audJoin();
+        else if(act === "leave") audLeave();
+        else if(act === "mute") audToggleMute();
+        else if(act === "hand") audToggleHand();
+        return;
+      }
+      var u = e.target.closest("[data-aud-user]");
+      if(u) audUserActions(u.getAttribute("data-aud-user"));
     });
 
     /* ================= MENSAJES DE SALA ================= */
@@ -4300,13 +4773,17 @@
     }
     function payoutsOn(){ var p = S.profile && S.profile.payouts; return !!p && p !== "ninguno"; }
     function donateToggleHtml(){
-      var on = (typeof FEED !== "undefined" && FEED.donationsOn !== null && FEED.donationsOn !== undefined) ? !!FEED.donationsOn : payoutsOn();
+      /* Las donaciones vienen ACTIVADAS por defecto en cada publicación:
+         antes el default era payoutsOn() (falso sin Stripe activo) y casi
+         todos los posts nacían con donationsOn:false, por lo que el botón
+         💝 Donar nunca aparecía en el feed. El autor aún puede apagarlo. */
+      var on = (typeof FEED !== "undefined" && FEED.donationsOn !== null && FEED.donationsOn !== undefined) ? !!FEED.donationsOn : true;
       return '<label class="switch-row"><input type="checkbox" id="pub-donations" ' + (on ? 'checked' : '') + ' /><span>💝 Permitir donaciones en esta publicación</span></label>';
     }
     function readDonationsToggle(){
       var el = $("pub-donations"); if(el) return !!el.checked;
       if(typeof FEED !== "undefined" && FEED.donationsOn !== null && FEED.donationsOn !== undefined) return !!FEED.donationsOn;
-      return payoutsOn();
+      return true;
     }
     function overlayChipsHtml(){
       return OVERLAY_COLORS.map(function(c){ return '<button type="button" class="ov-chip' + (FEED.overlayColor === c ? " sel" : "") + '" data-ov-color="' + c + '" style="background:' + c + '" aria-label="Color del texto ' + c + '"></button>'; }).join("");
